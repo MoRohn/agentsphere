@@ -17,8 +17,14 @@ async function inspect(article, expected) {
   if (article.querySelector("iframe, pre")) errors.push("Unwrapped example or diagram")
   if (article.querySelectorAll("table").length !== expected) errors.push("Unexpected table count")
   for (const image of article.querySelectorAll("img")) {
-    await image.decode().catch(() => {})
-    if (!image.naturalWidth) errors.push("Image unavailable: " + image.currentSrc)
+    // A responsive source change during decode rejects the old promise.
+    try {
+      await image.decode()
+    } catch {
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      await image.decode().catch(() => {})
+    }
+    if (!image.naturalWidth) errors.push("Image unavailable: " + (image.currentSrc || image.src))
   }
   const elements = article.querySelectorAll(
     "markdown-accessiblity-table,table,th,td,pre,div,p,ul,li,summary,blockquote,ol,dl,dd,details,code"
@@ -40,6 +46,9 @@ async function worker(browser) {
       const source = readFileSync(file === "/" ? "README.md" : file, "utf8")
       const expected = (source.match(/^\|[ :|-]+\|$/gm) || []).length
       const url = file === "/" ? repo : repo + "/blob/main/" + file
+      // Load at the first width so Chromium doesn't cancel pending desktop
+      // image requests while choosing the mobile picture source.
+      await page.setViewportSize({ width: widths[0], height: 960 })
       const response = await page.goto(url, { waitUntil: "domcontentloaded" })
       if (!response.ok()) throw Error("HTTP " + response.status())
       const article = page.locator("article.markdown-body").first()
