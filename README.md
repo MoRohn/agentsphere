@@ -6,35 +6,15 @@
 </p>
 
 <p align="center" data-agentsphere="github-only">
-  <a href="https://morohn.github.io/agentsphere/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/badges/read-online-dark.svg">
-      <img alt="Read the guide online" src="assets/badges/read-online-light.svg" height="28">
-    </picture>
-  </a>
+  <a href="https://morohn.github.io/agentsphere/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/read-online-dark.svg"><img alt="Read the guide online" src="assets/badges/read-online-light.svg" height="28"></picture></a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg">
-      <img alt="version 0.5.0" src="assets/badges/version-light.svg" height="28">
-    </picture>
-  </a>
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.0" src="assets/badges/version-light.svg" height="28"></picture></a>
   &nbsp;
-  <a href="docs/learning-paths.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/badges/paths-dark.svg">
-      <img alt="four learning paths" src="assets/badges/paths-light.svg" height="28">
-    </picture>
-  </a>
+  <a href="docs/learning-paths.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/paths-dark.svg"><img alt="four learning paths" src="assets/badges/paths-light.svg" height="28"></picture></a>
   &nbsp;
-  <a href="docs/references.md">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/badges/references-dark.svg">
-      <img alt="Evidence and sources" src="assets/badges/references-light.svg" height="28">
-    </picture>
-  </a>
+  <a href="docs/references.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/references-dark.svg"><img alt="Evidence and sources" src="assets/badges/references-light.svg" height="28"></picture></a>
 </p>
 
 # agentsphere
@@ -53,12 +33,12 @@
 
 ## Choose a level
 
-| Level | Start here if you | You will be able to |
-| --- | --- | --- |
-| [Explorer](paths/explorer/README.md) | are trying your first task | Check a draft against its sources. |
-| [Builder](paths/builder/README.md) | want a working agent | Build a helper that verifies a saved note. |
-| [Operator](paths/operator/README.md) | run agents for a team | Score reliability and rehearse a rollback. |
-| [Power user](paths/power-user/README.md) | need to fix a failure | Test one change against a baseline. |
+| Level | You will be able to |
+| --- | --- |
+| [Explorer](paths/explorer/README.md) | Check a draft against its sources. |
+| [Builder](paths/builder/README.md) | Build a helper that verifies a saved note. |
+| [Operator](paths/operator/README.md) | Score reliability and rehearse a rollback. |
+| [Power user](paths/power-user/README.md) | Test one change against a baseline. |
 
 [All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.0](CHANGELOG.md)
 
