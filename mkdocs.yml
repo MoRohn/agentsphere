@@ -12,6 +12,10 @@ copyright: Copyright &copy; 2026 agentsphere contributors
 # where GitHub already renders them.
 docs_dir: docs-src
 site_dir: site
+# The offline calculator lives beside its downloads and is imported during tests.
+exclude_docs: |
+  **/__pycache__/
+  **/*.pyc
 use_directory_urls: false
 
 watch:
