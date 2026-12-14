@@ -29,7 +29,7 @@ This section is how an agent chooses its next step, and what it keeps. [Harness 
 | --- | --- |
 | [Harness engineering](harness-engineering.md) | Separate the model from the six-part runtime, and match that runtime to the task |
 | [ReAct and plan-and-execute](react-and-plan-execute.md) | Choose a tight loop or a written plan |
-| [Wiki memory](wiki-memory.md) | Design raw, wiki, and schema so the next run is smarter |
+| [Wiki memory](wiki-memory.md) | Design raw, wiki, and schema and check the next answer |
 | [How agents remember](how-agents-remember.md) | Place working, episodic, semantic, and procedural memory, and write back |
 
 If you only read one page in this section, read the harness. Wiki memory is how this repository itself remembers: search the guide, then write the answer back onto a page.

@@ -34,7 +34,7 @@ The failure modes are established. This order of fixes is synthesis.
 
 ## 1. Write what you saw, not what you felt
 
-One sentence: "It searched the web twelve times for the same fact and then named a repository." Or: "It wrote an outline for twenty minutes and never called a tool." If you cannot say what the tools returned, save a trace first. A vibe is not a diagnosis.
+One sentence: "It searched the web twelve times for the same fact and then named a repository." Or: "It wrote an outline for twenty minutes and never called a tool." If you cannot say what the tools returned, save a trace first.
 
 ## 2. Match it to a thin step
 
@@ -46,10 +46,19 @@ One sentence: "It searched the web twelve times for the same fact and then named
 | Outlines of outlines, no tool call | Act | A rule that a plan step ends in one tool call |
 | "Do the whole project" as one step | Plan | Split until each act has one observation |
 | A URL, number, or repo name with no source | Instructions | "Gaps are written. URLs are copied, not searched into existence." |
-| It obeys a sentence inside a web page, README, or ticket | Instructions | Treat retrieved text as data. A person accepts writes. |
+| It obeys a sentence inside a web page, README, or ticket | Permission boundary | Restrict tools and require review outside the prompt. |
 | It spends quota in a tight retry | Stop | A budget, and no retry you have not described |
 
-Pick one row. Two changes at once teach you nothing.
+Treat each row as a hypothesis. Find the first point where observation and expectation diverge. Change one variable in a sandbox.
+
+| Controlled replay | If it changes the outcome, investigate |
+| --- | --- |
+| Grade a known correct artifact and a plausible wrong one | Evaluator or reference labels |
+| Supply the missing passage directly, then remove distractors | Retrieval or context selection |
+| Replace an ambiguous instruction with an explicit rule | Instructions |
+| Call the same read tool with known inputs, compare against a fixture | Schema, implementation, access or environment |
+| Replay after a pause and inspect the step IDs | Orchestration, duplicate dispatch or stale state |
+| Compare models with identical evidence, tools, instructions and budget | Model capability or model-specific integration |
 
 ## 3. Make the smallest edit
 
@@ -62,13 +71,11 @@ Put the change in the skill or the schema, not in a longer pep talk.
 | A budget | "At most eight tool calls, then write the gap and stop." |
 | A gate | Writes wait for a person. Reads stay available. |
 
-Leave the model alone until the same task fails with the new check in place. Then you have evidence the step was not the problem.
+Enforce budgets and permissions in the harness. For the [meeting example](../../paths/power-user/README.md), the tool had the right revision. Inspect the acceptance rule before paying for another model.
 
-## 4. Re-run only that task
+## 4. Replay and check for regressions
 
-Use the sheet in [score a run](score-a-run.md). Compare the new trace to the sentence you wrote in step 1. Pass means the thin step changed, not that the prose got warmer.
-
-If it fails the same way, the check is in the wrong layer. A rule the page can overwrite will not hold. Standing rules stay in the system prompt or the skill. The [threat model](../07-security/threat-model.md) is the short version of that habit.
+Use [Score a run](score-a-run.md). Repeat the failed task, a known pass and an unseen variation. Preserve starting state, record regressions and compare cost. A repeated failure weakens the hypothesis but may also mean the change never reached the running version. Confirm the loaded configuration.
 
 ## 5. Write the diagnosis where the next person will look
 

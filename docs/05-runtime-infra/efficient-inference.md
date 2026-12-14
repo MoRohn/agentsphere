@@ -31,7 +31,7 @@ Agents call models in a loop, so the cost of one forward pass is paid many times
 
 ## Why agents notice
 
-A chat product pays for one reply. An agent pays for every step: plan, tool choice, observation, rewrite. Memory and orchestration multiply calls again. Three established reasons to care where the model runs:
+Each model turn can add work, even on a fixed-price plan. Retrieval and orchestration can increase calls. Compare configurations along three dimensions.
 
 | Reason | What you gain if the model can run nearby or cheaply |
 | --- | --- |
@@ -51,8 +51,8 @@ Compression and 1-bit designs are one route. A gateway in front of cheap hosted 
 | --- | --- |
 | Open-source 1-bit inference framework | Established. Official repo. |
 | 6.17x faster | The post states it as the result. The paper states a **range** on x86 whose top end is 6.17x. |
-| 82.2% less energy | Per post. Not restated from the sources above. |
-| 100B parameters on CPU, no GPU | Per post. The official README's headline model is 2.4B. |
+| 82.2% less energy | Microsoft reports this as the upper end of a 71.9–82.2% x86 energy reduction range in its README. No local reproduction here. |
+| 100B parameters on CPU, no GPU | Microsoft also reports this in its README for BitNet b1.58. This is separate from the downloadable 2.4B example. |
 
 > [!NOTE]
 > **Read the range, not the slogan.** A speedup that is 6.17x at the top of a published range is a different fact from "inference is 6.17x faster" as a single number you can expect on your machine. Measure the model you actually run.
@@ -67,7 +67,7 @@ Compression and 1-bit designs are one route. A gateway in front of cheap hosted 
 | --- | --- | --- |
 | Sub-1-bit, including 0.1 bits per weight | Yes | Yes, as the target regime |
 | 13B model under 1 GB | "Less than 1 GB" | "Under 0.9 GB" for Llama 2 13B, in the abstract |
-| 11.6x versus FP16 | Stated as the result | "Potential" speedup, described at kernel level |
+| 11.6x versus FP16 | Stated as the result | Samsung reports this for the Llama 2 70B MLP kernel at 0.1 bits per weight. It is separate from the 13B storage example. |
 | Core operation | Bitwise XOR, sign flips, "stop doing math" | Binarized factors and scaling. The forward pass is smaller binary matrix multiplies plus scales, not an XOR network |
 
 The XOR sentence is the post's mechanism. It is the sentence to stop repeating. Sign-valued factors do make a multiply cheaper. That is not the same claim as "the model no longer does math."
@@ -83,7 +83,7 @@ The XOR sentence is the post's mechanism. It is the sentence to stop repeating. 
 
 1. What does the bitnet.cpp paper give you that the post's "6.17x" does not?
 2. Which LittleBit mechanism is safe to repeat, and which belongs only to the post?
-3. Why is the official 2.4B model relevant to the post's 100B sentence?
+3. Why does a 70B layer timing tell you little about the time to complete an entire job?
 
 ## Sources
 

@@ -27,7 +27,7 @@ The model chooses the next step. The loop is everything around that choice: look
 
 - Walk a run as six steps.
 - Spot a loop that can only spend budget.
-- Read a trace as a trajectory, not as a vibe.
+- Read the recorded steps behind a result.
 
 ## Six steps
 
@@ -52,7 +52,13 @@ flowchart TD
 ```
 
 > [!TIP]
-> **Established.** The same skeleton shows up under many names. ReAct stresses the tight cycle of reasoning and action. Plan-and-execute pulls step 2 out so a longer job has a visible plan. Both are still this loop. The patterns page compares them: [ReAct and plan-and-execute](../01-agent-patterns/react-and-plan-execute.md).
+> **Synthesis.** This teaching sketch shows up under many names. ReAct stresses the tight cycle of reasoning and action. Plan-and-execute pulls step 2 out so a longer job has a visible plan. Both are still this loop. The patterns page compares them: [ReAct and plan-and-execute](../01-agent-patterns/react-and-plan-execute.md).
+
+## Stop is a decision
+
+Suppose the calendar returns “record unavailable.” That is an observation about access. It says nothing about whether the meeting exists. Ask for the record or stop as blocked. If the service is temporarily busy, a bounded read retry may help. A repeated identical error with no new information is a reason to stop.
+
+Keep separate endings for **verified**, **blocked**, **failed** and **out of budget**. If an action might already have happened, mark its outcome unknown and [reconcile it](../01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) before doing more. A final message is a proposal to stop.
 
 ## Where loops fail
 
@@ -80,7 +86,7 @@ A useful trace is short enough to read. Store the tool name, the arguments that 
 
 ## Sources
 
-- Established description of the agent loop, as used throughout this guide.
+- The six steps are a teaching model based on [ReAct](../01-agent-patterns/react-and-plan-execute.md).
 - [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) — 2026-10-09. The search-answer-forget failure, per post.
 
 ## Continue

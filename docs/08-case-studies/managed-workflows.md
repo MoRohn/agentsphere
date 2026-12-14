@@ -39,13 +39,17 @@ A public-beta announcement of a lead agent that plans in phases and combines the
 
 The post includes a video URL on the status and a shortened link. The shortened link stays unresolved.
 
-## What to steal
+## What the service documents
+
+**Established as documented behavior.** [Anthropic's workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) describes background execution, phase events and pauses when a budget is reached. The agent can start more work after a run. In a test, pause a run and confirm that the consumer waits for completion and checks the merged artifact. Compare the same task with a single worker before paying for fan-out.
+
+## What to use
 
 The visibility questions on the concept page: if you cannot read the plan, the phase artifacts, and the merge, you cannot operate the system. The worker boxes in the diagram are illustrations of that shape, not a screenshot of the product.
 
 ## What to leave
 
-Any feature you saw in a different announcement and feel like adding. This case study is one post wide.
+A phase ending does not mean the task is complete. The announcement alone cannot establish a reliability gain.
 
 ## Sources
 

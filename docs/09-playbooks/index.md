@@ -29,7 +29,7 @@ Step-by-step practice. Each one names the page to read first. The steps are this
 | Time | One sitting each |
 | You need | The concept page linked from the recipe |
 
-Do them in this order if you are going from beginner to power user. Skip ahead when you already have the artifact in the middle column.
+Choose by artifact. For a continuous exercise, start with the [four paths](../learning-paths.md).
 
 | Order | Playbook | You produce | Read first |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Do them in this order if you are going from beginner to power user. Skip ahead w
 | 4 | [Skills and craft](skills-and-craft.md) | One stack, reviewed before install, or a rejection note | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
 | 5 | [Operate agents](operate-agents.md) | A placement for three real tasks | [Cloud and local](../05-runtime-infra/cloud-and-local.md) |
 | 6 | [Review a gateway](review-a-gateway.md) | Use, sandbox only, or do not use | [Gateways](../02-tools-mcp/gateways-and-routing.md) |
-| 7 | [Score a run](score-a-run.md) | A pass/fail sheet for one trajectory | [Evals](../06-evals/index.md) |
+| 7 | [Score a run](score-a-run.md) | A grade, cost per success and a regression case | [Evals](../06-evals/index.md) |
 | 8 | [Unstick a loop](unstick-a-loop.md) | One diagnosis and the single change you will try | [The loop](../00-foundations/the-agent-loop.md) |
 
 ## Continue

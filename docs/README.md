@@ -17,7 +17,7 @@
 
 # Guide map
 
-Start with a persona guide — [Explorer](../paths/explorer/README.md), [Builder](../paths/builder/README.md), [Operator](../paths/operator/README.md), or [Power user](../paths/power-user/README.md) — or with the [harness](01-agent-patterns/harness-engineering.md), a [learning path](learning-paths.md), or the section that matches the job in front of you. The posts, articles, and repositories behind the pages are in [Social references & inspirations](references.md).
+Start with a persona guide — [Explorer](../paths/explorer/README.md), [Builder](../paths/builder/README.md), [Operator](../paths/operator/README.md), or [Power user](../paths/power-user/README.md) — or with the [harness](01-agent-patterns/harness-engineering.md), a [learning path](learning-paths.md), or the section that matches the job in front of you. The posts, articles, and repositories behind the pages are in [Evidence and sources](references.md).
 
 Each card is a link. The pill is who that section is written for.
 
@@ -68,7 +68,7 @@ Each card is a link. The pill is who that section is written for.
 <p>
 <a href="08-case-studies/index.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/map/stories-dark.svg">
-  <img alt="Case studies. Real projects, told without the hype. Power user." src="../assets/map/stories-light.svg" width="400">
+  <img alt="Case studies. Compare claims with evidence. Power user." src="../assets/map/stories-light.svg" width="400">
 </picture></a>
 <a href="09-playbooks/index.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/map/playbooks-dark.svg">
@@ -121,7 +121,7 @@ How an agent touches the world, and how one API can front many models.
 
 What belongs in a prompt, what belongs in a skill, and two creative stacks.
 
-- [Prompts and skills](03-prompting-skills/prompts-and-skills.md)
+- [Prompts and skills](03-prompting-skills/prompts-and-skills.md) and [what changes during learning](03-prompting-skills/prompts-and-skills.md#what-actually-learned)
 - [Creative toolkits](03-prompting-skills/creative-toolkits.md)
 
 ### [04 · Multi-agent](04-multi-agent/index.md)
@@ -135,7 +135,7 @@ What belongs in a prompt, what belongs in a skill, and two creative stacks.
 
 ### [06 · Evals](06-evals/index.md)
 
-A primer on outcome, trajectory, and cost. The survey reading of SWE-bench Verified is on [harness engineering](01-agent-patterns/harness-engineering.md).
+Grade the final state and the route, compare [repeatability](06-evals/index.md#one-win-or-every-time) and calibrate your grader.
 
 ### [07 · Security](07-security/index.md)
 
@@ -162,7 +162,7 @@ Hands-on recipes. Start with [your first agent](09-playbooks/first-agent.md) if 
 
 ### [10 · Hosted agents](10-hosted-agents/index.md)
 
-Closed products, read from official pages: Grok Bot, Muse, Dots, Claude Cowork, and computer use in Copilot Studio. Each one is placed on the six harness parts.
+Compare execution, access, approval, billing and background work across five documented examples.
 
 ## Reference
 
@@ -174,7 +174,7 @@ Closed products, read from official pages: Grok Bot, Muse, Dots, Claude Cowork, 
 | [Community](community.md) | The account list from [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807) |
 | [Diagram atlas](diagrams.md) | Every SVG and its Mermaid twin |
 | [Style guide](style-guide.md) | Palette, page anatomy, GitHub rendering |
-| [Social references & inspirations](references.md) | Which post, article, or repo shaped which page |
+| [Evidence and sources](references.md) | [Evidence record](references.md#evidence-record), limitations and source links |
 
 ---
 

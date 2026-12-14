@@ -33,11 +33,13 @@ The pages teach. The labels tell you how much weight a sentence can hold.
 
 | Label | Use it when | Example |
 | --- | --- | --- |
-| **Established** | The point is widely documented practice, or you have opened a paper or an official project page and are describing what that page says | The agent loop is perceive, plan, act, observe, remember, stop |
-| **Per post** | The point appears in a cited post and this guide has not independently verified it | A gateway "supports 350+ providers" |
-| **Synthesis** | This guide is organizing sources into a recommendation, a table, or a path | Which learning path to follow |
+| **Established** | A source supports this precise statement under named conditions | The MCP July revision documents request-scoped capabilities. This says nothing about a particular client build. |
+| **Per post** | A linked post is the only evidence used for this claim | A gateway claims automatic fallback. |
+| **Synthesis** | The guide proposes an interpretation, decision rule or exercise | Test the route with synthetic data before allowing private documents. |
 
-A sentence can carry two labels. "The post reports 6.17x. The bitnet.cpp paper reports a range that reaches 6.17x on x86." The first clause is per post. The second is established, because it points at the paper.
+A specification establishes a contract. A maintainer's test establishes what the team reports for that setup. An independent replication requires a separate test. Name the task, version and baseline when they affect the conclusion. An unresolved claim without a source is a gap. Do not label it “per post.”
+
+See the [evidence record](references.md#evidence-record) for the source, date, limits and page behind each major revision. For example, Microsoft's own [reported measurements](05-runtime-infra/efficient-inference.md) support an upper endpoint in a range. They do not predict your energy use.
 
 > [!NOTE]
 > **Per post** means the claim is kept on purpose. Social posts are how this guide hears about new work. They are a weak place to stop.
@@ -52,13 +54,13 @@ At the bottom of a page, the source list names the author and links the post:
 
 - [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) — 2026-10-09. Wiki-memory loop.
 
-The full list is [Social references & inspirations](references.md).
+The full list is [Evidence and sources](references.md).
 
 ## What this guide will not fill in
 
 - Destination URLs that a post left shortened.
 - Benchmarks the post stated and no primary source here confirms.
-- The unnamed "18 routing strategies," the bodies of the unnamed motion repositories, or the feature lists of products that were only @-mentioned.
+- Unspecified routing strategies, the bodies of the unnamed motion repositories, or the feature lists of products that were only @-mentioned.
 - Exploit steps, payloads, or instructions for drawing down other people's free quotas.
 
 When a primary source and a post disagree, the page says so and links both. The [LittleBit](05-runtime-infra/efficient-inference.md) page is the worked example: the post describes a bitwise XOR core, and the paper describes binarized factors plus scaling.

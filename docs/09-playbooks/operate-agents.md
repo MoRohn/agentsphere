@@ -6,12 +6,13 @@
 </p>
 
 <p>
+  <a href="../../paths/operator/README.md"><img src="../../assets/badges/level-operator.svg" alt="Operator" height="28"></a>
   <a href="../../paths/power-user/README.md"><img src="../../assets/badges/level-power.svg" alt="Power user" height="28"></a>
 </p>
 
 # Playbook · Operate agents
 
-<p><strong>You are here:</strong> Operate agents · <a href="../../paths/power-user/README.md">Power user</a><br>
+<p><strong>You are here:</strong> Operate agents · <a href="../../paths/operator/README.md">Operator</a> · <a href="../../paths/power-user/README.md">Power user</a><br>
 <strong>Next:</strong> <a href="review-a-gateway.md">Review a gateway</a></p>
 
 
@@ -19,7 +20,7 @@ Place three tasks. One local, one cloud, one you deliberately do not automate ye
 
 | | |
 | --- | --- |
-| Path | Power user |
+| Path | Operator, Power user |
 | Time | About 45 minutes |
 | You need | [Cloud and local](../05-runtime-infra/cloud-and-local.md) and [orchestration](../04-multi-agent/orchestration.md) |
 | Produces | A one-page placement note a teammate can argue with |
@@ -58,7 +59,7 @@ A typical, defensible outcome, not a required one:
 
 ## 3. If you chose cloud, write the handoff
 
-The handoff is a plan, not a vibe. Minimum:
+Include these items in the handoff.
 
 - Goal and done-when.
 - Repo and branch policy.
@@ -79,7 +80,19 @@ A local license per person is what the post criticizes. A local loop with a writ
 
 ## 5. Say what you will not build
 
-List the factory pieces you are buying or skipping: queue, sandbox, shared credentials, eval harness, merge bot. Skipping them is allowed. Forgetting that they exist is how a weekend prototype becomes an unowned production path.
+List the factory pieces you are buying or skipping: queue, sandbox, scoped credentials, eval harness, merge bot. Skipping them is allowed. Forgetting that they exist is how a weekend prototype becomes an unowned production path.
+
+## Rehearse a release
+
+**Synthesis.** Use [the four meeting runs](score-a-run.md) if you have no service yet. Name a release owner and the person who handles blocked notes. Give both a copy of the last approved configuration. A paper rehearsal prepares the decision. It cannot demonstrate a deployed control.
+
+1. Pin the model, instructions, tools, data revision, worker image and grader. Define success, maximum review queue, latency and cost limits with the owner before testing. Block on any unauthorized write or missing mandatory evidence.
+2. Replay failures in an isolated folder. Change the source revision, deny lookup and interrupt after save. Confirm that a restart neither duplicates the note nor reports a conflict as success. Repeat from a stale session too. [Anthropic's April postmortem](https://www.anthropic.com/research/april-23-postmortem) describes a quality bug that surfaced in stale sessions despite other testing.
+3. Deploy read-only to a test queue. Compare proposed results against manual work. Once the controls pass, allow a small approved cohort with review before writes. Segment the [metrics](../05-runtime-infra/cloud-and-local.md#measure-the-queue-as-well-as-the-model) by version and provider. Alert the owner on a breach.
+4. Practice rollback. Stop intake, disable writes, reconcile in-flight IDs, restore the previous compatible version and replay a known-good task. Check saved records separately. A software rollback cannot unsend a message.
+5. Record continue, hold or revert with evidence and next review date. Repeat when provider behavior, permissions, data sources or prices change.
+
+**Example economics, invented values.** Over one batch, $6 for calls including retries, $4 allocated infrastructure and maintenance, and 30 minutes of review at $20/hour cost $20. Eight verified completions cost $2.50 each. If the same eight take 45 minutes manually at that rate, manual work costs $15. Hold deployment unless another measured benefit covers the gap. Do not count unresolved tasks as saved labor.
 
 ## Check yourself
 

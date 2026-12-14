@@ -53,13 +53,13 @@ Point a scratch project at the gateway. Send a prompt that contains a canary phr
 | The proxy log | The canary is stored the way you accept |
 | The fallback, if you can trigger a failure safely | The retry did not fan out to an account you did not intend |
 
-Do not burn a pile of accounts to "see the fallback." One deliberate, permitted failure is enough to understand the path.
+Use a simulated error on an approved test route. Verify each configured branch separately, including refusal when no allowed destination remains. A dashboard entry alone cannot rule out additional recipients.
 
 ## 4. Decide
 
 | Decision | When it is honest |
 | --- | --- |
-| Use | You can name the commit, the hosts, the key store, and the terms |
+| Use | Verified permitted routes, credentials, logging, redaction and terms for this build |
 | Sandbox only | The code looks fine and you have not finished the log and terms checks |
 | Do not use | You cannot find the source, the keys are not yours, or the terms say no |
 
@@ -67,7 +67,7 @@ Write the decision in your team wiki, with the date and the commit. That is the 
 
 ## 5. If you also turn on compression
 
-Keep the pre-compression prompt in a redacted trace for a day. Compare task success on two or three prompts you care about. A smaller request that fails the task is more expensive. The post's 15–95% range is not your measurement.
+Use synthetic prompts with a known required line. Compare answers before and after compression, including the missing-line case. If a real trace is needed, minimize and redact it before storage and apply an approved expiry.
 
 ## Check yourself
 

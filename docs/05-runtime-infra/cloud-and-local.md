@@ -34,11 +34,9 @@ A local agent shares your machine. A cloud agent takes a task and runs it somewh
 | | Local | Cloud |
 | --- | --- | --- |
 | Where the loop is | Your process, IDE, or terminal | A remote environment |
-| Who is present | You, in the loop | You hand off a task |
-| Session length | Tends to end when you do | Can outlast the workday |
-| Secrets | Stay in your environment if you keep them there | Live in the remote run's scope |
-| Review | You watch the steps | You need an audit trail and a diff |
-| How teams buy it | Often a license per person | Often a task, a seat on a platform, or both |
+| Review | Inspect local edits and tool events | Demand a reviewable artifact and event trail |
+| Availability | Depends on the local worker and power | Depends on service limits and job lifetime |
+| Data boundary | Check remote inference, connectors and logs | Check tenants, region, credentials and retention |
 
 ```mermaid
 flowchart LR
@@ -52,7 +50,7 @@ flowchart LR
   end
 ```
 
-The SVG at the top names examples. Codex and Claude Code appear as the local licenses the post is arguing against. Devin, Amp, and Factory appear as the cloud products the post names.
+These are execution locations. Either can run unattended or wait for review. In a hybrid setup a local process may send excerpts to a hosted model. Map the worker, model endpoint, tools, state and telemetry separately. If material must stay offline, verify every destination, including fallback paths, before processing it.
 
 ## The argument in the post
 
@@ -85,6 +83,14 @@ What the post is asserting, stripped to propositions:
 "Do not build your own code factory" is compatible with still understanding the pieces. A factory, in the ordinary sense of the phrase, is a queue of tasks, an isolated environment, credentials, logs, and a way to merge results. Buying that is a reasonable default when your business is the product, not the agent platform. Building a small local loop is still how you learn the rest of this guide.
 
 The [operate playbook](../09-playbooks/operate-agents.md) walks three concrete tasks through the table.
+
+## Measure the queue as well as the model
+
+**Synthesis.** Benchmark a small, representative workload on each permitted configuration. Compare first-token time with time to a verified outcome. Include queue delay, tools, retries and approval waits. Report the median and 95th percentile with sample size and timeouts. A fast median can hide a backlog. Break out interactive and overnight jobs.
+
+Start with a bounded queue, per-tenant concurrency caps and a deadline. Raise concurrency in steps until wait time, throttling or error rates climb. Cap retries across the whole job to avoid a retry storm. Under pressure defer optional research or hand off a draft. Never skip verification to drain the queue.
+
+Divide model and tool bills, allocated infrastructure and maintenance, and labor for review and corrections by **verified tasks**. Include failed runs. Compare with the same volume and quality of manual work. A local accelerator still costs money when idle. A hosted worker can cost more if repeated context dominates. [Operate agents](../09-playbooks/operate-agents.md) turns this into a release decision.
 
 ## Check yourself
 

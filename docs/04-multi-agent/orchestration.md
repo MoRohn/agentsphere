@@ -44,8 +44,10 @@ A lead, a phase, and a merge are a control-loop choice. The survey's name for th
 ```mermaid
 flowchart TD
   Lead["Lead agent writes the plan"] --> P1["Phase 1: map"]
-  P1 --> P2["Phase 2: do the work"]
-  P2 --> P3["Phase 3: check"]
+  P1 --> A["Worker A: billing"]
+  P1 --> B["Worker B: access"]
+  A --> P3["Phase 3: check"]
+  B --> P3
   P3 --> Merge["Combine the results"]
 ```
 
@@ -53,7 +55,7 @@ flowchart TD
 
 [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655) announced that Claude Managed Agents dynamic workflows were available in public beta (per post, 2026-10-09). The post's description of the mechanism is one sentence: a lead agent writes a plan that runs across many agents in phases, combining the results at the end.
 
-The post links a video on the status and a shortened URL. This guide does not reconstruct a docs page from that short link, and it does not invent phase types, pricing, limits, or a model name beyond the words above.
+For the independently located product documentation and a pause that can look like completion, see [Managed workflows](../08-case-studies/managed-workflows.md).
 
 > [!NOTE]
 > **Per post.** "Public beta" is the post's maturity label. Treat the feature as something to read in current product docs before you depend on it. The pattern (lead, phases, merge) is what this page teaches. The product is one reported implementation.
@@ -70,7 +72,13 @@ The post links a video on the status and a shortened URL. This guide does not re
 | Each worker has a narrow tool set | A "research" worker can still delete the repo |
 | The trajectory is kept per worker | A wrong final answer has no author |
 
-Multi-agent runs spend more. They also fail in more places. Reach for them when a single loop is dropping details because the task is wide, not because a diagram with more boxes looks more serious.
+## Does the split pay for itself?
+
+[Anthropic's production report](https://www.anthropic.com/engineering/multi-agent-research-system) describes parallel searches for broad research questions with substantial token overhead. [Kim et al.](https://arxiv.org/abs/2512.08296) found different effects on decomposable reasoning and sequential planning. [MAST](https://arxiv.org/abs/2503.13657) documents coordination and verification failures in annotated traces. These findings can coexist. Independent searches can overlap in time. Workers waiting for the same missing decision cannot.
+
+**Synthesis.** Try a single agent first, then parallel tool calls with one decision maker. Add specialist loops only when each branch needs its own sequence of choices. Give each worker a question, allowed sources, private scratch space, deadline and a return format such as claim, passage, revision and uncertainty. Share a read-only task snapshot and a total budget. Put one owner in charge of writes.
+
+For example, two workers can independently check a product's billing page and its access policy. If both cite the same announcement, count one source. On a conflict, compare dates and plan scope. If a branch times out, mark the gap. Let the supervisor dispatch another worker only for a named missing fact with time left. Measure supported claims, duplicate reads, unresolved conflicts, elapsed time including merge, and spend against the simpler runs.
 
 ## What to ask of a hosted version
 
@@ -82,7 +90,7 @@ If a vendor offers this shape, the questions are about visibility:
 - Is the merge a diff you can review?
 - What is the budget, and which agent spent it?
 
-A product that only shows the final answer has hidden the only part you can debug.
+A final answer alone makes it difficult to locate a bad handoff.
 
 ## Check yourself
 

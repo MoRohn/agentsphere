@@ -25,11 +25,11 @@ Short definitions in the sense this guide uses them. A **per post** row is vocab
 
 ### A2A / agent-to-agent
 
-Agents delegating work to other agents. The OmniRoute post claims support for an agent-to-agent architecture (**per post**, [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850)). Industry protocols exist for this; the post does not name a spec version.
+Agent-to-agent describes delegation in general. [A2A](02-tools-mcp/tools-and-mcp.md#agent-to-agent-beside-tools) is a specific protocol for exchanging messages and managing tasks. Its Agent Card describes a service interface. The exercise below uses the same words for a human worksheet.
 
 ### Agent
 
-A model running in a loop toward a goal, with tools, memory, and a stop condition. See [what is an agent](00-foundations/what-is-an-agent.md).
+In this guide, a system that delegates some next-step decisions to a model and acts on feedback toward a goal. [Agency and autonomy](00-foundations/what-is-an-agent.md#how-much-choice-does-the-job-need) can vary independently.
 
 ### Agent card
 
@@ -47,6 +47,10 @@ Perceive, plan, act, observe, remember, then stop or continue. See [the loop](00
 
 An established authenticated encryption mode. The OmniRoute post claims local API keys are encrypted with it (**per post**).
 
+### Checkpoint
+
+Saved execution state from which work can resume. [Check external effects](01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) before retrying.
+
 ### Compaction
 
 Summarizing a context window that is about to fill, then continuing from that summary. It is a property of a long run, not a gateway that shortens a request before it is sent. The summary must not be the only copy of the decision. See [how agents remember](01-agent-patterns/how-agents-remember.md).
@@ -57,7 +61,7 @@ The text the model can see on one call. It is finite. Anything that must outlive
 
 ### Context compression
 
-A gateway step that shortens logs, syntax, or history before the request is sent. The OmniRoute post names two engines, RTK and Caveman, and claims cuts of 15–95% (**per post**). This guide does not define those engine names beyond the post. Distinct from compaction, which summarizes a window the agent is already in.
+Shortening input by selecting, rewriting or removing information. A gateway can do this before dispatch. Compaction summarizes accumulated history to continue a run.
 
 ### Episodic memory
 
@@ -79,17 +83,29 @@ Routing the same request to the next model or provider after an error or an empt
 
 A local or remote service that exposes one API and forwards calls to many model providers. See [gateways](02-tools-mcp/gateways-and-routing.md).
 
+### Groundedness
+
+Whether a claim is supported by the cited evidence. An outdated document can support an inaccurate answer.
+
+### Hybrid retrieval
+
+Combining lexical matches with semantic similarity. A reranker reorders the shortlist against the question. See [retrieval diagnosis](01-agent-patterns/how-agents-remember.md#locate-missing-evidence).
+
 ### Harness engineering
 
 Designing the runtime as a first-class object, matched to the task, rather than treating agent quality as a property of the model alone. The four eras and the six parts are [harness engineering](01-agent-patterns/harness-engineering.md).
 
 ### Hosted agent
 
-A closed product that runs the harness for you: the computer, the memory, and the approval gate. The current reading is [hosted agents](10-hosted-agents/index.md).
+A service that runs some or all of the harness for you: the computer, the memory, and the approval gate. The current reading is [hosted agents](10-hosted-agents/index.md).
 
 ### Human review gate
 
 A person accepts a change before it lands. Central to the [security loop](07-security/find-fix-retest.md).
+
+### Idempotency
+
+Repeating the same operation has the same intended effect as performing it once. A timeout alone says nothing about that property.
 
 ### Lead agent
 
@@ -101,11 +117,15 @@ An open protocol for connecting an agent host to tools and data sources. Establi
 
 ### Memory
 
-State the next step, or the next run, can use. Working memory is the window and dies with the call. Episodic, semantic, and procedural memory are files. See [how agents remember](01-agent-patterns/how-agents-remember.md). The folder layout is [wiki memory](01-agent-patterns/wiki-memory.md).
+Information a later decision can use. Working state may include the model input and controller data. Episodes, facts and procedures can be stored in several forms. See [memory](01-agent-patterns/how-agents-remember.md).
 
 ### OpenAI-compatible API
 
 An HTTP API that accepts the same kind of chat request a client already sends to OpenAI's API, so the client can change its base URL. Established idea. OmniRoute claims to offer one (**per post**).
+
+### pass@k and pass^k
+
+[Repeated trials](06-evals/index.md#one-win-or-every-time) measuring at least one success or all successes respectively, in k attempts at the same task.
 
 ### Per post
 
@@ -129,7 +149,7 @@ Untrusted text (a web page, a ticket, a file) that tries to steer the model into
 
 ### RAG
 
-Retrieval-augmented generation: fetch passages and put them in the context window for this call. That is a load. It becomes memory only when the conclusion is written back. See [how agents remember](01-agent-patterns/how-agents-remember.md).
+Retrieval-augmented generation: fetch passages and put them in the context window for this call. The index can persist even if no new conclusion is stored. See [how agents remember](01-agent-patterns/how-agents-remember.md).
 
 ### Raw source
 
@@ -145,7 +165,7 @@ A judgment about a run, stored where the next run will see it before repeating t
 
 ### Schema
 
-The rules for how the wiki is updated: what may be edited, what must be cited, when a page is stale. In this repo, [CONTRIBUTING](../CONTRIBUTING.md).
+An explicit contract. A tool schema describes fields and types. A wiki schema gives maintainers rules for edits and evidence. Neither proves factual correctness.
 
 ### Semantic memory
 
@@ -161,7 +181,7 @@ The rule that ends the loop: the goal is met, the budget is spent, a person take
 
 ### Tool
 
-A function the model may call: search, read a file, run a test, open a ticket. Tools have a name, a schema, a side effect, and a permission.
+A function the model may call: search, read a file, run a test, open a ticket. Tools have a name, a schema, a result, required permissions and possible side effects.
 
 ### Verification and governance
 
@@ -170,6 +190,14 @@ The harness part that checks and constrains a run: tests, approval gates, sandbo
 ### Trajectory
 
 The sequence of steps an agent took, not only the final answer. Evals that read trajectories catch lucky answers.
+
+### Workflow
+
+A sequence whose control paths are defined in code. It can include model calls and bounded agent steps. See [foundations](00-foundations/what-is-an-agent.md).
+
+### Weight update
+
+A training step that changes learned model parameters. Prompts, retrieved notes and external skill files can change behavior with fixed weights. See [learning](03-prompting-skills/prompts-and-skills.md#what-actually-learned).
 
 ### Wiki
 
@@ -181,12 +209,12 @@ The context window for this call. Rebuilt every time. If a fact has to survive, 
 
 ### Write-back
 
-Saving a conclusion outside the window so a later run can open it without the transcript. A search result is not a memory until this happens.
+Saving a conclusion outside the window so a later run can open it without the transcript. Retrieval can use existing memory without changing it.
 
 ## Continue
 
 - [What is an agent](00-foundations/what-is-an-agent.md)
-- [Social references & inspirations](references.md)
+- [Evidence and sources](references.md)
 
 ---
 

@@ -28,10 +28,10 @@ Three different jobs get blurred into "the context window." Separating them is t
 ## What you will be able to do
 
 - Put a fact in the right store: the window, a file, or a retrieval index.
-- Describe a tool as a contract, not as a vibe.
+- Write a tool contract with explicit permissions.
 - Write a plan as an artifact the loop can revisit.
 
-## Three stores
+## Three stores for information
 
 | Store | Lifetime | Good for | Weak for |
 | --- | --- | --- | --- |
@@ -44,6 +44,8 @@ Retrieval, including the pattern usually called RAG, fetches passages into the w
 > [!TIP]
 > **Established.** The window is finite. Stuffing it with the entire history feels like memory until a later call drops the early turns. Durable memory is whatever the next run can open on purpose.
 
+Keep decisions that control software in **application state**. A paid invoice flag, approval or retry count belongs in an authoritative record. A summary can explain that record. Only the service that owns it should change it. Keep repeated instructions in a [skill](../03-prompting-skills/prompts-and-skills.md).
+
 ## A tool is a contract
 
 | Clause | Question to answer before you add the tool |
@@ -54,7 +56,7 @@ Retrieval, including the pattern usually called RAG, fetches passages into the w
 | Permission | What is the smallest scope that still does the job? |
 | Result | What will the observe step actually see, including on failure? |
 
-A shell that can do anything will be asked to do anything, including things a page of untrusted text suggested. Narrow tools are easier to review and easier for the model to choose among. How those tools are attached to a host, including MCP, is [tools and MCP](../02-tools-mcp/tools-and-mcp.md).
+A broadly privileged shell can execute unintended actions, including things a page of untrusted text suggested. Narrow tools are easier to review and easier for the model to choose among. How those tools are attached to a host, including MCP, is [tools and MCP](../02-tools-mcp/tools-and-mcp.md).
 
 ## A plan is a written thing
 

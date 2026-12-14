@@ -15,7 +15,7 @@
 <strong>Next:</strong> <a href="../09-playbooks/review-a-gateway.md">Review a gateway</a></p>
 
 
-A local proxy holds your keys and sees your prompts. A skill pack runs in your agent's name. Both are supply chain, even when the README says the words "local" and "open source."
+A proxy may see prompts and keys. A skill can influence an agent and may include executable code. Review both the package and the permissions it receives.
 
 | | |
 | --- | --- |
@@ -51,7 +51,7 @@ The hands-on list is the [gateway playbook](../09-playbooks/review-a-gateway.md)
 
 ## Skills, MCP servers, and design packs
 
-The motion post's useful security line is to check each repository before you install ([@N01ennn](https://x.com/N01ennn/status/2108182955671580771), per post). The website-library post invites you to paste prompts and source into an agent ([@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666), per post). Pasting is safer than executing, and it is still how untrusted text enters the window.
+The motion post's useful security line is to check each repository before you install ([@N01ennn](https://x.com/N01ennn/status/2108182955671580771), per post). The website-library post invites you to paste prompts and source into an agent ([@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666), per post). Pasted text can still influence a tool-using agent.
 
 | Question | A careful answer |
 | --- | --- |
@@ -64,7 +64,7 @@ The motion post's useful security line is to check each repository before you in
 
 ## Compression and traces
 
-A compressor that rewrites history before the provider sees it also rewrites your audit trail, unless you store the pre-compression prompt. Keep that copy in a redacted trace if you need to debug a weird answer. The 15–95% band from the gateway post is a claim about savings, not a claim about fidelity.
+Record source revision, transformation version and redacted checks before and after compression. Prefer a synthetic reproducer over retaining raw prompts. If evidence vanishes in the smaller input, disable compression for that task.
 
 ## Check yourself
 

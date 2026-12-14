@@ -21,7 +21,14 @@
 <strong>Next:</strong> <a href="README.md">Map of the guide</a></p>
 
 
-Four paths, one guide. Each pill opens a persona guide with its own route, exercises, and diagram: [Explorer](../paths/explorer/README.md), [Builder](../paths/builder/README.md), [Operator](../paths/operator/README.md), [Power user](../paths/power-user/README.md). You can stop at the end of a path and still have a complete skill. Later paths assume the earlier ones. Each path ends with an artifact you can show someone. Every path meets the harness.
+Start with the exercise in any row. The reading lists below are optional depth. Each exercise includes a starting input, so you can join partway through.
+
+| Path | Start with | Show your work |
+| --- | --- | --- |
+| [Explorer](../paths/explorer/README.md) | Two meeting messages, no install | Catch the withdrawn room in a plausible draft |
+| [Builder](../paths/builder/README.md) | A private folder and Python, or the manual exercise | Reopen the note and reject two bad proposals |
+| [Operator](../paths/operator/README.md) | Four synthetic runs or your own traces | Defend a release decision and rehearse the stop |
+| [Power user](../paths/power-user/README.md) | Fixed proposals and two checks | Measure false accepts before and after one change |
 
 <p align="center">
   <picture>
@@ -33,14 +40,14 @@ Four paths, one guide. Each pill opens a persona guide with its own route, exerc
 | | |
 | --- | --- |
 | Path | All four |
-| Time | Explorer about 2 hours. The full set is a few sittings. |
+| Time | Explorer about ten minutes. Allow several sittings for the reading lists. |
 | You need | Nothing to begin |
 
 ## Explorer
 
 New to agents? Start with the plain-language guide: [Explorer](../paths/explorer/README.md). The table below is the same path, inside the rest of the docs.
 
-You can explain what an agent is, walk the loop, and name the difference between a chat log and a page. When you want the products people rent, open [Hosted agents](10-hosted-agents/index.md) and name the model inside one of them.
+You can explain what an agent is, walk the loop, and name the difference between a chat log and a page. When you want the products people rent, open [Hosted agents](10-hosted-agents/index.md) and identify the connected account and approval boundary.
 
 | Order | Page | Stay with it until |
 | --- | --- | --- |
@@ -52,7 +59,7 @@ You can explain what an agent is, walk the loop, and name the difference between
 | 6 | [Glossary](glossary.md) | You have looked up every term that snagged |
 | 7 | [Your first agent](09-playbooks/first-agent.md) | `agent-card.md` exists, with six parts and one trace |
 
-**You are ready to build** when that card names a real task, a file that counts as memory, and a stop rule a second person could grade.
+**Ready to build?** Show the checked draft and name the action you withheld. The optional agent card lets you describe how it worked.
 
 ## Builder
 
@@ -75,7 +82,7 @@ The pages below are the longer version of those same pieces. Open one when the s
 
 Optional depth: [creative toolkits](03-prompting-skills/creative-toolkits.md) and the [craft playbook](09-playbooks/skills-and-craft.md) if you build visual work with agents.
 
-**You are ready to operate** when a second person can run your small agent from the skill file and the notes file, and the check can reject an answer that names nothing it opened.
+**Ready to operate?** A teammate can rerun the exercise, recognize a missing receipt and show that an unsupported claim never reached disk.
 
 ## Operator
 
@@ -97,13 +104,13 @@ You can choose where an agent runs, how several agents share a plan, how you wou
 | 10 | [Operate agents](09-playbooks/operate-agents.md) | Three real tasks have a placement |
 | 11 | [Score a run](09-playbooks/score-a-run.md) | One trajectory has a written pass or fail |
 
-**You are ready for power-user work** when the score sheet and the placement note would survive a teammate who was not in the room.
+**Ready to improve it?** A teammate can reproduce your grade, name the rollback owner and explain the threshold for stopping.
 
 ## Power user
 
 The full guide, with harness tuning, multi-agent workflows, and stuck loops: [Power user](../paths/power-user/README.md).
 
-You can do the work, retell a source without inflating it, and extend a page so the guide compounds.
+Run the [controlled replay](../paths/power-user/README.md#prove-one-improvement) first. Then compare [learning methods](03-prompting-skills/prompts-and-skills.md#what-actually-learned).
 
 | Order | Page | Stay with it until |
 | --- | --- | --- |
@@ -115,16 +122,16 @@ You can do the work, retell a source without inflating it, and extend a page so 
 | 6 | [Style guide](style-guide.md) | A new page you draft matches the anatomy |
 | 7 | [Contributing](../CONTRIBUTING.md) | You could update a page tonight, with the source linked |
 
-**You are practicing the system** when the last thing you do, after answering a question, is update a page.
+**Ready to share?** Show what changed on a fixed set, which failures remain and what would make you revert.
 
 ## What you should be holding
 
 | After | The artifact |
 | --- | --- |
-| Explorer | [Agent card](09-playbooks/first-agent.md) |
+| Explorer | Checked draft and optional [agent card](09-playbooks/first-agent.md) |
 | Builder | A notes file, a [skill file](09-playbooks/write-a-skill.md), and a check |
-| Operator | A placement note and a [scored run](09-playbooks/score-a-run.md) |
-| Power user | A diagnosis written where the next person will find it |
+| Operator | A [scored run](09-playbooks/score-a-run.md) and [release decision](09-playbooks/operate-agents.md#rehearse-a-release) |
+| Power user | A before-and-after comparison with limits |
 
 ## If you only have an hour
 

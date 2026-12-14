@@ -17,7 +17,7 @@
 
 Two established ways to shape the loop. One keeps the plan inside the next action. The other writes the plan down and then works through it.
 
-The loop in the [Builder guide](../../paths/builder/README.md) is the first shape, small enough to run: the model proposes, a tool may act, the result comes back, and a check decides whether the answer counts. `Runner.run` in the OpenAI Agents SDK is one implementation of that cycle. This page is how to choose when the plan should be written down instead.
+The loop in the [Builder guide](../../paths/builder/README.md) is the first shape, small enough to run: the model proposes, a tool may act, the result comes back, and a check decides whether the answer counts. `Runner.run_sync` in the OpenAI Agents SDK is one implementation of that cycle. This page is how to choose when the plan should be written down instead.
 
 | | |
 | --- | --- |
@@ -77,11 +77,19 @@ flowchart TD
 
 ## The failure the posts start from
 
-[@fleyta88](https://x.com/fleyta88/status/2108619644399415565) describes a research loop as search, answer, forget, search again (per post). Both patterns above can fall into it. ReAct forgets because the transcript is the only store. Plan-and-execute forgets when the plan is thrown away with the chat.
+[@fleyta88](https://x.com/fleyta88/status/2108619644399415565) describes a research loop as search, answer, forget, search again (per post). Both patterns above can fall into it. A ReAct loop can forget if the transcript is its only store. Plan-and-execute forgets when the plan is thrown away with the chat.
 
 The repair is not a more elaborate planner. It is a place the answer is written, and a rule that the next question looks there first. That repair is the next page.
 
 A related report, from [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655), says a lead agent writes a plan that runs across many agents in phases and combines the results at the end (per post, public beta). That is plan-and-execute with extra workers. See [orchestration](../04-multi-agent/orchestration.md).
+
+## Spend another attempt where it can change the answer
+
+Start with one draft and a cheap check. If a test pinpoints a bad field, feed that observation back for one bounded repair. If the task is ambiguous, ask for the missing constraint. If there are several plausible solutions and a good verifier, try parallel candidates, test each in isolation and let only the chosen result reach a write tool. A shared faulty source can make every candidate agree and still be wrong.
+
+[Snell et al.](https://arxiv.org/abs/2408.03314) studied search with a verifier and adaptive revision on math problems. Difficulty mattered. That result does not predict how much extra computation a browser task deserves. [Huang et al.](https://arxiv.org/abs/2310.01798) found that unaided self-correction could even degrade reasoning. [Reflexion](https://arxiv.org/abs/2303.11366) uses feedback and stored reflections between trials. A new observation changes the experiment.
+
+Compare one attempt, one retry with test feedback and candidate selection at equal total spend. Count selector mistakes and tail latency. Stop if the next proposal repeats the failed action with the same inputs. Replan from the last verified result when an assumption changes.
 
 ## Choosing
 
@@ -95,11 +103,11 @@ A related report, from [@ClaudeDevs](https://x.com/ClaudeDevs/status/21085913287
 
 1. In ReAct, when does the model commit to the entire project?
 2. What has to be true of every step in a plan-and-execute run?
-3. Which failure survives both patterns until you add a wiki?
+3. Which failure survives both patterns without durable notes?
 
 ## Sources
 
-- Established descriptions of ReAct-style interleaving and of plan-and-execute.
+- [ReAct](https://arxiv.org/abs/2210.03629) demonstrates interleaving. The choice of plan format here is **Synthesis**.
 - [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) — 2026-10-09. The forgetful research loop, per post.
 - [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655) — 2026-10-09. Phased multi-agent plans, per post.
 

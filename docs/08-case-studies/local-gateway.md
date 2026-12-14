@@ -30,18 +30,11 @@ The post says a local gateway pools free limits from many providers, speaks one 
 
 ## Claims
 
-Every product row is per post. The full table is on the [concept page](../02-tools-mcp/gateways-and-routing.md). The claims most often repeated without a source in the room:
-
-| Claim | Keep it tied to |
-| --- | --- |
-| 350+ providers, 90+ services, 18 strategies | The post. The strategies are not named |
-| 15–95% compression via RTK and Caveman | The post. The engines are not specified here |
-| AES-256-GCM and zero telemetry | The post. Not an audit |
-| 800 million free tokens, via a leak | The post's hook. Not a capacity plan |
+The [concept page](../02-tools-mcp/gateways-and-routing.md) keeps the product claims **Per post**. Neither scale nor telemetry assurances establish suitability. A useful test is a permitted primary route with no authorized fallback. On a simulated outage the request must stop. An answer from another provider would be a policy failure even if correct.
 
 The project link in the post was not resolved. An earlier status by the same author: [twitter.com/bober_smart/status/2103462864870686848](https://twitter.com/bober_smart/status/2103462864870686848).
 
-## What to steal
+## What to use
 
 The picture: many hosts, one local endpoint, explicit fallback, keys that do not have to sit in a third-party proxy. Then verify it with the [review playbook](../09-playbooks/review-a-gateway.md).
 

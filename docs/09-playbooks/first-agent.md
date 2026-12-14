@@ -60,7 +60,7 @@ If a row is "the chat window," say so. An empty memory row is a finding, not a f
 
 ## 3. Trace one pass
 
-Under the card, add six lines for a single pass. Use a real input. Here is a filled trace for the task "say whether a post names a repository":
+Under the card, add six lines for a single pass. Use a real input. Here is a synthetic trace for the task "say whether a post names a repository":
 
 | Step | What happened |
 | --- | --- |
@@ -95,6 +95,8 @@ Circle the step that would fail first if you ran this tomorrow with a model in t
 - [ ] The trace has six rows, and one of them is an observation of a real result.
 - [ ] No row invents a URL, a benchmark, or a product feature.
 
+Try [the two invitations](../../paths/explorer/README.md) as a second input. Expect Tuesday, an unknown room, M2 and no external action. If the card allows Room 3, revise its source rule and walk it again.
+
 ## Check yourself
 
 1. Which row of the card is not a tool, even though people often stuff it into the prompt?
@@ -103,7 +105,7 @@ Circle the step that would fail first if you ran this tomorrow with a model in t
 
 ## Sources
 
-The six parts and the six steps are the guide's established frame. The card and the checklist are synthesis.
+The six parts and six steps are teaching aids. The card and the checklist are synthesis.
 
 ## Continue
 

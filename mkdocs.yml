@@ -1,5 +1,5 @@
 site_name: Agentsphere
-site_description: "A field guide to AI agents, with four learning paths from first try to fixing a stuck agent. No coding required to start."
+site_description: "A field guide to AI agents, with four learning paths from checking a first draft to measuring a controlled improvement. No coding required to start."
 site_url: https://morohn.github.io/agentsphere/
 site_author: agentsphere contributors
 repo_url: https://github.com/MoRohn/agentsphere
@@ -76,6 +76,7 @@ extra_css:
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js
   - javascripts/mermaid.js
+  - javascripts/diagrams.js
 
 extra:
   social:
@@ -93,7 +94,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: as-mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.quotes:
       callouts: true
@@ -121,11 +122,11 @@ nav:
           - How agents remember: docs/01-agent-patterns/how-agents-remember.md
       - Tools and MCP:
           - Overview: docs/02-tools-mcp/index.md
-          - Tools and MCP: docs/02-tools-mcp/tools-and-mcp.md
+          - Tools, MCP and A2A: docs/02-tools-mcp/tools-and-mcp.md
           - Gateways and routing: docs/02-tools-mcp/gateways-and-routing.md
       - Prompting and skills:
           - Overview: docs/03-prompting-skills/index.md
-          - Prompts and skills: docs/03-prompting-skills/prompts-and-skills.md
+          - Prompts, skills and learning: docs/03-prompting-skills/prompts-and-skills.md
           - Creative toolkits: docs/03-prompting-skills/creative-toolkits.md
       - Multi-agent:
           - Overview: docs/04-multi-agent/index.md
@@ -134,7 +135,7 @@ nav:
           - Overview: docs/05-runtime-infra/index.md
           - Cloud and local: docs/05-runtime-infra/cloud-and-local.md
           - Efficient inference: docs/05-runtime-infra/efficient-inference.md
-      - Evals: docs/06-evals/index.md
+      - Evals and reliability: docs/06-evals/index.md
       - Security:
           - Overview: docs/07-security/index.md
           - Threat model: docs/07-security/threat-model.md
@@ -160,7 +161,7 @@ nav:
           - Unstick a loop: docs/09-playbooks/unstick-a-loop.md
       - Hosted agents: docs/10-hosted-agents/index.md
   - Reference:
-      - Social references: docs/references.md
+      - Evidence and sources: docs/references.md
       - Glossary: docs/glossary.md
       - How to read: docs/how-to-read.md
       - Diagram atlas: docs/diagrams.md

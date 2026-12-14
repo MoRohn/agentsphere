@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="830" height="300" viewBox="0 0 830 300" role="img" aria-labelledby="title desc">
-  <title id="title">A chatbot waits. An agent finishes.</title>
-  <desc id="desc">A chatbot gives one reply and waits. An agent keeps working until the job is done, and you check the result.</desc>
-  <text x="40" y="56" fill="#E6EDF3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600">A chatbot waits. An agent finishes.</text>
+  <title id="title">A reply or a next step?</title>
+  <desc id="desc">A chatbot gives one reply and waits. An agent can take another step or stop for review.</desc>
+  <text x="40" y="56" fill="#E6EDF3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="600">A reply or a next step?</text>
   <rect x="40" y="72" width="96" height="5" rx="2" fill="#F5A31A"/>
-  <text x="40" y="112" fill="#C9D1D9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">One replies. The other keeps going until the job is done.</text>
+  <text x="40" y="112" fill="#C9D1D9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18">An agent can act, check the result and stop for help.</text>
   <line x1="40" y1="136" x2="790" y2="136" stroke="#30363D" stroke-width="1.5"/>
   <circle cx="48" cy="176" r="8" fill="#F5A31A"/>
   <text x="72" y="184" fill="#E6EDF3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600">Chatbot</text>

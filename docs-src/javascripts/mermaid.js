@@ -1,5 +1,5 @@
 // Draw Mermaid fences, and draw them again when the palette toggle changes.
-// A fence that includes its own theme config keeps that config.
+// Use a dedicated class so Material does not also replace these nodes.
 (function () {
   var rendering = false;
   var queued = false;
@@ -23,7 +23,7 @@
       queued = true;
       return;
     }
-    var nodes = document.querySelectorAll(".mermaid");
+    var nodes = document.querySelectorAll(".as-mermaid");
     if (!nodes.length) {
       return;
     }
@@ -37,17 +37,38 @@
     window.mermaid.initialize({
       startOnLoad: false,
       securityLevel: "strict",
-      theme: dark ? "dark" : "default",
+      theme: "base",
+      themeVariables: {
+        darkMode: dark,
+        fontFamily: "Segoe UI, Helvetica, Arial, sans-serif",
+        primaryColor: dark ? "#13293D" : "#f2f6fa",
+        primaryTextColor: dark ? "#e6edf3" : "#1f2328",
+        primaryBorderColor: dark ? "#f5a31a" : "#9a5600",
+        lineColor: dark ? "#ffe0b0" : "#424a53",
+        edgeLabelBackground: dark ? "#161b22" : "#ffffff",
+        tertiaryColor: dark ? "#10243f" : "#fff7e9",
+      },
     });
-    Promise.resolve(window.mermaid.run({ querySelector: ".mermaid" })).then(
+    Promise.resolve(window.mermaid.run({ querySelector: ".as-mermaid" })).then(
       function () {
+        nodes.forEach(function (node) {
+          var svg = node.querySelector("svg");
+          if (!svg) return;
+          // Preserve legible labels on narrow screens and pan inside the page.
+          svg.style.minWidth = Math.ceil(svg.viewBox.baseVal.width * 0.9) + "px";
+          node.tabIndex = node.scrollWidth > node.clientWidth ? 0 : -1;
+        });
         rendering = false;
         if (queued) {
           queued = false;
           render();
         }
       },
-      function () {
+      function (error) {
+        console.error("Mermaid could not render a diagram", error);
+        nodes.forEach(function (node) {
+          if (!node.querySelector("svg .node")) node.textContent = node.dataset.agentsphereSource;
+        });
         rendering = false;
         queued = false;
       }

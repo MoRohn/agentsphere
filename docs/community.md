@@ -64,7 +64,7 @@ Follow two or three people whose work matches the path you are on. Karpathy is t
 ## Continue
 
 - [Case studies](08-case-studies/index.md)
-- [Social references & inspirations](references.md)
+- [Evidence and sources](references.md)
 
 ---
 

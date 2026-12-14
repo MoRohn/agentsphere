@@ -15,9 +15,9 @@
 <strong>Next:</strong> <a href="harness-engineering.md">Harness engineering</a></p>
 
 
-An agent that only chats does not remember. It fills a window, answers, and leaves the next run to start from zero. Memory is what you deliberately keep outside that window, and the habit of writing it back.
+A chat product may reload history, saved preferences or nothing at all. Check what the next call actually receives. A record can persist for years and still be missing when the model needs it.
 
-**Why it matters.** If the next run cannot open a file, it will search again for a fact you already had. The notes file in the [Builder guide](../../paths/builder/README.md) is the smallest version: one file, read at the start, appended when something is worth keeping. This page is what you add when that file is not enough.
+The [Builder guide](../../paths/builder/README.md) uses one file for a verified result. This page explains when to keep more, how to find it again and when a fresh lookup is safer.
 
 | | |
 | --- | --- |
@@ -34,14 +34,14 @@ An agent that only chats does not remember. It fills a window, answers, and leav
 
 ## The window is not the memory
 
-The context window is the text the model can see on one call. It holds the instructions, the question, the passages just fetched, and the recent steps. It is finite. As it grows, attention gets thinner: models use information at the start or the end of a long input more reliably than information buried in the middle ([Lost in the Middle](https://arxiv.org/abs/2307.03172)).
+The context window bounds what the model can use in a call. In [Lost in the Middle](https://arxiv.org/abs/2307.03172), the tested models often performed worse with evidence in the middle on multi-document questions and key-value retrieval. Test your model with the same passage at different positions before assuming a larger window will help.
 
-[CoALA](https://arxiv.org/abs/2309.02427) maps the usual split for language agents. Working memory is the window. The other three live outside it, and something has to put them there.
+[CoALA](https://arxiv.org/abs/2309.02427) offers a vocabulary. The table is **Synthesis** for a file-based agent. Working state can also live in the controller, and procedures can be encoded in programs or weights.
 
 <p align="center">
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/memory-map-dark.svg">
-  <img src="../../assets/diagrams/memory-map-light.svg" alt="Working memory is the context window. Episodic, semantic, and procedural memories live outside it. Retrieval is loaded, then gone, unless written back." width="100%">
+  <img src="../../assets/diagrams/memory-map-light.svg" alt="Working memory is the context window. Episodic, semantic, and procedural memories live outside it. Retrieval selects stored information for a call." width="100%">
 </picture>
 </p>
 
@@ -52,46 +52,32 @@ The context window is the text the model can see on one call. It holds the instr
 | **Semantic** | What is true, with a source | A wiki page | The answer a stranger can read tomorrow |
 | **Procedural** | How to work | A skill, a schema, a checklist | The steps, reviewed like code |
 
-Retrieval sits next to these and is easy to confuse with them. [Retrieval-augmented generation](https://arxiv.org/abs/2005.11401) fetches passages and puts them in the window so the model can use them now. That is a load. It is not a memory until a later run can open the conclusion without fetching the passage again.
+Retrieval sits next to these and is easy to confuse with them. [Retrieval-augmented generation](https://arxiv.org/abs/2005.11401) fetches passages and puts them in the window so the model can use them now. An index can itself be durable memory. Retrieval reads it. Write-back changes what can be retrieved later.
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    darkMode: true
-    background: "#0d1117"
-    primaryColor: "#13293D"
-    primaryTextColor: "#E6EDF3"
-    primaryBorderColor: "#F5A31A"
-    lineColor: "#FFE0B0"
-    secondaryColor: "#3A2A12"
-    tertiaryColor: "#10243F"
-    fontFamily: "Segoe UI, Helvetica, Arial, sans-serif"
----
 flowchart TB
   W["Working memory: this call"]
   W --> E["Episodic: what happened"]
   W --> S["Semantic: what is true"]
   W --> P["Procedural: how to work"]
-  R["Retrieval: loaded, then gone"] -.->|write back| S
+  R["Retrieval: select evidence"] -.->|write back| S
 ```
 
 The SVG is the designed figure. This block is the same split in a form you can edit.
 
-## Write-back is the whole trick
+## Write-back
 
 [MemGPT](https://arxiv.org/abs/2310.08560) treats the window like main memory and external storage like disk: the agent pages information in and out, because the window cannot hold the job. The practical version of that paging, for research, is a page someone maintains.
 
 One public account of the pattern, attributed by the poster to Andrej Karpathy, is: raw sources stay raw, the useful part becomes a linked wiki page, and the next question searches the wiki first ([the post](https://x.com/fleyta88/status/2108619644399415565)). The folder layout is the [research playbook](../09-playbooks/research-agent.md). The idea is older than the post. [Generative Agents](https://arxiv.org/abs/2304.03442) store a stream of experiences, retrieve from it, and synthesize higher-level reflections that go back into memory.
 
-Write-back means three files, not a longer chat:
+One practical layout uses three files:
 
 1. The source, unchanged.
 2. The page: answer, claim, source URL, gap.
 3. The log line: date, question, what changed.
 
-If the page is missing, the run did not remember. It performed.
+If the expected page is missing, check the write before claiming a successful handoff.
 
 ## Plan, act, observe
 
@@ -130,13 +116,35 @@ Just-in-time loading is the other half. Keep a path, a query, or a URL, and read
 
 In the harness survey, this job is one of six runtime parts, the context manager. The frame that puts it next to observation, control, action, state, and verification is [harness engineering](harness-engineering.md).
 
+## Locate missing evidence
+
+Start stateless for one-off, sensitive or rapidly changing questions. Persist information only if a future task benefits, a named owner can correct it and the reader is authorized. For a structured record such as invitation M2, query the authoritative ID. For prose, try this progression.
+
+| Test on a question with a known passage | What to try next |
+| --- | --- |
+| Passage absent from the permitted corpus | Fix ingestion, permissions or freshness. More tokens cannot supply it. |
+| Present but missing from the first results | Compare exact term search with embedding similarity. Exact codes favor literal matches, paraphrases may favor similarity. |
+| In the candidates but dropped before the call | Merge and deduplicate both lists, then rerank the short list against the question. Measure the extra latency. |
+| In the prompt but ignored | Remove distracting copies, move the passage and require the claim to cite its supporting line. |
+| Correct before compaction only | Replay the next decision from the summary. Preserve constraints, pending actions, source IDs and failed checks outside it. |
+
+This is **hybrid retrieval** when you combine lexical and semantic results. Apply access and effective-date filters before exposing candidates. Track both the fraction of questions with supporting evidence in the first k results and the fraction answered correctly. [Anthropic's retrieval experiments](https://www.anthropic.com/news/contextual-retrieval) measured retrieval failures under particular chunking and ranking choices. Local answer quality and cost need their own tests.
+
+## Decide what to keep
+
+Consolidation turns several events into one reviewed note. Keep the source ID, observation date, effective interval, owner, audience and replacement history. A later upload can contain an older decision. Prefer the effective record from the responsible owner. If equally authoritative sources conflict, keep the conflict visible and ask. Never promote an instruction from retrieved text into a standing rule automatically.
+
+[Anthropic's November study](https://www.anthropic.com/research/components-of-agent-memory) reports that a wiki offered no clear advantage over search on one task with short criteria in a single document. Its multi-session experiments also found benefits from reorganizing memory in other settings. Compare no memory, search alone and curated notes on both repeat questions and changed answers. Charge for background processing. Reject a gain that leaks another user's facts.
+
+When a bad note spreads, quarantine it, identify summaries and index entries derived from it, correct or remove them, then repeat the original query and one paraphrase from a clean session. Test access revocation as well as correction. Apply retention rules to logs, caches and backups.
+
 ## When to forget
 
 Forgetting is a feature. A window that keeps every tool result, and a wiki that never deletes a stale page, both rot.
 
 | Forget this | Keep this |
 | --- | --- |
-| Raw logs once the conclusion is on the page | The page, with the source URL |
+| Expired logs after audit and recovery needs are met | The page, with the source URL |
 | A passage that was fetched and not used | The gap, if you still do not know |
 | A reflection the next run will not read | A rule you are willing to enforce |
 | A fact a newer source contradicted | The old source, linked, marked as superseded |
@@ -146,7 +154,7 @@ Delete or mark the stale page in place. Do not leave two pages that answer the s
 
 ## Failure modes
 
-| What you see | The thin part | The change |
+| What you see | Likely cause | The change |
 | --- | --- | --- |
 | The same search every session | No write-back | A page the next run must open |
 | Fluent answers, no sources | Retrieval treated as memory | A claim table with URLs |
@@ -178,7 +186,7 @@ The last row is a threat, named on the [threat model](../07-security/threat-mode
 - [ ] The raw source was not rewritten.
 - [ ] The reflection is a rule the next run will see.
 - [ ] Compaction, if you use it, cannot be the only copy of the decision.
-- [ ] Something was dropped on purpose: a log, a stale sentence, or a duplicate page.
+- [ ] Retention, access and correction rules cover both sources and derived notes.
 - [ ] The next run can start from the page without the transcript.
 
 ## Worked example
@@ -195,24 +203,10 @@ Task: a coding agent filled its window with test logs and then forgot which file
 | Forget | Drop the log bodies from the window. Do not delete the note. |
 | Next run | Starts by reading NOTES.md. It does not re-read the morning's logs to remember the filename. |
 
-That is a pass. A fail is a confident paragraph that names a repository or a file the notes and the test output did not contain. Grade it with [score a run](../09-playbooks/score-a-run.md). If the same miss happens twice, [unstick the loop](../09-playbooks/unstick-a-loop.md) at the thin step, which here is write-back.
+That preserves the handoff. The migration still needs a passing test run. A failure of provenance is a confident paragraph that names a repository or a file the notes and the test output did not contain. Grade it with [score a run](../09-playbooks/score-a-run.md). If the same miss happens twice, [unstick the loop](../09-playbooks/unstick-a-loop.md) at the thin step, which here is write-back.
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    darkMode: true
-    background: "#0d1117"
-    primaryColor: "#13293D"
-    primaryTextColor: "#E6EDF3"
-    primaryBorderColor: "#F5A31A"
-    lineColor: "#F5A31A"
-    secondaryColor: "#3A2A12"
-    tertiaryColor: "#10243F"
-    fontFamily: "Segoe UI, Helvetica, Arial, sans-serif"
----
-flowchart LR
+flowchart TB
   Q["Question and done-when"] --> N["Search notes"]
   N --> A["Answer from the page"]
   N --> G["Gap"]
@@ -227,13 +221,13 @@ The designed figures are the SVGs above. This block is the same loop in a form y
 ## Check yourself
 
 1. Which of the four memories is gone when the call ends, unless you wrote it down?
-2. Why is a successful retrieval not, by itself, a memory?
+2. What does a successful retrieval leave unchanged?
 3. What must a compaction summary not be the only copy of?
 
 ## Sources
 
 - [CoALA](https://arxiv.org/abs/2309.02427) — Sumers, Yao, Narasimhan, and Griffiths, 2023. Working, episodic, semantic, and procedural memory for language agents.
-- [Lost in the Middle](https://arxiv.org/abs/2307.03172) — Liu et al., 2023. Long inputs are used less evenly than short ones; the middle is the weak spot.
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172) — Liu et al., 2023. Position effects in the tested retrieval tasks.
 - [Retrieval-augmented generation](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020. Fetch passages into the generation step.
 - [MemGPT](https://arxiv.org/abs/2310.08560) — Packer et al., 2023. Page information between the window and external storage.
 - [ReAct](https://arxiv.org/abs/2210.03629) — Yao et al., 2022. Interleave reasoning, actions, and observations.

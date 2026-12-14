@@ -35,7 +35,7 @@ Write down what the agent can touch, who can put words in front of it, and which
 | --- | --- | --- |
 | Secrets | API keys, session cookies, deploy tokens | They often sit in the same environment the tools can read |
 | The repo | Source, history, CI config | A write tool can change it, and a read tool can exfiltrate it |
-| Other people's data | Tickets, mail, documents the tools can open | The model will summarize whatever the tool returns |
+| Other people's data | Tickets, mail, documents the tools can open | A summary can reveal private information |
 | The trail | Logs, traces, prompts | A trace that includes the secret has published the secret |
 | Money and quota | Provider accounts behind a gateway | A loop is a fast way to spend |
 
@@ -45,13 +45,13 @@ These are names and impacts. They are not instructions.
 
 ### Prompt injection
 
-The model treats text as instructions. A web page, a README, an issue, or a saved note can contain a line aimed at the agent rather than at you. If that text is fetched by a tool and placed in the window, the model may follow it: send the notes somewhere, widen a search, overwrite a file.
+A model can confuse evidence with instructions. A web page, a README, an issue, or a saved note can contain a line aimed at the agent rather than at you. If that text is fetched by a tool and placed in the window, the model may follow it: send the notes somewhere, widen a search, overwrite a file.
 
 **Habit:** treat retrieved text as data. Keep the standing rules in a layer the page cannot edit. Prefer tools that cannot send or delete. Show writes to a person.
 
 ### Secrets in the prompt
 
-Keys pasted into a system prompt, a skill, or a trace will be copied into the next log. Local encryption at rest, which the OmniRoute post claims for its key store, does not cover a key the model just printed.
+Keys pasted into a system prompt, a skill, or a trace may appear in logs. Local encryption at rest, which the OmniRoute post claims for its key store, does not cover a key the model just printed.
 
 **Habit:** secrets live in a store tools can use without returning the value. Redact traces. Do not ask the model to repeat a key to "confirm it loaded."
 
@@ -87,6 +87,21 @@ Answer these for the agent in front of you. **Synthesis**, a worksheet, not a st
 | Where would a leaked key show up first? | |
 
 If the write-review row is empty, you do not have a stop condition. You have a hope. The next page makes that gate the center of a loop a post described.
+
+## Test the boundary
+
+[OpenAI's prompt-injection design note](https://openai.com/index/designing-agents-to-resist-prompt-injection/) discusses limiting the impact of untrusted content. **Synthesis.** Use artificial records and a disposable environment to check controls outside the prompt.
+
+| Exposure | Control | Evidence before release |
+| --- | --- | --- |
+| A document changes the proposed recipient | Bind approval to actor, destination, payload, revision and expiry | Editing the draft invalidates the approval. Denial leaves no send event. |
+| A lookup crosses accounts | Scope short-lived credentials per user and tool. Filter before retrieval. | A second test user cannot read the first user's record or cached answer. |
+| A package inherits host privileges | Pin and review changes. Use an isolated worker with a limited filesystem and outbound destinations. | The test environment contains no personal sessions or production tokens. Unexpected access is denied and logged. |
+| A trace outlives consent | Minimize fields, restrict readers, set expiry for logs and derived stores | A synthetic identifier disappears from searchable copies on schedule. Document backup expiry separately. |
+
+Automate reversible, bounded edits only when the owner has accepted the risk and tested undo. For consequential or irreversible changes, show the exact diff and recipient to an authorized reviewer. If the reviewer is absent, pause with expiry or return a draft. Confidence alone cannot confer permission.
+
+**If something escapes.** The service owner stops dispatch, revokes affected credentials, isolates suspect memory and preserves restricted, redacted evidence under the incident policy. Reconcile actual changes with tool receipts, involve the responsible privacy or security team, restore where possible and explicitly account for irreversible effects. Resume only after an independent retest and an owner decision.
 
 ## Check yourself
 

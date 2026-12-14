@@ -38,9 +38,11 @@ The post is a product introduction. The verbs are map, exploit, secure, probe, s
 | A retest checks that the issues were patched | Per post |
 | How probing or exploitation is done | Not taught. Out of scope for this guide |
 
-## What to steal
+## What to use
 
 The loop with a person on the merge, and a retest that does not trust the agent's summary of itself. Record findings as pages so the next run sees status, not a fresh scan with no memory.
+
+**Synthesis.** For a review drill use a fictional finding with a proposed change and no retest record. Leave it open. Closure requires a reviewer, a matching version and independent evidence of the outcome. Keep sensitive details in a restricted record.
 
 ## What to leave
 

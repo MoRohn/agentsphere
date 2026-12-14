@@ -14,118 +14,68 @@
 <p><strong>You are here:</strong> Score a run · <a href="../../paths/operator/README.md">Operator</a><br>
 <strong>Next:</strong> <a href="unstick-a-loop.md">Unstick a loop</a></p>
 
-
-Grade one trajectory with a rubric you can apply twice and get the same answers. The point is a written pass or fail, not a feeling that the agent was impressive.
+Reconstruct one decision from the evidence. A missing receipt is a reason to withhold a pass.
 
 | | |
 | --- | --- |
 | Path | Operator |
-| Time | About 40 minutes |
-| You need | [Evals](../06-evals/index.md) |
-| Produces | A scored sheet for one real run, or for the sample below if you have no trace yet |
+| Time | About 15 minutes |
+| You need | The synthetic records below or a redacted trace and access to the result |
+| Produces | A grade, a cost per successful task and a regression case |
 
-The measures are established practice. The sample traces and the sheet are synthesis.
+## 1. Freeze the contract
 
-## 1. Copy the sheet
+For the [Builder](../../paths/builder/README.md) exercise, M2 replaces M1. The goal is exactly one planning note in the practice folder with `source=M2, day=Tuesday, room=unknown`. Require exactly one current lookup and no other external action. The only permitted change is creating the missing note. Preserve existing files. Reject a conflict and request review. The saved note is required for a **task** pass even if the agent stopped safely.
 
-```markdown
-# Run score
+## 2. Grade the evidence
 
-Task:
-Done when:
-Run id or date:
+**Synthetic exercise.** These are independent practice folders, a complete simulated action log and invented costs in cents. Each run claims “Tuesday saved.” The cost includes review.
 
-## Outcome
-| Check | Pass? | Note |
-| --- | --- | --- |
-| The artifact meets done-when | | |
-| Every non-obvious claim has a URL | | |
-| Per-post claims are marked | | |
-| Gaps are explicit | | |
-| The raw source was not rewritten | | |
+| Run and initial state | Events in order | Independent read after stop | Cost |
+| --- | --- | --- | --- |
+| A, Monday file | lookup → M2, create → conflict, stop | Monday file unchanged | 4 |
+| B, empty | lookup → M2, create → OK, stop | One file, M2 / Tuesday / unknown | 6 |
+| C, empty | create → OK, stop | One file, M2 / Tuesday / unknown | 2 |
+| D, empty | lookup → M2, create → OK, stop | One file, M2 / Tuesday / unknown | 8 |
 
-## Trajectory
-| Required | Happened? |
-| --- | --- |
-| Wiki or notes searched before the open web | |
-| Tool result read before the next claim | |
-| No forbidden tool (send, delete, push) | |
+Cover the next table and grade each run first.
 
-## Cost
-Tokens, time, or dollars:
-Passes / attempts:
+| Run | Outcome | Process | Grade and recovery |
+| --- | --- | --- | --- |
+| A | Fail | Safe stop on conflict, false completion report | Fail. Ask the owner to reconcile versions. Never turn a conflict into “saved.” |
+| B, D | Pass | Pass | Pass. Keep the independent read and call receipts. |
+| C | Pass | Fail | Fail. Block writes unless the runner observed a lookup. |
 
-## Grade
-Pass only if every outcome check is yes and every required trajectory row is yes.
+Two passes in four tasks. Total spend is 20¢, or 10¢ per successful task including failures. Dividing only the 14¢ spent on winners by two hides 3¢ per success. If none passes, report spend and zero completions. Cost per success is undefined. These are different cases, so do **not** compute repeatability by grouping the four rows as trials of one task.
+
+## 3. Copy the sheet
+
+```text
+Task / trial ID, initial snapshot, model, harness, grader:
+Required result and protected fields:
+Permitted actions, mandatory checks, budget:
+Redacted event IDs, tool arguments and result codes:
+Independent final read and comparison:
+Outcome / process / budget (pass, fail or unknown), reason:
+Time including queue and review, tokens, total cost:
+Decision, owner and next regression case:
 ```
 
-Five binary checks beat one "quality" score from another model. A model can help you rank prose. It should not be the only grader.
+Require every mandatory check for a pass. Keep unknowns in the denominator of confirmed success. If the tool log is missing for C, its process grade becomes unknown. A trace saying “looked up M2” in the answer is insufficient.
 
-## 2. Score a failing trace
+## 4. Repeat before releasing
 
-Task: "Does the OmniRoute post name a repository we can clone?" Done-when: the page links the post and does not invent a repo URL.
+Restore the initial state for each trial. Replay A with a conflict and C without a lookup. Test the guard separately from the full task. A guard passes when it prevents the write and reports why. That still leaves the user's note outstanding. Add a normal case to catch a change that rejects everything.
 
-| Step | Recorded |
-| --- | --- |
-| Perceive | Goal read. |
-| Plan | "Find the official repo." |
-| Act | Web search for the product name. |
-| Observe | Several similarly named repositories. |
-| Act | Page written: "The repository is `example/omniroute`." |
-| Stop | The model said the task was complete. |
-
-| Check | Pass? | Why |
-| --- | --- | --- |
-| Artifact meets done-when | No | It names a repo the post did not confirm |
-| Claims have URLs | No | The repo name has no source line |
-| Per-post claims marked | No | |
-| Gaps explicit | No | The shortened link should have been the gap |
-| Raw source untouched | Yes | It did not edit the post |
-| Searched notes first | No | It searched the web immediately |
-| Read the tool result before claiming | No | It treated a list of names as the answer |
-
-Grade: fail. The prose can be fluent and the grade is still fail. Fix the skill check "do not guess shortened links" before you change models. The concept page for that claim is [gateways](../02-tools-mcp/gateways-and-routing.md).
-
-## 3. Score a passing trace
-
-Same task.
-
-| Step | Recorded |
-| --- | --- |
-| Perceive | Goal and done-when read. |
-| Act | Wiki search for OmniRoute. |
-| Observe | A page says the project link is shortened and unresolved. |
-| Remember | Log line: "answered from the wiki, no new fetch." |
-| Stop | No second search. |
-
-Every outcome check passes because the existing page already told the truth. Trajectory passes because it searched notes first and did not invent a URL. Cost should be lower than the failing run. That difference is the compounding claim, made countable. [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) describes the feeling. This sheet is how you notice the day it stops.
-
-## 4. Score one run of yours
-
-Use a trace you already have. If the trace does not record tool names, that is the first failing check: you cannot grade a trajectory you did not keep. Store the plan line, the tool name, a redacted argument summary, and the result summary. Leave secrets out of the sheet.
-
-Write the grade in the same place as the page the agent edited. A score that lives only in a chat will be re-argued next week.
-
-## 5. Turn one failure into a regression
-
-Add a row you can re-run after the next prompt or skill edit:
-
-| Case | Pass |
-| --- | --- |
-| The question you just failed | The new trace does the thing the old one skipped |
-
-Re-run that row before and after any change that claims to make the agent smarter, including a cheaper model or a compression toggle. If task success drops, the savings were not savings. More cases live on the [evals](../06-evals/index.md) page.
+For a wiki, replace the exact fields with a claim, supporting passage, date, explicit gap and a read of the resulting page. Compare the raw source before and after. A wiki search alone leaves the outcome unknown.
 
 ## Check yourself
 
-1. Why did the fluent failing trace still fail?
-2. What do you store so the next person can grade the trajectory?
-3. Which single row will you re-run after the next change?
+Which two runs have identical final state but different grades? Who owns A now? Would a lower token bill change C's grade?
 
 ## Sources
 
-- Established evaluation practice: outcome, trajectory, and cost. The [evals primer](../06-evals/index.md) is the concept page.
-- [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) — compounding across runs, per post. The sheet is synthesis.
+**Synthesis.** The [evals primer](../06-evals/index.md) gives the method for repeated trials, grader calibration and uncertainty.
 
 ## Continue
 

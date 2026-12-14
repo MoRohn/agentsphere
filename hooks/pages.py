@@ -15,7 +15,7 @@ for Material at build time:
   page does not repeat a link to itself.
 - The home page's banner is the hero. The visible ``# agentsphere`` title is
   left out, because the banner already carries it, and a screen-reader heading
-  keeps the outline. The four level pills become cards whose lines come from
+  keeps the outline. The GitHub level pills are removed and cards replace
   the "Choose a level" table. The guide map drops its copy of that masthead.
   The GitHub files are unchanged.
 """
@@ -123,72 +123,62 @@ def _polish_home(html: str) -> str:
     html = _BANNER_P_RE.sub(lambda match: _tag_p(match.group(0), "as-hero"), html, count=1)
     html = _META_P_RE.sub(lambda match: _tag_p(match.group(0), "as-meta"), html, count=1)
     cards = _level_cards(html)
-    html, count = _LEVELS_P_RE.subn(cards or _keep_level_pills, html, count=1)
+    if cards is None:
+        log.warning("Home page level table did not yield four paths.")
+        return html
+    html, count = _LEVELS_P_RE.subn("", html, count=1)
     if count != 1:
         log.warning("Home page is missing the four level links.")
-    elif cards is None:
-        log.warning("Home page level table did not yield four paths.")
-    return html
+    table, links = cards
+    wrapper = f'<div class="as-scroll">{table}</div>'
+    if wrapper not in html:
+        log.warning("Home page level table is missing its scroll container.")
+    return html.replace(wrapper, links, 1)
 
 
-def _keep_level_pills(match: re.Match) -> str:
-    return _tag_p(match.group(0), "as-levels")
-
-
-def _level_cards(html: str) -> str | None:
-    """Build the four entry cards from the rendered "Choose a level" table."""
-    levels = _levels_from_table(html)
-    if levels is None or len(levels) != 4:
-        return None
-    cards = ["<div class=\"as-levels\">"]
-    for name, href, start, able in levels:
-        cards.append(
-            "<a class=\"as-level\" href=\"{href}\">"
-            "<span class=\"as-level__name\">{name}</span>"
-            "<span class=\"as-level__kicker\">Start here if you</span>"
-            "<span class=\"as-level__line\">{start}</span>"
-            "<span class=\"as-level__kicker\">You will be able to</span>"
-            "<span class=\"as-level__line\">{able}</span>"
-            "<span class=\"as-level__go\">Open the guide</span>"
-            "</a>".format(
-                href=escape(href, quote=True),
-                name=escape(name),
-                start=escape(start),
-                able=escape(able),
-            )
-        )
-    cards.append("</div>")
-    return "".join(cards)
-
-
-def _levels_from_table(html: str) -> list[tuple[str, str, str, str]] | None:
+def _level_cards(html: str) -> tuple[str, str] | None:
     for table in _TABLE_RE.finditer(html):
-        rows = _ROW_RE.findall(table.group(0))
-        if not rows:
+        levels = _levels_from_table(table.group(0))
+        if levels is None or len(levels) != 4:
             continue
-        headers = [_plain_text(cell) for cell in _CELL_RE.findall(rows[0])]
-        try:
-            level_at = headers.index("Level")
-            start_at = headers.index("Start here if you")
-            able_at = headers.index("You will be able to")
-        except ValueError:
-            continue
-        levels: list[tuple[str, str, str, str]] = []
-        for row in rows[1:]:
-            cells = _CELL_RE.findall(row)
-            if len(cells) <= max(level_at, start_at, able_at):
-                continue
-            link = _ANCHOR_RE.search(cells[level_at])
-            if link is None:
-                continue
-            name = _plain_text(link.group(3))
-            href = link.group(2).strip()
-            start = _plain_text(cells[start_at])
-            able = _plain_text(cells[able_at])
-            if name and href and start and able:
-                levels.append((name, href, start, able))
-        return levels
+        cards = ['<div class="as-levels">']
+        for name, href, able in levels:
+            cards.append(
+                f'<a class="as-level" href="{escape(href, quote=True)}">'
+                f'<span class="as-level__name">{escape(name)}</span>'
+                f'<span class="as-level__line">{escape(able)}</span>'
+                f'<span class="as-level__go">Open guide</span>'
+                '</a>'
+            )
+        cards.append("</div>")
+        return table.group(0), "".join(cards)
     return None
+
+
+def _levels_from_table(table: str) -> list[tuple[str, str, str]] | None:
+    rows = _ROW_RE.findall(table)
+    if not rows:
+        return None
+    headers = [_plain_text(cell) for cell in _CELL_RE.findall(rows[0])]
+    try:
+        level_at = headers.index("Level")
+        able_at = headers.index("You will be able to")
+    except ValueError:
+        return None
+    levels: list[tuple[str, str, str]] = []
+    for row in rows[1:]:
+        cells = _CELL_RE.findall(row)
+        if len(cells) <= max(level_at, able_at):
+            return None
+        link = _ANCHOR_RE.search(cells[level_at])
+        if link is None:
+            return None
+        name = _plain_text(link.group(3))
+        href = link.group(2).strip()
+        able = _plain_text(cells[able_at])
+        if name and href and able:
+            levels.append((name, href, able))
+    return levels
 
 
 def _plain_text(fragment: str) -> str:
@@ -203,10 +193,7 @@ def _strip_guide_masthead(html: str) -> str:
 
 
 def _tag_p(html: str, class_name: str) -> str:
-    html = html.replace("<p", f'<p class="{class_name}"', 1)
-    if class_name == "as-levels":
-        html = html.replace("&nbsp;", "")
-    return html
+    return html.replace("<p", f'<p class="{class_name}"', 1)
 
 
 def _details_opt_in(match: re.Match) -> str:

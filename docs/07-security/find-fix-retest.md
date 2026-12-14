@@ -48,10 +48,11 @@ flowchart LR
   Findings --> Review["4 Human review"]
   Review --> Fix["5 Ship the fix"]
   Fix --> Retest["6 Retest"]
-  Retest --> Probe
+  Retest -->|Still open| Probe
+  Retest -->|Verified| Close["Record the result"]
 ```
 
-The SVG makes step 4 larger on purpose. An agent that "secures" a system by patching it unseen has skipped the only step that makes the rest safe to automate.
+The opening image groups these six steps into four stages. Approval covers the exact proposed change. Keep scope limits and independent retesting in place even after approval.
 
 > [!WARNING]
 > **Authorization and altitude.** Run this kind of agent only against systems you are explicitly allowed to test. This page does not explain how to probe, how to exploit, or how to confirm a vulnerability. Those procedures stay out of the guide. The lesson that belongs in a field guide is the gate and the retest.

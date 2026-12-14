@@ -18,7 +18,7 @@
   <a href="CHANGELOG.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg">
-      <img alt="version 0.4.6" src="assets/badges/version-light.svg" height="28">
+      <img alt="version 0.5.0" src="assets/badges/version-light.svg" height="28">
     </picture>
   </a>
   &nbsp;
@@ -32,16 +32,16 @@
   <a href="docs/references.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/badges/references-dark.svg">
-      <img alt="social references and inspirations" src="assets/badges/references-light.svg" height="28">
+      <img alt="Evidence and sources" src="assets/badges/references-light.svg" height="28">
     </picture>
   </a>
 </p>
 
 # agentsphere
 
-**A field guide to AI agents.** A chatbot answers and waits. An agent takes the next steps for you. Start with the level that matches you. No coding required to begin.
+**A field guide to AI agents.** Learn how agents choose their next step, what can go wrong and how to check the result. No code required to start.
 
-<p>
+<p align="center">
   <a href="paths/explorer/README.md"><img src="assets/badges/level-explorer.svg" alt="Explorer" height="28"></a>
   &nbsp;
   <a href="paths/builder/README.md"><img src="assets/badges/level-builder.svg" alt="Builder" height="28"></a>
@@ -51,43 +51,33 @@
   <a href="paths/power-user/README.md"><img src="assets/badges/level-power.svg" alt="Power user" height="28"></a>
 </p>
 
-New here? Open [Explorer](paths/explorer/README.md). It takes about fifteen minutes. You will know what an agent is, and you will have a task you can paste into one.
-
-The rest of the pages live in [`docs/`](docs/README.md). Posts and papers that shaped them are in [Social references & inspirations](docs/references.md). A claim from a post stays linked. A claim from a paper stays linked too.
-
 ## Choose a level
 
-<p align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/journey-map-dark.svg">
-  <img src="assets/diagrams/journey-map-light.svg" alt="Four levels: Explorer tries one safely, Builder leaves a page, Operator leaves a score, Power user changes one thing." width="100%">
-</picture>
-</p>
+| Level | Start here if you | You will be able to |
+| --- | --- | --- |
+| [Explorer](paths/explorer/README.md) | are trying your first task | Check a draft against its sources. |
+| [Builder](paths/builder/README.md) | want a working agent | Build a helper that verifies a saved note. |
+| [Operator](paths/operator/README.md) | run agents for a team | Score reliability and rehearse a rollback. |
+| [Power user](paths/power-user/README.md) | need to fix a failure | Test one change against a baseline. |
 
-| Level | Start here if you | Open the guide | You will be able to |
-| --- | --- | --- | --- |
-| **[Explorer](paths/explorer/README.md)** | have never used an agent, or you only know chatbots | [Explorer](paths/explorer/README.md) | explain an agent in everyday words, and try one safely |
-| **[Builder](paths/builder/README.md)** | want to make one | [Builder](paths/builder/README.md) | build one small agent: a loop, a tool, notes, a skill, and a check |
-| **[Operator](paths/operator/README.md)** | run agents for a team | [Operator](paths/operator/README.md) | choose where a job runs, and score it |
-| **[Power user](paths/power-user/README.md)** | already run them, and one is stuck | [Power user](paths/power-user/README.md) | fix it by changing one thing |
+[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.0](CHANGELOG.md)
 
-The short sequences and the readiness checks: [Learning paths](docs/learning-paths.md).
+## Would you accept this draft?
 
-| If you need to | Open |
-| --- | --- |
-| Explain an agent to someone else | [Foundations](docs/00-foundations/index.md) |
-| See why the same model scores differently | [Harness engineering](docs/01-agent-patterns/harness-engineering.md) |
-| Leave notes the next chat can find | [Wiki memory](docs/01-agent-patterns/wiki-memory.md), then the [research playbook](docs/09-playbooks/research-agent.md) |
-| Save a repeated job so you stop pasting it | [Write a skill](docs/09-playbooks/write-a-skill.md) |
-| Choose your laptop or a cloud computer | [Operate agents](docs/09-playbooks/operate-agents.md) |
-| Decide whether a middleman can read your prompts | [Review a gateway](docs/09-playbooks/review-a-gateway.md) |
-| Tell whether a change helped | [Score a run](docs/09-playbooks/score-a-run.md) |
-| Stop an agent that repeats itself or invents facts | [Unstick a loop](docs/09-playbooks/unstick-a-loop.md) |
-| Compare Grok Bot, Dots, Muse, and Claude | [Hosted agents](docs/10-hosted-agents/index.md) |
+An organizer replaces “Monday in Room 3” with “Tuesday, location pending.” Your agent drafts **Tuesday in Room 3** and cites the update.
 
-## The idea under the guide
+<details>
+<summary>Check the answer</summary>
 
-The AI model writes the next step. The system around it decides what the model can see, what it may do, what it remembers, and when it must stop. This guide calls that system the **harness**. Guo, Hao, Wang, and colleagues lay this out in [From Question Answering to Task Completion: A Survey on Agent System and Harness Design](https://arxiv.org/abs/2606.20683). The full page is [Harness engineering](docs/01-agent-patterns/harness-engineering.md).
+Reject the room. The update supports Tuesday and says nothing about keeping the old location. Write **Tuesday, room unknown**. A source can be genuine and still fail to support the claim beside it.
+
+[Try the ten-minute exercise](paths/explorer/README.md) or [run the check in Python](paths/builder/README.md#rehearse-the-loop).
+
+</details>
+
+## Inside an agent
+
+The model proposes a step. The **harness** is the software around it that chooses what the model sees, controls its tools and checks what happened. Follow [one trip through the loop](docs/00-foundations/the-agent-loop.md) or explore [the six responsibilities](docs/01-agent-patterns/harness-engineering.md) from [Guo et al.](https://arxiv.org/abs/2606.20683).
 
 <p align="center">
   <picture>
@@ -95,13 +85,6 @@ The AI model writes the next step. The system around it decides what the model c
   <img src="assets/diagrams/harness-hero-light.svg" alt="A model inside a six-part harness: observation, context, control, action, state, and verification." width="100%">
 </picture>
 </p>
-
-| | The model alone | The model plus the harness |
-| --- | --- | --- |
-| What it can do | Suggest a next step in words | See, act, save, and check that step |
-| What is still there tomorrow | Only this chat, if you leave it open | Pages, files, and saved steps |
-| What a score means | "The model scored N" | "This model, in this setup" |
-| Where you change it | A longer prompt | The weak piece: what it sees, what it may do, what it remembers, or the check |
 
 <details>
 <summary>The six parts, in one screen</summary>
@@ -115,13 +98,25 @@ The AI model writes the next step. The system around it decides what the model c
 | State | What is still there tomorrow | [Wiki memory](docs/01-agent-patterns/wiki-memory.md) |
 | Verification | The check before the result counts | [Threat model](docs/07-security/threat-model.md) |
 
-People still mix four habits: a careful prompt, a careful packet of context, a harness around the model, and training that leaves access and safety outside the weights. A later habit does not retire an earlier one.
-
 </details>
+
+## Follow a decision
+
+| If the question is… | Start here |
+| --- | --- |
+| Does this need an agent? | [A script, workflow or delegated decision](docs/00-foundations/what-is-an-agent.md#how-much-choice-does-the-job-need) |
+| What should survive the next call? | [Memory and retrieval](docs/01-agent-patterns/how-agents-remember.md#locate-missing-evidence) |
+| Is it learning when I correct it? | [Prompts, skills and training](docs/03-prompting-skills/prompts-and-skills.md#what-actually-learned) |
+| Should I run several agents? | [Compare with a single worker](docs/04-multi-agent/orchestration.md#does-the-split-pay-for-itself) |
+| What if the worker crashes after saving? | [Safe resumption](docs/01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) |
+| Can I count on it every time? | [Repeated trials](docs/06-evals/index.md#one-win-or-every-time) |
+| Which hosted product fits? | [Access, cost and operating limits](docs/10-hosted-agents/index.md) |
+| What should wait for approval? | [Permission boundaries](docs/07-security/threat-model.md#test-the-boundary) |
 
 ## Map
 
-Eleven sections. Each card is a link. The pill is who the section is written for.
+<details>
+<summary>Browse all eleven sections by topic and level</summary>
 
 <p>
 <a href="docs/00-foundations/index.md"><picture>
@@ -170,7 +165,7 @@ Eleven sections. Each card is a link. The pill is who the section is written for
 <p>
 <a href="docs/08-case-studies/index.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map/stories-dark.svg">
-  <img alt="Case studies. Real projects, told without the hype. Power user." src="assets/map/stories-light.svg" width="400">
+  <img alt="Case studies. Compare claims with evidence. Power user." src="assets/map/stories-light.svg" width="400">
 </picture></a>
 <a href="docs/09-playbooks/index.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map/playbooks-dark.svg">
@@ -185,114 +180,18 @@ Eleven sections. Each card is a link. The pill is who the section is written for
 </picture></a>
 </p>
 
-Same links, as text:
-
-- [Foundations](docs/00-foundations/index.md) — what an agent is, in everyday words.
-- [Agent patterns](docs/01-agent-patterns/index.md) — how an agent chooses its next step.
-- [Tools](docs/02-tools-mcp/index.md) — how it connects to apps, files, and the web.
-- [Prompting and skills](docs/03-prompting-skills/index.md) — instructions you write once and reuse.
-- [Multi-agent](docs/04-multi-agent/index.md) — several helpers sharing one job.
-- [Runtime and infra](docs/05-runtime-infra/index.md) — your laptop, or a cloud computer.
-- [Evals](docs/06-evals/index.md) — how you tell the work is actually finished.
-- [Security](docs/07-security/index.md) — what it may do, and what you should check.
-- [Case studies](docs/08-case-studies/index.md) — real projects, told without the hype.
-- [Playbooks](docs/09-playbooks/index.md) — exercises you can follow in one sitting.
-- [Hosted agents](docs/10-hosted-agents/index.md) — products you can try without installing code.
-
-Also: [glossary](docs/glossary.md), [how to read a claim](docs/how-to-read.md), [community list](docs/community.md), [diagram atlas](docs/diagrams.md), [social references & inspirations](docs/references.md). The shelf behind the harness page is [Guo et al. 2026](https://arxiv.org/abs/2606.20683).
-
-## Products you can rent
-
-Some agents are not a repo you clone. They are a product that already chose the computer, the memory, and the gate. The page reads official docs opened on 11 October 2026 and maps each product onto the six harness parts. A feature that was not on those pages is not listed.
-
-<p align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/hosted-agents-dark.svg">
-  <img src="assets/diagrams/hosted-agents-light.svg" alt="Grok Bot, Muse, and Dots keep a cloud computer. Claude and Copilot Studio act on a machine you can point at." width="100%">
-</picture>
-</p>
-
-The comparison, the limits, and the power-user checklist are [Hosted agents](docs/10-hosted-agents/index.md).
-
-## How a research agent keeps what it learns
-
-An agent remembers only what it writes down outside the context window. The window is working memory: rebuilt every call, and worse at using a fact buried in the middle of a long input than a fact at either end. Episodic memory is the trace of what happened. Semantic memory is a page that says what is true, with a source. Procedural memory is a skill or a checklist. A search that pastes passages into the window is not a fifth kind. It is a load. It becomes memory when the conclusion is written back.
-
-<p align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/knowledge-flow-dark.svg">
-  <img src="assets/diagrams/knowledge-flow-light.svg" alt="Six moves: name the question, search notes, read sources, write the page, reflect, and let the next run start from that page." width="100%">
-</picture>
-</p>
-
-<p align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/memory-map-dark.svg">
-  <img src="assets/diagrams/memory-map-light.svg" alt="Working memory is the context window. Episodic, semantic, and procedural memory live outside it. Retrieval is loaded for one call unless it is written back." width="100%">
-</picture>
-</p>
-
-| Memory | Lives | Survives the call? |
-| --- | --- | --- |
-| Working | The window | No |
-| Episodic | Traces, logs, reflections | Yes, if you stored them |
-| Semantic | Wiki pages with sources | Yes, if you update them |
-| Procedural | Skills and checklists | Yes, if they are files |
-
-The loop in the first figure is how a research agent uses those stores. Name the decision and the done-when. Search notes and past traces before the open web. Read sources without rewriting them. Write one page: answer, evidence, gap. Reflect as a rule the next run will see, and drop what that rule does not need. The next question starts on the page.
-
-Three methods sit on top of that loop.
-
-| Method | The move | Where to read it |
-| --- | --- | --- |
-| Plan, act, observe | Interleave a step with a check of what the tool returned | [ReAct](https://arxiv.org/abs/2210.03629) |
-| Reflection | Store a judgment that changes the next attempt | [Reflexion](https://arxiv.org/abs/2303.11366), [Generative Agents](https://arxiv.org/abs/2304.03442) |
-| Notes and compaction | Keep a file outside the window. Summarize the window without making the summary the only copy of the decision | [Context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
-
-<details>
-<summary>Patterns, and what to forget</summary>
-
-Five patterns follow from those methods.
-
-| Pattern | Use it when |
-| --- | --- |
-| Notes first | The question might already have a page |
-| One page per question | A stranger should be able to answer tomorrow |
-| Claim, source, gap | A number or a product feature is in play |
-| Reflection as a rule | The same miss will happen again |
-| Compact the trace, keep the note | The window is mostly tool output |
-
-Forget on purpose. Raw logs can go once the conclusion is on the page. A stale page cannot stay beside a newer one. A reflection nobody will read is just more text in the window.
-
 </details>
 
-| What you see | Change this |
-| --- | --- |
-| The same search every session | Write the page |
-| A fluent answer with no source | Stop treating retrieval as memory |
-| After a summary, it forgot the task | Put the decision in a note |
-| The same mistake, plus a long self-critique | Store a rule where the next run looks first |
-
-**Checklist.** Done-when is written first. Notes are searched before the web. The page has an answer, a source, and a gap. The raw source was not edited. Something was dropped on purpose. The next run can start without the transcript.
-
-**A worked pass.** The window is full of test logs and the agent has forgotten the file it was migrating. The note already names `billing/client.ts`. The run writes the failing assertion into the note, leaves the log on disk, and drops the log body from the window. The next run opens the note. It does not reread the morning's logs to recover a filename.
-
-The full argument, the paper list, and a longer example: [How agents remember](docs/01-agent-patterns/how-agents-remember.md).
+Prefer text? [Open the guide index](docs/README.md#sections) or [choose a hands-on playbook](docs/09-playbooks/index.md).
 
 ## How claims are marked
 
-| Mark | Meaning |
+Research cutoff **13 December 2026**. The [evidence record](docs/references.md#evidence-record) links the findings, versions and limits behind this edition.
+
+| Label | Meaning |
 | --- | --- |
-| **Established** | Widely documented practice, a public paper, or an official project page |
-| **Per post** | Stated in a cited post. Kept, linked, and left unverified by this guide |
-| **Synthesis** | This guide's own organization of the two |
+| **Established** | A bounded finding or specification, with the conditions that support it |
+| **Per post** | A linked claim awaiting independent verification |
+| **Synthesis** | Guidance or an exercise developed for this guide |
 
-Read the short rules before you quote a number from these pages: [How to read agentsphere](docs/how-to-read.md).
-
-## Social references & inspirations
-
-The posts, articles, and repositories behind the pages are listed, with the page each one shaped, in [Social references & inspirations](docs/references.md).
-
-## Extend the guide
-
-The writing rules live in [CONTRIBUTING](CONTRIBUTING.md). New material is a page a reader will open, with the source linked and the claim marked.
+[How to read a claim](docs/how-to-read.md) · [Diagram atlas](docs/diagrams.md) · [Contribute a correction](CONTRIBUTING.md)

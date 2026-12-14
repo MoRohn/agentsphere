@@ -35,7 +35,7 @@ The references assume this picture and then push on one part of it: memory that 
 
 ## Practice
 
-New here? Do the [Explorer walkthrough](../../paths/explorer/README.md) first. It is fifteen minutes and does not ask you to code. When you want to sketch an agent on one page, use [your first agent](../09-playbooks/first-agent.md).
+New here? Do the [Explorer walkthrough](../../paths/explorer/README.md) first. It is about ten minutes and does not ask you to code. When you want to sketch an agent on one page, use [your first agent](../09-playbooks/first-agent.md).
 
 ## Continue
 

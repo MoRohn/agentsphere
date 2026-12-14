@@ -24,7 +24,7 @@ The shape of a good edit is the memory pattern in [wiki memory](docs/01-agent-pa
 
 ## Principles
 
-1. **Cite the URL.** A claim that comes from a post, a paper, or a repository names that source and links it. If the source is new, add a row to [Social references & inspirations](docs/references.md) and name every page that cites it.
+1. **Cite the URL.** A claim that comes from a post, a paper, or a repository names that source and links it. If the source is new, add a row to [Evidence and sources](docs/references.md) and name every page that cites it.
 2. **Mark the claim.** Use **Established**, **Per post**, or **Synthesis**, as defined in [how to read](docs/how-to-read.md). A number, a repo count, a speedup, or a product feature from a post is **per post** until a primary source is opened and named.
 3. **Do not invent the missing link.** If a post only offers a shortened URL, send the reader to the post. Do not guess the destination.
 4. **One idea, one home.** Prefer updating an existing page to opening a near-duplicate. A case study may retell a source, and it should link to the concept page rather than fork the explanation.
@@ -52,7 +52,21 @@ On Windows, activate with `.venv\Scripts\activate`.
 
 Open the URL the command prints, usually http://127.0.0.1:8000. Use the light and dark toggle in the header, and open a page that has a diagram, not only the home page.
 
-Before you open a pull request, run `mkdocs build --strict`. The build stops if a relative link or an anchor does not resolve.
+Before opening a pull request, run both checks from the root.
+
+```bash
+python -m unittest discover -s tests -v
+mkdocs build --strict
+```
+
+The tests extract the examples from the published Markdown and run the offline path in temporary folders. They check the Power user comparison and diagram pairs too. The optional SDK paths require separate verification. A strict build checks Markdown navigation and anchors plus media through the build hook. Also inspect rendered HTML links, external destinations and Mermaid output. Neither command demonstrates deployment.
+
+## Review evidence when it changes
+
+- Add the claim, source link, publication or revision date, relevant version, evidence type, limitation and affected page links to the [evidence record](docs/references.md#evidence-record). Keep the claim itself beside its source in the lesson. For an undated living page record the access date and avoid assigning historical availability.
+- Describe provider results as reported, separate from independent measurements. Follow citations to the original release and check later audits. Record incompatible baselines and corrections. A working URL alone establishes very little.
+- Revisit hosted pages and prices before each edition, protocols on revision, and SDK pins on upgrade. Test the documented install in a new environment. Use a local model fixture to exercise the tool call, final response and rejection path. Identify any paid or authenticated steps you did not test.
+- Walk the four exercises from empty folders. Keep fictional inputs visibly labeled. Check one failed run, one resumed run and one earlier success before calling a change an improvement. Record coverage and remaining uncertainty in the changelog.
 
 `docs-src/` is how MkDocs sees this repository. It is symlinks to `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/`, `paths/`, and `assets/`. A new page in those directories is picked up. A new markdown file beside this one needs a symlink there too.
 
@@ -63,7 +77,7 @@ Before you open a pull request, run `mkdocs build --strict`. The build stops if 
    - **Add** a page when the topic is new. Put it in the closest section, and add it to that section's `index.md` and to [docs/README.md](docs/README.md).
    - **Appendix** account lists and link dumps without a method in [community](docs/community.md) or a short case-study note, and say why they are thin.
 2. On the concept page, write the idea in the guide's voice. Put figures from a post in a claim table. Link the post. If you checked a paper or an official repo, link that too and say what it supports.
-3. If the source is not already listed, add a row to [Social references & inspirations](docs/references.md), including every page that cites it.
+3. If the source is not already listed, add a row to [Evidence and sources](docs/references.md), including every page that cites it.
 4. If the change affects an architecture the guide draws, update the SVG and the Mermaid block together. See the [diagram atlas](docs/diagrams.md).
 5. Add a case-study page only when the story is useful on its own. Otherwise a section in an existing case study is enough.
 6. Update [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, then move that text into a version section when a batch ships.

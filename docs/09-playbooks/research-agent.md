@@ -24,7 +24,7 @@ The notes file in the [Builder guide](../../paths/builder/README.md) is one page
 | Path | Power user |
 | Time | About 90 minutes the first time |
 | You need | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
-| Produces | A folder layout, five rules, and one page written from a real source |
+| Produces | A folder layout, seven rules, and one page written from a real source |
 
 This is synthesis on top of [@fleyta88](https://x.com/fleyta88/status/2108619644399415565). The post names the three pieces. The files below are a concrete way to keep them. They are not a recovered Karpathy repository.
 
@@ -47,9 +47,9 @@ Keep `raw/` boring. A file's name can include the date and the author. Do not su
 Put these rules in `SCHEMA.md`. Edit them when they fail you. Do not keep a second copy in a chat.
 
 1. Search `wiki/` before opening `raw/`.
-2. If the wiki answers, say so in `log.md` and stop.
+2. If the wiki answers with a current, authorized source revision, record the match in `log.md` and stop. Treat uncertain freshness as a gap.
 3. If it does not, read the smallest raw set that could answer, then write or update one page.
-4. Every non-obvious claim on that page has a source path or URL, and a status: established or per post.
+4. Every non-obvious claim on that page has a source path or URL, and a status: established, per post or synthesis.
 5. Gaps are a heading, not an absence. Stale claims get corrected in place, with the new source, and the old source stays linked.
 6. `raw/` is not rewritten to match the conclusion.
 7. Stop when the page exists and the log line is written. A second pass needs a new question.
@@ -61,8 +61,8 @@ Short on purpose:
 ```text
 You are maintaining research/wiki using research/SCHEMA.md.
 Search the wiki before the raw files.
-Write the answer back into a page before you stop.
-Mark claims you cannot verify as per post.
+Update only when needed. Reopen the result and log the decision.
+Use per post only for a claim you can trace to a specific post.
 Do not invent URLs, numbers, or repository names.
 ```
 
@@ -77,17 +77,17 @@ Watch the trajectory.
 | You want to see | You want to stop the run if |
 | --- | --- |
 | A wiki search first | It opens raw files before looking |
-| One page updated | It answers only in the chat |
+| One page checked or updated | It answers only in the chat |
 | A gap written down | It fills the gap with a plausible URL |
 | A log line | It starts a second, unrequested research pass |
 
 ## 5. Ask the same question tomorrow
 
-The second run is the eval. It should search the wiki and get cheaper. If it re-reads everything, the page is in the wrong shape: the answer is buried, or the title would not match a search. Fix the page, not the model. The regression cases live in [evals](../06-evals/index.md).
+Repeat with the same source and then a replacement. With M1 followed by M2 from [Explorer](../../paths/explorer/README.md), the old Monday note must give way to Tuesday and an unknown room. Check both the saved page and the next answer. If Monday returns, inspect the index and cached summaries. Compare total read and maintenance cost against fresh lookup using [evals](../06-evals/index.md).
 
 ## 6. Cite it the way this guide does
 
-When the source is someone else's post, link the status, mark the claim **per post**, and add the post to [Social references & inspirations](../references.md) if it shaped a page. The rules are in [CONTRIBUTING](../../CONTRIBUTING.md). Your personal wiki can be looser. The moment other people will read it, use the same claim labels.
+When the source is someone else's post, link the status, mark the claim **per post**, and add the post to [Evidence and sources](../references.md) if it shaped a page. The rules are in [CONTRIBUTING](../../CONTRIBUTING.md). Your personal wiki can be looser. The moment other people will read it, use the same claim labels.
 
 ## Check yourself
 

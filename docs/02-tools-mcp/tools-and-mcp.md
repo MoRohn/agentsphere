@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/mcp-dark.svg">
-  <img src="../../assets/diagrams/mcp-light.svg" alt="An agent host talks to a model API and, through an MCP client, to files, tools, and other agents." width="100%">
+  <img src="../../assets/diagrams/mcp-light.svg" alt="The model proposes a call. The host checks it and uses an MCP client to contact a server." width="100%">
 </picture>
 </p>
 
@@ -15,7 +15,7 @@
 <strong>Next:</strong> <a href="gateways-and-routing.md">Gateways and routing</a></p>
 
 
-The model decides. A tool does. A protocol is the agreement that lets many tools plug into many hosts without a custom integration each time.
+The model proposes. The host checks. A tool acts. A protocol is the agreement that lets many tools plug into many hosts without a custom integration each time.
 
 **Why it matters.** Without a tool, the agent can only talk. MCP matters when that tool should plug into more than one host. The smallest version is one function in the [Builder guide](../../paths/builder/README.md): the model asks, your code runs, the text comes back. This page is the contract around that function. One action per tool. A tool that both reads and sends hides the send.
 
@@ -41,27 +41,37 @@ From foundations, a tool has a name, a schema, a side effect, a permission, and 
 | The result includes failure | The observe step needs the error, not a cheerful summary |
 | Arguments are data | File paths and URLs are inputs. Instructions hiding in those inputs are a threat, covered in [security](../07-security/threat-model.md) |
 | The smallest permission | A docs agent that can rewrite production is a bug you have not met yet |
-| A person sees writes | Reads can be wide. Writes, sends, and deletes get a review or a very small allow-list |
+| A person sees writes | Limit reads by actor and purpose. Writes, sends, and deletes get a review or a very small allow-list |
+
+## From proposal to receipt
+
+**Synthesis.** Start with a direct function or API when one application owns both ends. Suppose the model requests `read_invite` with `{"id":"M2"}`. A schema can require a string and reject unknown keys. Even perfectly structured arguments might name another team's meeting. Resolve the caller from the session, verify access, validate the result and return an explicit status and revision. Treat text inside the result as data.
+
+| Result | Next decision |
+| --- | --- |
+| Wrong type or missing field | Reject before dispatch and return a narrow correction |
+| Denied or expired access | Stop for authorization. Never widen scope by switching tools. |
+| Read timed out | Retry within the deadline with a bounded delay if transient |
+| Write timed out | Outcome unknown. [Reconcile by operation ID](../01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write). |
+| Success response | Compare the authoritative state with the requested change |
+
+If the only interface is a browser, constrain the account and destinations, reobserve after navigation and verify the record by identifier. A click on “Save” is weak evidence. Prefer an API when it exposes explicit failure codes and a way to confirm the effect.
 
 ## MCP
 
-**MCP** (Model Context Protocol) is an open protocol for connecting an agent host to external tools and data. The host embeds an MCP client. Each external capability is an MCP server: a file tree, a browser, a ticket system, a database. The model sees a list of tools with schemas. Calling one is an ordinary tool call. The protocol is what makes that list portable across hosts.
-
-In the harness survey, a tool schema is the action interface, and the description that lands in the window is also context. MCP is one way to draw that boundary. The six-part frame is [harness engineering](../01-agent-patterns/harness-engineering.md).
+**Established for [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28).** A host can use an MCP client to discover capabilities on a server. Servers can expose tools, resources and prompts. A host decides which of those to show the model and when to invoke them.
 
 ```mermaid
-flowchart TD
-  Host["Agent host"] --> Model["Model API"]
-  Host --> Client["MCP client"]
-  Client --> Files["Server: files and docs"]
-  Client --> Tools["Server: browser, shell, APIs"]
-  Client --> Other["Another agent"]
+flowchart TB
+  Model["Model"] -->|Proposal| Host["Host and MCP client"]
+  Host -->|Allowed call| Server["MCP server"]
+  Server -->|Result| Host
+  Host -->|Observation| Model
 ```
 
-The SVG at the top is the same picture, with the other-agent box marked as the piece a post claims rather than the piece the protocol itself requires.
+The [revision notes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) remove the old initialization handshake and protocol sessions. Requests carry version and client capabilities in `_meta`. Servers must implement `server/discover`. Clients can use it for version selection. If a job needs state across calls, pass an explicit scoped handle. Do not mix these assumptions with an older SDK that expects `initialize`.
 
-> [!TIP]
-> **Established.** MCP is the protocol. It is not a particular vendor's agent, and it is not a model. A host can speak MCP and still be a poor agent if the loop, the memory, or the stop rule is weak.
+For a server advertising tools, follow pagination on [`tools/list` and invoke with `tools/call`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Restrict discovery by identity and narrow the visible list for the task. Refresh after changes. Test unknown names, schema changes and an `isError` result inside a successful protocol response. A request for more input is still pending. The [authorization profile](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) is optional and targets HTTP. A local stdio process needs its own restricted environment. Enforce object permissions in the service either way.
 
 > [!NOTE]
 > **Per post.** [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) says the OmniRoute gateway has "full support" for MCP and for an agent-to-agent architecture, used for automated model-pool management. That is a product claim. It is not a statement that every MCP host routes models, and it does not name a protocol version. The gateway's other claims are on the [next page](gateways-and-routing.md).
@@ -69,6 +79,10 @@ The SVG at the top is the same picture, with the other-agent box marked as the p
 ## Agent-to-agent, beside tools
 
 A tool returns data or a side effect. An **agent-to-agent** handoff gives another agent a goal and a boundary, and takes back a result. Use a handoff when the subtask needs its own loop. Use a tool when you want one action and one observation.
+
+The [A2A specification v1.0.1](https://a2a-protocol.org/v1.0.1/specification/) describes an **Agent Card** advertising interfaces and skills. Select a compatible binding and protocol version (such as `1.0`). A sent message may return a direct message or a task with status and artifacts. Record the task ID, handle an input request, and check terminal status and returned evidence before accepting work. Authenticate the remote service separately. A card describes capability, not trust.
+
+A local function can wrap an agent. An MCP tool can front a long job. A2A is useful when another service owns the task lifecycle. For a helper in your own process a plain function or queue may suffice. A [skill file](../03-prompting-skills/prompts-and-skills.md) supplies procedure. It does not transport calls. Pin both endpoints and run discovery, allowed and denied calls, interruption and cancellation in staging before claiming compatibility.
 
 The orchestration page is what a handoff looks like when a lead agent plans the phases: [orchestration](../04-multi-agent/orchestration.md).
 
@@ -84,7 +98,7 @@ MCP attaches tools and data to the host. A **gateway** attaches the host's model
 
 ## Sources
 
-- Established account of tool contracts and of MCP as an open protocol for tools and data.
+- Protocol rules follow the linked specifications. The contract and failure table are **Synthesis**.
 - [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) — 2026-10-08. MCP and agent-to-agent claims, per post.
 
 ## Continue

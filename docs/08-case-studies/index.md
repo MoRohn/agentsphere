@@ -15,7 +15,7 @@
 <strong>Next:</strong> <a href="compounding-wiki.md">Compounding wiki</a></p>
 
 
-Each study is one real project, told from the posts that described it. The claim stays attached to the person who made it. Read these when you want the story, not a new definition.
+These studies examine claims in posts. They are not deployment reports. The claim stays attached to the person who made it. Read these when you want the story, not a new definition.
 
 | | |
 | --- | --- |
@@ -36,7 +36,7 @@ Two posts are not case studies. The account list from [@ai_explorer25](https://x
 
 ## Practice
 
-Open the post beside the study. If the page and the post disagree, the page is wrong until you edit it.
+Open the post beside the study. Correct any misquotation. For a factual disagreement check the primary source, version and date before deciding which claim to keep.
 
 ## Continue
 

@@ -15,7 +15,7 @@
 <strong>Next:</strong> <a href="local-inference.md">Local inference</a></p>
 
 
-Two catalogs: a stack for agent-made motion, and a list of places to steal visual craft for websites.
+Two catalogs: a stack for agent-made motion, and a list of references for visual craft for websites.
 
 | | |
 | --- | --- |
@@ -40,15 +40,15 @@ Two catalogs: a stack for agent-made motion, and a list of places to steal visua
 | scrolltide.co is the first of the ten site resources, with the post's asset counts | The domain was resolved. The counts are per post |
 | The other nine site links | Only inside the post |
 
-Names and blurbs for all twenty, and descriptions for all ten, are on the [concept page](../03-prompting-skills/creative-toolkits.md). They are not repeated here so the two pages cannot drift in opposite directions.
+The [concept page](../03-prompting-skills/creative-toolkits.md) turns the catalogs into acceptance tests. Unresolved URLs stay with the original posts.
 
-## What to steal
+## What to use
 
 One engine, one skill, one reference. Read them before an install script runs. The [craft playbook](../09-playbooks/skills-and-craft.md) is that sequence.
 
 ## What to leave
 
-A blanket `npx` of every name in the thread. The GSAP line in the post mentions `npx skills add greensock/gsap-skills`. That is a command the post printed, not a command this guide is telling you to run sight-unseen.
+Bulk installation. If one package cannot be tied to a reviewed revision, leave it out. Check the rendered artifact with the remaining stack and record the missing capability.
 
 ## Sources
 

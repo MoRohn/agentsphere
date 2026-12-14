@@ -15,7 +15,7 @@
 <strong>Next:</strong> <a href="the-agent-loop.md">The agent loop</a></p>
 
 
-A chatbot answers and waits. An agent keeps going: it looks things up, takes actions, and has to stop. The **model** is the AI that chooses the next step. The rest of this page is the other pieces you can point at in a product you already use.
+An **assistant** is a role a product plays for you. A **model** turns input into predictions. In the language-model agents covered here, software delegates some choices about what to do next to the model, acts in an environment and feeds the results back. A chat window can be the front door to any of these systems.
 
 | | |
 | --- | --- |
@@ -26,7 +26,7 @@ A chatbot answers and waits. An agent keeps going: it looks things up, takes act
 ## What you will be able to do
 
 - Point at the six parts of an agent in a product you already use.
-- Tell a long chat from an agent by looking at tools, memory, and the stop rule.
+- Find the decision the model is allowed to make.
 - See which part each reference is actually about.
 
 ## The six parts
@@ -35,27 +35,26 @@ These six are a way to look at a product. A later page, [Harness engineering](..
 
 | Part | What it is | If it is missing |
 | --- | --- | --- |
-| **Model** | The component that chooses the next step from the text it can see | You have a script, which can still be the right tool |
-| **Instructions** | The standing rules: role, format, what "done" means | The model invents a new job on every turn |
-| **Tools** | Actions with a name and a side effect: read, search, write, call an API | The model can only talk |
-| **Memory** | State that survives a step, and the state you mean to survive a session | The next run starts from zero |
+| **Model** | Proposes an action from the input it receives | You have a script, which can still be the right tool |
+| **Instructions** | The standing rules: role, format, what "done" means | The goal may be ambiguous |
+| **Tools** | Named operations, some of which change state: read, search, write, call an API | The model can only talk |
+| **Memory** | State that survives a step, and the state you mean to survive a session | The next run may need the same facts again |
 | **Environment** | Where the loop runs: a laptop, a CI job, a remote machine, a browser | You cannot say who can see the files or the keys |
 | **Stop** | The condition that ends the loop | The run continues until the budget does |
 
-> [!TIP]
-> **Established.** Products market "agents" for very different stacks. The six parts are a way to look past the label. A chatbot with a search button is an agent only for as long as it is looping on a goal. A nightly job that opens a repo, runs tests, and opens a pull request is an agent even if nobody called it one.
+## How much choice does the job need?
 
-## A chat and an agent, side by side
+**Synthesis.** We use the distinction in [Anthropic's engineering guide](https://www.anthropic.com/engineering/building-effective-agents). Usage varies across products.
 
-| | A chat turn | An agent run |
+| Job | Start with | Who chooses the route? |
 | --- | --- | --- |
-| Input | Your message | A goal, plus whatever the tools just returned |
-| Work | One reply | Many steps |
-| Side effects | The reply itself | Files, tickets, messages, pull requests |
-| What remains | The transcript, until the window fills | Whatever the agent wrote to memory on purpose |
-| End | You send the next message | A stop rule fires |
+| Copy a date from a known field | Ordinary software | The programmer |
+| Extract dates from prose, validate them, then draft a reminder | A workflow with one model call | Code fixes the sequence even if the wording varies |
+| Resolve inconsistent invitations by choosing which record to inspect next | An agent with read access | The model chooses among allowed actions after each observation |
 
-Both use a model. The agent adds a loop, tools, and a place for the outcome to live.
+A nightly script that runs tests and opens a pull request is still a workflow. A worker that uses a failure report to decide which test to run next has some **agency**. **Autonomy** is how far you let that choice go without another decision from you. You can delegate investigation and reserve the merge.
+
+With the same inputs a deterministic check gives the same decision. A model may sample different proposals, and the environment can change between reads. Even a fixed workflow can therefore produce different outcomes. One successful repair shows capability. [Reliability](../06-evals/index.md) asks how often the whole system finishes safely across representative attempts.
 
 ## A miniature
 
@@ -70,7 +69,7 @@ Goal: "Turn these three posts into one page a teammate can trust."
 | Environment | Your repo, on your machine or in a cloud run |
 | Stop | The page has sources, and every number is marked |
 
-That miniature is also how this repository is maintained. The long version is [wiki memory](../01-agent-patterns/wiki-memory.md).
+This repository uses that page layout. The long version is [wiki memory](../01-agent-patterns/wiki-memory.md).
 
 ## Where the references push
 
@@ -96,7 +95,7 @@ The ten posts from 8–10 October 2026 each lean on one part. The rest of the gu
 
 ## Sources
 
-Established practice, organized for this guide. The rows above are signposts. Their claims are handled on the pages linked above.
+The six-part sketch is **Synthesis**. The rows above are signposts. Their claims are handled on the pages linked above.
 
 ## Continue
 

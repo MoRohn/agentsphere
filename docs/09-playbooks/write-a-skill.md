@@ -40,10 +40,15 @@ If the job is "be a senior engineer," it is still a prompt, not a skill. Narrow 
 
 ## 2. Copy this shape
 
-Save it as `SKILL.md`. The example is the wiki-update job. Replace it with yours, but keep the five headings.
+Save it as `update-wiki/SKILL.md`. For other jobs change the directory, name and description together. See the [format distinction](../03-prompting-skills/prompts-and-skills.md#what-a-skill-contains). The example is the wiki-update job. Replace it with yours, but keep the five headings.
 
 ```markdown
-# Skill: update one wiki page from one post
+---
+name: update-wiki
+description: Update one research wiki page from a supplied post URL.
+---
+
+# Update one wiki page
 
 Use when: you have a post URL and a wiki page that should absorb it.
 Do not use when: you have no URL, or the task is to invent a survey.
@@ -54,10 +59,11 @@ Do not use when: you have no URL, or the task is to invent a survey.
 
 ## Steps
 1. Search the wiki for the question before opening the post.
-2. If the page already answers it, write a log line and stop.
+2. If it already covers this exact source revision, log the match and stop.
 3. Open the post. Copy claims. Do not guess shortened links.
 4. Update one page: answer, claim table, gaps, links.
 5. Mark post-only claims as per post. Link the URL.
+6. Reopen the saved page, verify the claims against the post and log the result.
 
 ## Checks
 - Every non-obvious claim has a URL.
@@ -73,15 +79,15 @@ Do not use when: you have no URL, or the task is to invent a survey.
 
 ## 3. Take those lines out of the system prompt
 
-The system prompt should still say who the agent is and what "done" means. It should point at the skill. It should not repeat the five steps. If both copies exist, they will drift, and the model will follow whichever copy it sees last.
+The system prompt should still say who the agent is and what "done" means. It should point at the skill. It should not repeat the five steps. If both copies exist, they can drift and leave contradictory instructions.
 
 A prompt that is still right after the move:
 
 ```text
 You maintain the wiki. Follow SKILL.md for page updates.
-Cite sources. Mark claims you cannot verify as per post.
+Cite sources. Label claims supported only by the post as per post. Mark other gaps explicitly.
 Do not invent URLs, numbers, or repository names.
-Stop when one page and one log line exist.
+Stop after one checked update or a verified match, and one log entry.
 ```
 
 ## 4. Run it once on a real post
@@ -95,7 +101,7 @@ Give the task in one or two lines: the URL, the page path, and nothing else. The
 | A shortened link stayed a gap | A search result was pasted as the destination |
 | It stopped | It started a second, unrequested page |
 
-If it fails, change the skill's step or check. Do not add adjectives to the prompt.
+Try a request with no post URL. Expect a clarification and no write. If it fails, change the selection rule or check. Do not add adjectives to the prompt.
 
 ## 5. Review before anyone else installs it
 
@@ -117,7 +123,7 @@ If you install someone else's pack instead of writing this file, use the same li
 
 ## Sources
 
-The four layers are established practice, taught on [prompts and skills](../03-prompting-skills/prompts-and-skills.md). This file's headings and the example skill are synthesis. The habit of checking a skill repository before install is [per post](https://x.com/N01ennn/status/2108182955671580771).
+The four layers are a teaching framework, taught on [prompts and skills](../03-prompting-skills/prompts-and-skills.md). This file's headings and the example skill are synthesis. The habit of checking a skill repository before install is [per post](https://x.com/N01ennn/status/2108182955671580771).
 
 ## Continue
 

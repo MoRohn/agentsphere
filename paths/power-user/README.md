@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/power-route-dark.svg">
-    <img src="../../assets/diagrams/power-route-light.svg" alt="Change one thin part: tune the harness, run a lead and a merge, keep a workflow you can repeat, and debug with one change." width="100%">
+    <img src="../../assets/diagrams/power-route-light.svg" alt="Change one component: tune the harness, run a lead and a merge, keep a workflow you can repeat, and debug with one change." width="100%">
   </picture>
 </p>
 
@@ -15,15 +15,15 @@
 <strong>Next:</strong> <a href="../../docs/09-playbooks/unstick-a-loop.md">Unstick a loop</a></p>
 
 
-You already run agents. This path is the edit. A **thin part** is the one piece that is failing: what the agent remembers, the rule that should stop it, or the instructions. Change that piece only. Then run the same task again. You will also design a workflow several agents can repeat.
+Start with a failure you can reproduce. Did the agent receive the wrong record, ignore the right one or save a proposal that should have failed review? Pick one explanation and test it. You can practice on the four cases below before touching a real system.
 
 | | |
 | --- | --- |
 | Path | Power user |
 | Time | Ongoing. One diagnosis is a sitting. A workflow is longer |
-| You need | An [Operator](../operator/README.md) score sheet, or a real failing trace |
+| You need | An [Operator](../operator/README.md) score sheet, a failing trace, or Python 3.11+ for the replay below |
 
-Two changes at once teach you nothing. The trace says which part is thin. You change that part. You run the same task again.
+Changing several parts together makes it harder to attribute a gain. Start with a controlled comparison.
 
 ```mermaid
 flowchart LR
@@ -33,9 +33,38 @@ flowchart LR
   D --> T
 ```
 
+## Prove one improvement
+
+Use this **synthetic replay** if you have no trace. Start with [Builder's helper.py](../builder/README.md). The old gate required only a nonempty source. Your hypothesis is that checking evidence will prevent false accepts without blocking a valid draft. Freeze four labeled proposals. Change only the gate, never write a file during this test, and keep the labels outside both gates.
+
+Save as `compare.py` beside `helper.py` and run `python compare.py`.
+
+```python
+from helper import CURRENT, verify
+
+cases = [
+    (CURRENT, [CURRENT], True),
+    (CURRENT, [], False),
+    (dict(CURRENT, room="3"), [CURRENT], False),
+    (dict(CURRENT, source="M1"), [CURRENT], False),
+]
+for proposal, receipts, expected in cases:
+    before = bool(proposal.get("source"))
+    try:
+        verify(proposal, receipts)
+        after = True
+    except ValueError:
+        after = False
+    print(before, after, expected)
+```
+
+Read each row as old decision, new decision, expected decision. The first is three true values. The other three are `True False False`. False accepts fall from three to zero on these cases, with the one valid draft still accepted. This demonstrates a gate improvement on fixed inputs. It says nothing yet about the model's success rate or the saved file.
+
+Now hold back a new case before further edits, for example two receipts for one proposal. Decide whether that should pass under the one-call rule. Repeat with independent tasks and compare [uncertainty and cost](../../docs/06-evals/index.md#compare-versions-fairly). A stricter gate can raise review load. Keep the old version available for comparison. If the candidate blocks valid work or misses a prohibited action, route to review and investigate before release.
+
 ## Who this is for
 
-People who are past placement. You have a run, a trace, and a teammate who depends on the result. You want advanced orchestration, a workflow that is yours rather than a product default, and a way to unstick a loop without swapping the model first. If you do not yet have a score or a trace, finish [Operator](../operator/README.md) first. The trace is the instrument.
+If you have a trace, mark the first step where the run diverged from what you expected. If you have only a final answer, use [Operator](../operator/README.md) to collect the missing evidence. The worked example above gives you both the proposals and the lookup history.
 
 ## What you will be able to do
 
@@ -45,7 +74,7 @@ People who are past placement. You have a run, a trace, and a teammate who depen
 - Take one stuck loop from symptom to a single change, then retest the same task.
 - Add to this guide without inventing a number, a price, or a feature.
 
-## The route
+## Further practice
 
 | Order | Open | You can leave when |
 | --- | --- | --- |
@@ -63,13 +92,13 @@ People who are past placement. You have a run, a trace, and a teammate who depen
 
 ## Tune the harness
 
-[Harness engineering](../../docs/01-agent-patterns/harness-engineering.md) treats a weak run as a thin part, not a weak model. Observation, context, control, action, state, verification: write which one the task will stress before you change a prompt. The survey's SWE-bench Verified reading stays on that page, as model–harness pairs, with the survey's caveats. A note you add names the source. It does not introduce a new percentage.
+Use [the six responsibilities](../../docs/01-agent-patterns/harness-engineering.md) to choose the test. If M2 never reached the model, replay with M2 supplied. If M2 arrived and an unsupported room was still saved, test the check before the write. If bad drafts persist with correct context and tools, compare models under the same budget and grader.
 
 ## Many agents, one workflow
 
 [Orchestration](../../docs/04-multi-agent/orchestration.md) gives you three shapes: a pipeline, a fan-out, and a lead with workers. Worker names on the diagram are illustrative. They are not a product's roster. Pick the shape your job actually has.
 
-A custom workflow, in this guide, is three files a teammate can rerun:
+Document three things so a teammate can repeat the work.
 
 | Piece | Where it lives | Playbook |
 | --- | --- | --- |
@@ -77,7 +106,7 @@ A custom workflow, in this guide, is three files a teammate can rerun:
 | What the next run must already know | raw, wiki, schema | [Research agent](../../docs/09-playbooks/research-agent.md) |
 | What a person still accepts | the gate on the score sheet | [Score a run](../../docs/09-playbooks/score-a-run.md) |
 
-If the job is a hosted product, the workflow includes that product's limits. The checklist on [Hosted agents](../../docs/10-hosted-agents/index.md) is synthesis from the official pages. Run it against the product you use. On Grok Bot, every bot shares the computer. On a dot, a password change stays with you, and proactive research is read-only.
+If the job is a hosted product, the workflow includes that product's limits. The checklist on [Hosted agents](../../docs/10-hosted-agents/index.md) is synthesis from the official pages. Run it against the product you use.
 
 ## Quick wins
 
@@ -90,7 +119,7 @@ If the job is a hosted product, the workflow includes that product's limits. The
 
 ### 1. One stuck loop
 
-Do [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md) on a real failure. Match it to one thin step. Make the smallest edit. Run the same task. Record the new trace next to the old one in [Score a run](../../docs/09-playbooks/score-a-run.md). If you changed two things, you do not yet know which one mattered.
+Do [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md) on a real failure. Find the first failed step. Make the smallest edit. Run the same task. Record the new trace next to the old one in [Score a run](../../docs/09-playbooks/score-a-run.md). If you changed two things, you do not yet know which one mattered.
 
 ### 2. A workflow you can hand over
 
@@ -100,11 +129,13 @@ Pick a job that already has more than one step. Draw it with [orchestration](../
 
 When the diagnosis is worth keeping, add it where the next person will look. [Contributing](../../CONTRIBUTING.md) is the shape. Link the source. Mark a post's claim as per post. Leave a gap where you did not check.
 
-## Checklist
+## Checklist for a real deployment
+
+Use the items that apply to your design. A single worker with no persistent knowledge store can skip the merge and wiki checks.
 
 - [ ] A real failure is one sentence with a tool and a count.
-- [ ] One thin harness part is named, and only that part changed.
-- [ ] The same task was run again, and the new trace is stored.
+- [ ] I can identify the one component I changed and explain why.
+- [ ] The before and after decisions, unchanged controls, regressions, cost and limits of the evidence are recorded.
 - [ ] A multi-agent job is drawn as pipeline, fan-out, or lead / worker.
 - [ ] The drawing says which log lines I require before I trust the merge.
 - [ ] The repeated steps are in a skill file.
@@ -114,7 +145,7 @@ When the diagnosis is worth keeping, add it where the next person will look. [Co
 
 ## Check yourself
 
-1. Why does swapping the model come after the thin-step edit?
+1. What evidence would justify a model comparison?
 2. What three log lines do you want before you trust a merge?
 3. Which file will you edit next month when the procedure changes: the prompt, or the skill?
 
@@ -124,7 +155,7 @@ There is no fifth persona. The next level is the guide itself: a page edit someo
 
 ## Sources
 
-This page is a route. The thin-part frame is Guo, Hao, Wang, and colleagues, [From Question Answering to Task Completion](https://arxiv.org/abs/2606.20683), on [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md). The order of fixes in a stuck loop is synthesis, as [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md) says. Hosted limits stay on [Hosted agents](../../docs/10-hosted-agents/index.md).
+This page is a route. The six responsibilities come from Guo, Hao, Wang, and colleagues, [From Question Answering to Task Completion](https://arxiv.org/abs/2606.20683), on [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md). The order of fixes in a stuck loop is synthesis, as [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md) says. Hosted limits stay on [Hosted agents](../../docs/10-hosted-agents/index.md).
 
 ## Continue
 

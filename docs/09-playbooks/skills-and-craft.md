@@ -35,7 +35,7 @@ Write one sentence: "A 10-second title card for agentsphere," or "One scroll sec
 | Motion | One engine (the post groups HyperFrames, Remotion, GSAP, Motion, Lottie) and one skill | The other eighteen names |
 | A website section | [scrolltide.co](https://scrolltide.co) or one link you open from the [source post](https://x.com/himanshubuildss/status/2108540618553356666) | The other nine, until this one has taught you something |
 
-The names and the unresolved links are on the concept page. Only [claude-motion](https://github.com/whaleyxbt/claude-motion) was resolved for the motion list.
+The original catalogs are linked on the concept page. Only [claude-motion](https://github.com/whaleyxbt/claude-motion) was resolved for the motion list.
 
 ## 3. Review before install
 
@@ -60,7 +60,7 @@ On screen: the word Agentsphere, the tagline AI AGENTS REPOSITORY, and the robot
 Skill: the one you reviewed.
 Engine: the one you reviewed.
 Checks: duration, readable type on a dark ground, no extra logos.
-Done when: a file exists and you have watched it.
+Done when: the exported file plays for 10 seconds and passes all checks.
 ```
 
 Put the brief in a file. Point the agent at the skill. Keep your standing rules in the system prompt, not inside the brief.
@@ -72,6 +72,8 @@ Put the brief in a file. Point the agent at the skill. Keep your standing rules 
 | It followed the skill's checks | It invented a second framework halfway |
 | The output is the file you named | The output is a description of a file |
 | You can see timing or layout decisions | The prompt was only "make it premium" |
+
+Open the export in a player and check the duration and first, middle and last frames. A clipped title or missing mark fails even if rendering succeeded. Correct the layout and export again with the same inputs.
 
 If the pack fails the review in step 3, the artifact for this playbook is the rejection note. That counts. You practiced the gate.
 

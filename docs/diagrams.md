@@ -21,6 +21,8 @@
 <strong>Next:</strong> <a href="00-foundations/index.md">Foundations</a></p>
 
 
+On the site, use **Enlarge diagram** to inspect small labels. Scroll within the figure or use the arrow keys while it has focus. **Fit diagram** returns to the full view.
+
 Architecture figures are drawn twice, so a lesson still teaches if one renderer fails. The SVG is the designed figure. The Mermaid block on the linked page is the editable twin. GitHub renders both.
 
 Each figure is a light file and a dark file. The page picks one with `<picture>` and `prefers-color-scheme`. The canvas is transparent, so the figure sits on GitHub’s page color. The viewBox is 830 wide, about the README column. Titles are 36px. Names are 28px. Gloss is 18px. Nothing in a figure is smaller than 16px. The table below links the light file. The dark twin is the same name with `-dark`.
@@ -37,7 +39,7 @@ Three maps are SVG only. They are the front door, not a second copy of a lesson:
 | --- | --- | --- |
 | Agent loop | [agent-loop-light.svg](../assets/diagrams/agent-loop-light.svg) | [The agent loop](00-foundations/the-agent-loop.md) |
 | Wiki memory | [wiki-memory-light.svg](../assets/diagrams/wiki-memory-light.svg) | [Wiki memory](01-agent-patterns/wiki-memory.md) |
-| Tools and MCP | [mcp-light.svg](../assets/diagrams/mcp-light.svg) | [Tools and MCP](02-tools-mcp/tools-and-mcp.md) |
+| Model, host and MCP server | [mcp-light.svg](../assets/diagrams/mcp-light.svg) | [Tools and MCP](02-tools-mcp/tools-and-mcp.md) |
 | Gateway routing | [gateway-routing-light.svg](../assets/diagrams/gateway-routing-light.svg) | [Gateways](02-tools-mcp/gateways-and-routing.md) |
 | Lead agent, phases | [orchestration-light.svg](../assets/diagrams/orchestration-light.svg) | [Orchestration](04-multi-agent/orchestration.md) |
 | Local and cloud | [cloud-vs-local-light.svg](../assets/diagrams/cloud-vs-local-light.svg) | [Cloud and local](05-runtime-infra/cloud-and-local.md) |

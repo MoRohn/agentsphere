@@ -44,38 +44,30 @@ That idea is established. Which software does it well, under which terms, is a s
 | Claim in the post | Status in this guide |
 | --- | --- |
 | A single OpenAI-compatible endpoint | Per post |
-| Clients named: Cursor, VS Code via Copilot / Cline / Aider, Claude Code, custom scripts | Per post |
-| 350+ providers and 90+ services with free limits | Per post. Examples named: Google AI Studio, Groq, Cerebras, SambaNova, OpenRouter, GitHub Models, Mistral AI |
-| 18 routing strategies and automatic fallback | Per post. The 18 strategies are not listed |
-| On HTTP 429 or quota depletion, redirect to the next model "within milliseconds" | Per post. HTTP 429 itself is the standard Too Many Requests status |
-| Dual context compression, engines named RTK and Caveman, cutting logs, syntax, and history by 15–95% | Per post. This guide does not define RTK or Caveman beyond those words |
-| API keys encrypted locally with AES-256-GCM | Per post. AES-256-GCM is a real mode; use here is the post's claim |
-| "0 telemetry," data goes to providers and bypasses third-party clouds | Per post. A claim of no telemetry is not an audit |
-| MCP and agent-to-agent support for model-pool management | Per post |
-| Launch via npm CLI, Docker, Electron, and a PWA | Per post |
-| "800 million tokens" for free, and the post's "leaked" framing | Per post, and treated as hype below |
+| Model fallback and context compression | Per post. Verify actual routes and fidelity. |
+| Local key encryption and no telemetry | Per post. Check the built version and logs. |
+| MCP and agent handoffs | Per post. No negotiated versions shown. |
 
 ```mermaid
 flowchart LR
-  Clients["Cursor, VS Code, Claude Code, scripts"] --> Gateway["OpenAI-compatible gateway"]
+  Clients["Clients"] --> Gateway["Model gateway"]
   Gateway --> Route["Router and fallback"]
   Route --> Providers["Provider pool"]
   Gateway --> Keys["Local key store"]
 ```
 
-## Read the hype as hype
+## When routing is worth it
 
-The post opens by saying a leak means everyone can get a very large number of free tokens. Two cautions, and then a place to go deeper:
+**Synthesis.** Keep one provider until measured quality, availability or cost calls for another. Try a cheap model on low-risk extraction with a deterministic validator. Escalate ambiguous records to a stronger model or reviewer only within the data policy. An upstream refusal or permission denial is a stop. A provider timeout is a different event.
 
-- A gateway you run should be source you can read, keys you issued, and terms you accept. "Leaked" is the poster's framing. It is not a feature to chase.
-- Pooling free tiers can violate a provider's terms even when the software is clever. A terms problem does not become a technical achievement.
+Record the actual provider, model revision, route reason, attempts and bill. Compare the routed policy against one model on the same cases. Include extra latency when both run. Test tool arguments, streamed errors, structured results and cancellation for each route. Accepting the same request shape does not guarantee the same behavior. If no approved route remains, return a partial draft with a gap and queue review.
 
 > [!WARNING]
 > **Check this before you route traffic.** Confirm the real repository yourself, read how keys are stored, see where requests go, and read the provider terms for the accounts you attach. The review checklist is the [gateway playbook](../09-playbooks/review-a-gateway.md). Threats specific to proxies and installable skills are in [gateways and supply chain](../07-security/gateway-and-supply-chain.md).
 
 ## What compression is doing, without the brand names
 
-Shortening a prompt before it is sent is an established idea: drop repeated logs, fold boilerplate, keep the decision and the error. The post claims two named engines and a wide percentage band. Until you measure a before-and-after on your own traces, the band is a claim. Compression that drops the one line the model needed is a silent bug. If you turn it on, put it in the trajectory so you can see what was removed.
+Shortening a prompt before it is sent is an established idea: drop repeated logs, fold boilerplate, keep the decision and the error. Measure the before and after on your own traces. Compression that drops the one line the model needed is a silent bug. If you turn it on, put it in the trajectory so you can see what was removed.
 
 ## Check yourself
 

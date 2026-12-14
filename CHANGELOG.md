@@ -2,6 +2,14 @@
 
 The guide version tracks the pages. Dates are the day the change landed in this repository.
 
+## 0.5.0 — 2026-12-14
+
+- Follow one meeting correction across [four paths](docs/learning-paths.md). Check a draft, verify a saved file, grade failures and measure one gate change. The optional SDK runs use pinned packages. Local fixtures cover tool exchange, without testing a live model.
+- Reworked [evals](docs/06-evals/index.md) around final state, permissions, repeated trials, calibration and cost. Added interruption, rollback and approval drills to the existing playbooks.
+- Qualified SWE-bench comparisons and BitNet measurements. Updated retrieval, learning, orchestration, MCP, A2A and [hosted examples](docs/10-hosted-agents/index.md) with an [evidence record](docs/references.md#evidence-record) through 13 December. Living pages may change.
+- Refreshed the README and Pages landing page with one path selector, a short evidence exercise and a compact topic map.
+- Added offline example and SVG checks to the Pages build and a full-size diagram control to the site.
+
 ## 0.4.6 — 2026-10-11
 
 - Rewrote [Builder](paths/builder/README.md) as a hands-on build: a loop, one tool, a notes file, a skill, and a check, with a no-code path and short samples from the current OpenAI Agents SDK. The route diagram is those five steps.

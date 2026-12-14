@@ -21,7 +21,7 @@ You run agents for other people. This path is the practical side: where a job ru
 | --- | --- |
 | Path | Operator |
 | Time | A few sittings. The placement note and the score sheet are the artifacts |
-| You need | A [Builder](../builder/README.md) agent, or a hosted product a team already depends on |
+| You need | A [Builder](../builder/README.md) agent, a hosted product, or the synthetic practice runs below |
 
 A score that names only the model is unfinished. The harness is part of the result: what the run could see, which tools it could call, and which checks ran.
 
@@ -32,6 +32,12 @@ flowchart LR
   S --> G["Secure"]
   G --> P
 ```
+
+## First shift
+
+No team yet? Use the [four practice runs](../../docs/09-playbooks/score-a-run.md). Grade them blind, calculate total cost per success and write a release decision. Then practice the [rollout drill](../../docs/09-playbooks/operate-agents.md#rehearse-a-release). These cases include an unchecked write. Keep the candidate in a private test folder until the gate blocks it. Record the failed task even when a guard worked correctly.
+
+For your own service, start with a queue owner, an approved data boundary and a manual way to finish. Compare against that manual baseline. Verify a stop and a rollback before granting writes. Continue to Power user when another person can reproduce your grade and exercise the stop without you.
 
 ## Who this is for
 
@@ -45,7 +51,7 @@ People who keep agents running. You care about a teammate who was not in the roo
 - Read a trace as the observation you actually have: plan line, tool name, result, next decision.
 - Name the threats in your own stack, and point at the human gate before a write lands.
 
-## The route
+## Further practice
 
 | Order | Open | You can leave when |
 | --- | --- | --- |
@@ -64,13 +70,13 @@ People who keep agents running. You care about a teammate who was not in the roo
 
 ## What "watch it" means here
 
-Observability, in this guide, is the trace you stored, not a vendor dashboard. [Evals](../../docs/06-evals/index.md) asks you to keep, for each step, the plan line, the tool name, a redacted argument summary, a result summary, and the next decision. Secrets are redacted before the trace is saved. When success drops, read failing trajectories before you rewrite the prompt.
+A success chart can tell you when a change started. A trace lets you follow one affected job. [Evals](../../docs/06-evals/index.md) asks you to keep, for each step, the plan line, the tool name, a redacted argument summary, a result summary, and the next decision. Secrets are redacted before the trace is saved. When success drops, read failing trajectories before you rewrite the prompt.
 
-Cost sits in the same score. A chat product pays for one reply. An agent pays for every step, and [efficient inference](../../docs/05-runtime-infra/efficient-inference.md) is why that bill matters. Report tokens, time, and dollars per pass, together with the outcome. A cost with no success is not a saving.
+Cost sits in the same score. Extra model turns and tool calls can add charges, and [efficient inference](../../docs/05-runtime-infra/efficient-inference.md) is why that bill matters. Report tokens, time, and dollars per pass, together with the outcome. With no successes, report total spend and zero completions. Cost per success is undefined.
 
 ## Quick wins
 
-1. Pick one task your team already gives an agent. Write the placement in four words: local, cloud, hosted, or a person.
+1. Pick one task your team already gives an agent. Choose where it belongs. Run it locally, use cloud infrastructure or a hosted product, or keep it with a person.
 2. Open the last run's trace. If you cannot find the tool result the agent claimed to use, that gap is the observation problem.
 3. Write the dollar, token, or time figure you would put next to a pass. If you have no figure, the score is not finished. Do not invent one.
 4. Name the action that must wait for a person. Sends, purchases, deletes, and credential changes are the usual list. Your stack may add one.
@@ -89,12 +95,12 @@ Do [Score a run](../../docs/09-playbooks/score-a-run.md). Grade outcome, traject
 
 From [Find, review, fix, retest](../../docs/07-security/find-fix-retest.md), point at the step where a person accepts a write. Then run [Review a gateway](../../docs/09-playbooks/review-a-gateway.md) if a proxy sits between you and the model. The result is use, sandbox only, or do not use.
 
-## Checklist
+## Checklist for a real deployment
 
 - [ ] Three tasks have a placement, and one of them is "a person."
 - [ ] A hosted product, if I use one, is named, with the harness part it stresses.
 - [ ] I can draw a lead, phases, and a merge for one job that needs more than one agent.
-- [ ] One trajectory is scored on outcome, steps, and cost.
+- [ ] I have a score, repeat trials, a release threshold, a named owner and evidence that rollback works.
 - [ ] The trace redacts secrets.
 - [ ] I can separate a paper's cost or compression claim from a post's retelling.
 - [ ] Four threats in this stack have names.
@@ -113,7 +119,7 @@ From [Find, review, fix, retest](../../docs/07-security/find-fix-retest.md), poi
 
 ## Sources
 
-This page is a route. Benchmark pairs and the six-part frame stay on [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md), from Guo, Hao, Wang, and colleagues, [From Question Answering to Task Completion](https://arxiv.org/abs/2606.20683). Product limits stay on [Hosted agents](../../docs/10-hosted-agents/index.md). Eval method on this path is the primer in [Evals](../../docs/06-evals/index.md): established practice, not a vendor's feature list.
+This page is a route. Benchmark pairs and the six-part frame stay on [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md), from Guo, Hao, Wang, and colleagues, [From Question Answering to Task Completion](https://arxiv.org/abs/2606.20683). Product limits stay on [Hosted agents](../../docs/10-hosted-agents/index.md). Eval method on this path is the primer in [Evals](../../docs/06-evals/index.md): a synthesis with links to the underlying methods.
 
 ## Continue
 

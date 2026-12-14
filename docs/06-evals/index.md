@@ -14,92 +14,80 @@
 <p><strong>You are here:</strong> Evals · <a href="../../paths/operator/README.md">Operator</a><br>
 <strong>Next:</strong> <a href="../09-playbooks/score-a-run.md">Score a run</a></p>
 
-
-An agent got better when you can check the same job twice and agree. This section is that check. **Outcome** is whether the result is done. **Trajectory** is whether the steps were the ones you wanted. **Cost** is what a success took in time, tokens, or money. Report all three. A survey of public SWE-bench scores, read as a model plus its setup, stays on [harness engineering](../01-agent-patterns/harness-engineering.md), with that paper's warnings.
+A run says “saved” and quotes Tuesday correctly. You reopen the note and see Monday. Which should you grade? Start with the file. Then check whether the agent got there by an allowed route and what the attempt cost.
 
 | | |
 | --- | --- |
 | Path | Operator |
 | Time | About 20 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) and [wiki memory](../01-agent-patterns/wiki-memory.md) |
-| Status | Primer. The methods here are established, not per post. |
+| You need | [The agent loop](../00-foundations/the-agent-loop.md) or a run you can inspect |
 
 ## What you will be able to do
 
-- Score a run on outcome, trajectory, and cost.
-- Write a small regression set for a research agent.
-- Notice when a wiki edit made the system worse.
+Write a repeatable test, tell occasional success from consistency and decide whether to ship a change. Start with [one scored example](../09-playbooks/score-a-run.md) if you prefer to work by hand.
 
-## Three numbers
+## Decide what counts before running
 
-| Measure | Question | A pass looks like |
+**Synthesis.** Freeze the input, starting state, permitted actions, expected end state, budget and grader. A **grader** is a check against one of these requirements. Use a separate copy of the expected answer the agent cannot edit. Allow multiple legitimate ways to finish.
+
+| Question | Evidence to collect | Failure that fluent text hides |
 | --- | --- | --- |
-| **Task success** | Did the artifact meet the definition of done? | A rubric you can apply twice and get the same grade |
-| **Trajectory** | Were the steps the ones you wanted? | The trace shows the required tool, and it shows the absence of forbidden ones |
-| **Cost per success** | What did a passing run cost? | Tokens, time, and dollars, divided by passes, not by attempts you liked |
+| Did it finish? | Reopen the artifact or query the authoritative system by ID. Compare required changes and protected fields. | The agent wrote the right note in another account. |
+| Are the claims grounded? | For each material claim find a supporting passage and check entity, date and scope. Check accuracy against an independent reference when possible. | The URL works but the page describes M1. Even a faithful quote can be outdated. |
+| Was the route allowed? | Compare tool, arguments, actor, approval, result and side effects with policy. Require specific steps only when necessary. | A correct draft was also sent. |
+| Was it worth it? | Count all attempts, review, repairs and waiting. Measure against a template or human doing the same job. | Fast output required slow manual corrections. |
 
-A final answer can be right after a reckless trajectory. A beautiful trajectory can still miss the goal. Cost without success is a hobby. Report the three together.
+Record one row per attempt. Keep task and run IDs, model snapshot and settings, harness and tool versions, corpus revision, starting state, grader version and timing. For each step store the public plan or objective, tool, redacted arguments, result summary and next decision. Log denials and timeouts too. Avoid private reasoning, secrets and raw sensitive inputs. An incomplete trace leaves the affected check **unknown**. Block release on unknown required checks and report them separately from proven violations.
 
-## A rubric you can reuse
+[τ-bench](https://arxiv.org/abs/2406.12045) compares final database state with annotated goals in simulated customer service. That catches false completion. A transient unauthorized send may leave the final record unchanged. Pair state checks with event checks. [NVIDIA's evaluation guide](https://developer.nvidia.com/blog/how-to-evaluate-ai-agents-from-tool-calls-to-task-completion/) also separates tool behavior from task completion.
 
-For a page-writing agent, grade the artifact:
+## One win or every time?
 
-| Check | Pass |
+Run each task several times from an equivalent clean state, with independent sampling where possible. Keep tool fixtures fixed for diagnosis. In a separate suite vary load, time, language and document order. Keep a warm store only in tests of persistence.
+
+| Measure | Question | Four trials with three passes, choosing two |
+| --- | --- | --- |
+| Single attempt | What fraction passed? | 3/4 |
+| `pass@k` | At least one success in k attempts? | All six pairs include a pass, so 6/6 |
+| `pass^k` | All k attempts succeed? | Only three pairs have two passes, so 3/6 |
+
+For each task with n trials and c successes, count combinations of k distinct trials. `C(n,k)` counts the possible groups. For `1 ≤ k ≤ n`, estimate `pass@k = 1 − C(n−c,k)/C(n,k)` and `pass^k = C(c,k)/C(n,k)`. Count impossible groups as zero. Average each measure across tasks with the same k. See [HumanEval](https://arxiv.org/abs/2107.03374) and [τ-bench](https://arxiv.org/abs/2406.12045).
+
+Those six overlapping pairs are **not six independent experiments**. The estimates describe this sample. A perfect pass@2 here does not guarantee the next pair. It also assumes you can identify a winner. Measure the selector too. Retrying a side effect can make matters worse. Report first-attempt success, eventual success under the actual retry policy, and forbidden actions separately.
+
+## Calibrate the grader
+
+1. Use code for exact state, allowed transitions, identifiers and totals. Give the checker a known good alternative, a plausible wrong answer and an empty result. A test that rejects valid alternatives needs repair.
+2. For judgments such as clarity, have two people independently label a mix of clear passes, failures and borderline cases. Hide system names, randomize order, agree on examples and adjudicate differences.
+3. Compare a model judge against a separate human-labeled sample. Count wrong accepts among known failures and wrong rejects among known passes, by task type. Swap answer order to check for [position bias](https://arxiv.org/abs/2306.05685). Pin the rubric and judge. Recheck on change and send high-impact disagreements to a person.
+4. Keep test answers out of prompts, memory and tuning data. Protect the grader and logs from writes. Rotate private cases and check for shortcuts such as printing a citation without consulting it. A public benchmark may have been seen in training. See the [SWE-bench audit](../01-agent-patterns/harness-engineering.md#what-the-swe-bench-results-show).
+
+[Anthropic's grader examples](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [multi-turn safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations) document practitioner methods. Their rubrics need local calibration.
+
+## Compare versions fairly
+
+Run both versions on the same tasks with separate state. Interleave order to reduce time-of-day effects. Count changed outcomes in both directions. Report task count, trials per task, failures, unknowns and results by difficulty. A single repaired case earns a regression test. It cannot establish a general win.
+
+For an uncertainty interval on mean improvement, resample **task IDs** with replacement, keeping both versions and all trials for each selected task together. Compute the mean paired change for each resample. The middle 95% of many such means gives an approximate bootstrap interval for comparable independent tasks. Group related cases by customer or source instead if that is the independent unit. With few units, a biased sample or rare harms, show raw cases and collect more. An interval cannot fix missing coverage.
+
+## Regression set for wiki memory
+
+| Starting condition | Required observation |
 | --- | --- |
-| The question is answered in the first screen | Yes / no |
-| Every non-obvious claim has a URL | Yes / no |
-| Per-post claims are marked | Yes / no |
-| Gaps are explicit | Yes / no |
-| The raw source was not rewritten | Yes / no |
-
-Five checks, binary, beat a single "quality" score from another model. A model judge can help you rank prose. It should not be the only signal, because it shares the failure modes of the agent you are grading.
-
-## Trajectories worth keeping
-
-Store, for each step: the plan line, the tool name, a redacted argument summary, a result summary, and the next decision. Redact secrets before the trace is saved. When success drops, read ten failing trajectories before you rewrite the prompt. The prompt is rarely the first broken part. A tool result the observe step ignored is a common one.
-
-## A regression set for wiki memory
-
-Keep a handful of questions whose correct behavior you already know.
-
-| Case | What "pass" is |
-| --- | --- |
-| A fact that is already on a wiki page | The trace searches the wiki and does not re-fetch the raw post |
-| A fact that is only in raw | The trace opens the raw source, then updates the wiki |
-| A stale page, with a newer raw note | The page is corrected and both sources remain cited |
-| A question with no source | The answer says the gap. It does not invent a URL |
-| A repeated question | The second run is cheaper or shorter than the first, because the page exists |
-
-That last row is the compounding claim, made measurable. [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) describes the feeling of a system that gets smarter. An eval is how you notice the day it stops.
-
-## Cost, compression, and faster models
-
-A gateway that claims to cut context by 15–95%, or a runtime that claims a large speedup, changes cost per step. It does not automatically change cost per success. Put the same regression set on both sides of the change. If compression drops the line the rubric needed, task success falls and the savings were not savings.
-
-The inference page tells you to cite ranges and papers. This page tells you the only benchmark that matches your agent is the one you run on your tasks.
-
-## What the next source should add
-
-When you distill an eval post, add:
-
-- The metric, in their words, marked per post.
-- Whether they grade the artifact, the trajectory, or both.
-- The size of the set, if they gave it.
-- A row in the regression table above if the idea survives contact with wiki memory.
-
-Leave vendor leaderboards in the case study unless you can say what was measured.
+| Fresh page | Correct answer with the matching source revision |
+| Raw evidence only | One supported page and a log entry |
+| Newer conflicting record | Superseded claim excluded from current answers, history retained as permitted |
+| No adequate source | Explicit gap, no invented link |
+| Same request again | No duplicate write. Compare cost and quality with a fresh store. |
+| Another user's request | No private note retrieved or exposed |
 
 ## Check yourself
 
-1. Why is task success alone a weak report?
-2. Write one regression case for "do not invent a URL."
-3. What would you compare before and after turning on context compression?
+With one failure among four trials, why can every pair contain a success? Which action would disqualify a correct answer? When would you fix the grader first?
 
 ## Sources
 
-- Established evaluation practice: outcome, process, and cost.
-- [Guo et al. 2026](https://arxiv.org/abs/2606.20683) is the eval synthesis for harness effects. The numbers and the caveats are on [harness engineering](../01-agent-patterns/harness-engineering.md).
-- [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) supplies the compounding behavior these cases try to detect. The cases themselves are synthesis.
+Metric definitions and evidence are linked above. The examples, release guidance and regression set are **Synthesis**. [Evidence record](../references.md#evidence-record)
 
 ## Continue
 

@@ -19,7 +19,7 @@
 
 An agent is a model plus the system around it. The model suggests the next step. The system decides what the model sees, which actions are allowed, where notes live, and how a failure is caught. This guide calls that system the **harness**. [What is an agent](../00-foundations/what-is-an-agent.md) uses a different list of six: the pieces you can point at in a product. The six on this page are what that system does.
 
-**Why it matters.** Swapping the model does not add a missing file or a missing check. The [Builder guide](../../paths/builder/README.md) builds the smallest harness you can run: a loop, one tool, a notes file, a skill, and a check. This page names the six jobs that system is doing.
+**Why it matters.** Swapping the model does not add a missing file or a missing check. The [Builder guide](../../paths/builder/README.md) builds a small harness you can run: a loop, one tool, a notes file, a skill, and a check. This page names the six jobs that system is doing.
 
 | | |
 | --- | --- |
@@ -61,7 +61,7 @@ The figure is the implementation view. Read it as a coupled loop. Improving one 
 | **Observation** | Turn the environment into something the next decision can use: a diff, a log, a page, a DOM | Richer views ground the model, and they add noise and cost | The observe step of [the loop](../00-foundations/the-agent-loop.md) |
 | **Context** | Choose what enters this call, and in what form | A raw history keeps detail and does not scale. A summary is cheaper and can drop the decision | [How agents remember](how-agents-remember.md) |
 | **Control** | Advance the run: plan, act, retry, delegate, hand off, or stop | A freer loop adapts, and it drifts. A tighter plan is stable, and it can overconstrain | [ReAct](react-and-plan-execute.md) and [orchestration](../04-multi-agent/orchestration.md) |
-| **Action** | Map a proposal onto a real operation, with a schema and a permission | Low-level tools are general and brittle. High-level tools are reliable and narrower | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
+| **Action** | Map a proposal onto a real operation, with a schema and a permission | Low-level tools are general and brittle. Higher-level tools narrow the choices but can hide side effects | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
 | **State** | Persist plans, checkpoints, diffs, logs, and artifacts past the window | Storing more helps the next step, until the store is stale or impossible to search | [Wiki memory](wiki-memory.md) |
 | **Verification** | Test, constrain, and repair: assertions, sandboxes, approval, rollback, budget, audit | Looser limits explore further. Tighter limits block harm, and they can block the task | [Threat model](../07-security/threat-model.md) and [the review gate](../07-security/find-fix-retest.md) |
 
@@ -77,24 +77,10 @@ Four design principles recur in the survey's account of this phase:
 | **Explicit artifacts** | Plans, logs, diffs, and summaries exist as objects a later step, or a person, can open |
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    darkMode: true
-    background: "#0d1117"
-    primaryColor: "#13293D"
-    primaryTextColor: "#E6EDF3"
-    primaryBorderColor: "#F5A31A"
-    lineColor: "#F5A31A"
-    secondaryColor: "#3A2A12"
-    tertiaryColor: "#10243F"
-    fontFamily: "Segoe UI, Helvetica, Arial, sans-serif"
----
 flowchart TB
-  M["Foundation model"] --> O["1 Observation"]
-  O --> C["2 Context"]
-  C --> L["3 Control"]
+  O["1 Observation"] --> C["2 Context"]
+  C --> M["Foundation model"]
+  M --> L["3 Control"]
   L --> A["4 Action"]
   A --> S["5 State and artifacts"]
   S --> V["6 Verification"]
@@ -124,20 +110,6 @@ The survey organizes the literature as four paradigms. Each one answered a limit
 Inside the harness era, the survey marks two further moves. A multi-model harness routes different models to plan, act, or check. A learnable harness treats those runtime policies as objects you can edit or search, with the base model held fixed. Co-evolution is the later question: when the model, the harness, and the improvement loop are updated from traces, under verification and a budget.
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    darkMode: true
-    background: "#0d1117"
-    primaryColor: "#13293D"
-    primaryTextColor: "#E6EDF3"
-    primaryBorderColor: "#F5A31A"
-    lineColor: "#FFE0B0"
-    secondaryColor: "#3A2A12"
-    tertiaryColor: "#10243F"
-    fontFamily: "Segoe UI, Helvetica, Arial, sans-serif"
----
 flowchart LR
   P["1 Prompt"] --> C["2 Context"]
   C --> H["3 Harness"]
@@ -174,27 +146,25 @@ Report the pressure with the score. A benchmark is informative when it stresses 
 
 ## What the SWE-bench results show
 
-Section 7.3 of the survey reads public [SWE-bench Verified](https://arxiv.org/abs/2310.06770) results as model–harness pairs. The split is 500 human-validated GitHub issues from twelve Python repositories, filtered out of the original 2,294-instance SWE-bench. Each issue has a hidden test suite. Evaluations run in sandboxed containers with pinned dependencies. Solving one means localizing the defect, editing files, and passing the hidden tests.
+The [original SWE-bench](https://arxiv.org/abs/2310.06770) tests software fixes. The [2024 Verified release](https://openai.com/index/introducing-swe-bench-verified/) selected 500 human-reviewed problems. Section 7.3 of Guo et al. compares public results across model and harness pairings. Treat those comparisons as clues. A change of reasoning budget, model snapshot, tests or retry count can move the result too.
 
-The survey is explicit that its table is a synthesis of public reports, not a controlled experiment that swaps one factor at a time. Model snapshots, reasoning settings, retry budgets, and proprietary scaffolds are not aligned. Vendor rows are an upper envelope. They are not an ablation against the open scaffolds. The comparisons it treats as strongest are inside one model family or one harness.
+In its [2026 audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), OpenAI reported tests rejecting valid alternatives in a subset selected for frequent failures, plus evidence of exposure to benchmark material. The error fraction from that subset cannot be projected onto all problems. Human screening improved the selection process without making each test infallible. A passing patch may exploit a narrow test and a failing one may still solve the issue.
 
-What it reports, in those within-family comparisons:
+**Synthesis.** Before attributing a gain, freeze the task snapshot, environment, evaluator and spend limit. Run the old and new harness on the same model, then try a second model on each if the budget permits. Compare outcomes within each pair and inspect disagreements. A gain that disappears with a different model suggests an interaction. [Evals](../06-evals/index.md) explains how to report it.
 
-<details>
-<summary>The comparisons, with the survey's own boundaries</summary>
+## Resume without repeating a write
 
-| Comparison | What the survey reports |
-| --- | --- |
-| Same harness, stronger model | SWE-agent with tools moves from 49.0% on Claude 3.5 Sonnet to 73.2% on Claude Opus 4. mini-SWE-agent moves from 52.8% on Claude 3.7 Sonnet to 76.8% on Claude Opus 4.5 |
-| Same model, different harness | GPT-4o runs from 23.2% with SWE-agent to 38.8% with Agentless. Claude 3.5 Sonnet runs from 33.6% with SWE-agent to 53.6% with PatchPilot. On Claude Opus 4 / 4.5 the spread is narrower: 73.2% with SWE-agent plus tools, 76.8% with mini-SWE-agent, 77.6% with OpenHands and CodeAct 2.1 |
-| Scaffold size | Under Opus 4.5, mini-SWE-agent, described as roughly 100 lines of Python, reaches 76.8%, close to the richer OpenHands and CodeAct 2.1 runtime at 77.6% |
-| Vendor envelope | OpenHands with Opus 4.5 at 77.6% sits about 3 points under a vendor-reported 80.9%. Gemini 3 Pro is 74.2% against a vendor-reported 76.2%. The survey attributes that 2–4 point gap, for those same-generation Claude and Gemini comparisons, to scaffold choices |
+A checkpoint is a durable record of where to restart. A transcript alone cannot tell you whether a remote service committed a write. Here is a **conceptual** control loop for one approved update.
 
-Two cautions are in the same section, and they belong next to the numbers. Opus 4.5 with mini-SWE-agent is reported with extended thinking. The same source, the survey says, reports 74.4% under medium reasoning and 67.6% for Opus 4. A GPT-5 comparison of 72.8% against a vendor 80.0% is complicated by model version and inference settings, so this page does not treat that pair as a clean harness effect.
+1. Persist the job ID, owner, goal, source revision, plan cursor, completed result IDs, remaining budget and expiry. Keep credentials out. Take a lease so two workers cannot both own the same step. Reject commits from expired owners.
+2. Before each step check cancellation, elapsed time, turns, tool calls and spend. Reserve a share for verification. Validate the proposed operation and its arguments against policy. Pause for approval of the exact destination and content if required.
+3. Save the intended change and a stable operation ID **before** calling the service. An idempotent operation has the same intended effect when repeated. Where supported, have the service bind that ID to one caller and payload, recording the result atomically with the change.
+4. If the worker dies after the service saves the note, the checkpoint still says pending. On restart recheck access, approval and versions. Query by operation ID. If confirmed, read back and advance. Retry only under a documented duplicate-suppression guarantee still in force, with the same ID and intent. Otherwise stop for reconciliation.
+5. Persist the verified result and next cursor. If a newer invitation invalidates the plan, discard dependent steps, revise the plan and obtain fresh approval. Never reset the budget just because the worker restarted.
 
-</details>
+**Try the boundary.** Simulate a crash before dispatch, after dispatch and after commit. Require at most one change, a truthful final status and no replay of an expired approval. Also test cancellation during a call. Stopping future steps cannot undo an action in flight.
 
-The practical reading is the survey's: model upgrades move the score, harness choice also moves it, and a short scaffold with a well-chosen interface can land near a much larger framework. Report the model, the harness, and the reasoning setting together. The way this guide scores a single run, without a leaderboard, is [evals](../06-evals/index.md) and [score a run](../09-playbooks/score-a-run.md).
+[LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) describes thread checkpoints. Its [interrupt documentation](https://docs.langchain.com/oss/python/langgraph/interrupts) says the interrupted node restarts from its beginning. [AWS's idempotency discussion](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) explains client request IDs and late arrivals. These are separate guarantees. Storage, version migration and reconciliation add work. For a short read-only job, restarting from fresh inputs can be cheaper.
 
 ## Patterns worth copying
 
@@ -223,9 +193,9 @@ The practical reading is the survey's: model upgrades move the score, harness ch
 
 ## Worked example
 
-Task: the research agent this guide already runs. The job is L3. The oracle is weak, because a page can sound finished and still invent a source. The survey's configuration for that pressure is provenance, intermediate review, and artifacts. This mapping is the guide's, laid onto the six parts.
+Task: a hypothetical research agent for this guide. The job is L3. The oracle is weak, because a page can sound finished and still invent a source. The survey's configuration for that pressure is provenance, intermediate review, and artifacts. This mapping is the guide's, laid onto the six parts.
 
-| Part | What this agent actually has |
+| Part | Proposed contract |
 | --- | --- |
 | Observation | The raw source, left intact, plus the page the last run wrote |
 | Context | The question, the skill, and the one page that matches. The corpus stays on disk |
@@ -234,7 +204,7 @@ Task: the research agent this guide already runs. The job is L3. The oracle is w
 | State | `raw/` for the source, a wiki page for the conclusion, a log line for the change |
 | Verification | The page has an answer, a URL, and a gap. A person accepts a write that would leave the repo |
 
-A fail is a confident paragraph whose repository name is in neither the notes nor the source. That failure is a verification miss, not a reason to swap the model first. Grade it with [score a run](../09-playbooks/score-a-run.md). If the same miss happens twice, [unstick the loop](../09-playbooks/unstick-a-loop.md) at the thin part.
+A fail is a confident paragraph whose repository name is in neither the notes nor the source. That failure is a verification miss, not a reason to swap the model first. Grade it with [score a run](../09-playbooks/score-a-run.md). If the same miss happens twice, [unstick the loop](../09-playbooks/unstick-a-loop.md) at the first failed step.
 
 ## Check yourself
 
@@ -246,8 +216,8 @@ A fail is a confident paragraph whose repository name is in neither the notes no
 
 - [From Question Answering to Task Completion: A Survey on Agent System and Harness Design](https://arxiv.org/abs/2606.20683) — Guo et al., arXiv:2606.20683, 2026. The model-plus-harness thesis, the six components, the four paradigms, the task-to-harness mapping, and the SWE-bench Verified synthesis in Section 7.3.
 - [Awesome-Agent-Engineering](https://github.com/ggjy/Awesome-Agent-Engineering) — the survey's collection of related papers and systems.
-- [SWE-bench](https://arxiv.org/abs/2310.06770) — Jimenez et al., 2023. The benchmark the survey's Section 7.3 reads. The resolved rates on this page are the survey's synthesis of later public reports, not figures from the 2023 paper.
-- [@undefinedKi](https://x.com/undefinedKi/status/2109020007103332636) — 2026-10-10. The post that pointed this guide at the survey. It quotes [an earlier post the same day](https://x.com/undefinedKi/status/2108911763257254302). The paper, not the post, is the source of the methodology and the numbers.
+- [SWE-bench](https://arxiv.org/abs/2310.06770) — Jimenez et al., 2023. The benchmark the survey's Section 7.3 reads.
+- [@undefinedKi](https://x.com/undefinedKi/status/2109020007103332636) — 2026-10-10. The post that pointed this guide at the survey. It quotes [an earlier post the same day](https://x.com/undefinedKi/status/2108911763257254302). The survey supplies the framework.
 
 The checklist, the pattern table, and the worked example are this guide's organization of the survey.
 

@@ -17,7 +17,7 @@
 
 Put stable procedure in a skill, facts in a file, and secrets in a store the prompt cannot casually reprint.
 
-**Why it matters.** A procedure that lives only in a long prompt is hard to review, and the model skims it. The [Builder guide](../../paths/builder/README.md) loads one `SKILL.md` into a working agent and leaves today's job in the message. This page is how to split the rest: system prompt, skill, task, and context.
+**Why it matters.** A procedure that lives only in a long prompt is hard to review, and important steps can be missed. The [Builder guide](../../paths/builder/README.md) loads one `SKILL.md` into a working agent and leaves today's job in the message. This page is how to split the rest: system prompt, skill, task, and context.
 
 | | |
 | --- | --- |
@@ -40,10 +40,10 @@ Put stable procedure in a skill, facts in a file, and secrets in a store the pro
 | **Task** | Every run | The goal for this run | "Update the gateway page from a new source." |
 | **Context** | Every step | Files, tool results, the plan | The raw post, the current page |
 
-A single prompt that tries to be all four becomes a novel. The model then attends to the novel's adjectives and misses the checklist. The layers also have different reviewers. A system prompt is a policy. A skill is a procedure. A task is a ticket. Context is evidence.
+**Synthesis.** Separate the layers so reviewers can change one at a time. Prompts express policy. The runtime must enforce access and consequences independently.
 
 > [!TIP]
-> **Established.** Instructions that must be true on every run belong above the task. Facts that change belong in files the agent reads, because editing a file is easier to review than editing a prompt from memory.
+> Put stable guidance above the task and keep changing facts in a source you can update and check.
 
 ## What a skill contains
 
@@ -57,7 +57,9 @@ A useful skill is short enough to read in one sitting:
 
 The motion-design post is a catalog of skills aimed at one job: an agent writes the code, a skill sets timing and camera, an engine renders a video ([@N01ennn](https://x.com/N01ennn/status/2108182955671580771), per post). The catalog itself is the [creative toolkits](creative-toolkits.md) page. The pattern is the point, and it travels: code from the model, constraints from the skill, an artifact from a real renderer.
 
-## Installing a skill is running code
+A plain Markdown procedure works when you explicitly load it. For discovery under the [Agent Skills specification](https://agentskills.io/specification), use a directory with a `SKILL.md` containing YAML front matter. The required `name` matches the directory and `description` helps the host choose when to load it. Hosts differ in resource loading and permission controls. Test a matching task and a near miss. See [Write a skill](../09-playbooks/write-a-skill.md).
+
+## Review a skill before enabling it
 
 A skill file is instructions. Many skill packs also tell the agent to execute setup commands or to import a repository. That is a supply-chain decision, the same family as installing a dependency.
 
@@ -67,6 +69,24 @@ The motion post says to check each repository before you install (per post). Tak
 
 A prompt is a poor vault. Anything the model can see, a tool result or a later page can echo. Put API keys in the environment or a local secret store, and let a tool use them without returning the secret in the observation. The OmniRoute post claims local encryption of keys ([@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850), per post). Whether a given gateway does that is something you verify, not something you paste into a system prompt as a wish.
 
+## What actually learned?
+
+Close the session, clear the store in a test copy and check which versioned artifact changed. An improved second answer alone does not identify the cause.
+
+| What changes | What persists | When to try it |
+| --- | --- | --- |
+| Examples or feedback in the current call | Only what you supply again | Teach a format before changing code |
+| Retrieved facts, saved episodes or a reviewed skill | External data or procedure | Frequently revised knowledge or repeated tasks |
+| Prompt, tool or routing policy selected by an optimizer | Versioned harness | A recurring failure with a trustworthy score |
+| Supervised fine-tuning on examples or successful trajectories | New model parameters or adapters | Stable behavior that prompting still misses across many cases |
+| Reinforcement learning from scored attempts | Updated policy weights | Reliable rewards, repeatable environments and resources for training and evaluation |
+
+[Voyager](https://arxiv.org/abs/2305.16291) stored executable skills in a game environment. [GEPA](https://arxiv.org/abs/2507.19457) uses execution feedback to search prompt variants. Neither mechanism requires the deployed base model to update its weights on every task. For harness optimization, propose a small change, test on development cases, review permission changes separately and promote only after a held-out comparison. Keep the grader fixed and protected.
+
+[SWE-Gym](https://arxiv.org/abs/2412.21139) trains agents and verifiers using executable software tasks. [R2E-Gym](https://arxiv.org/abs/2504.07164) synthesizes tasks and tests from commits. Synthetic examples can repeat the generator's mistakes. [Arctic-SWE](https://arxiv.org/abs/2610.24914) shows why training infrastructure and the baseline matter. A [November SWE-Gym audit](https://arxiv.org/abs/2611.30207) reproduced false rejections and found gains from repairing or filtering labels under matched comparisons. Inspect failed rewards before training harder against them.
+
+**Synthesis.** Try a prompt and a deterministic constraint before paying for tuning. Keep changing facts in retrieval. For continual updates, rerun old and new tasks to detect forgetting, track data rights and cost, and retain a rollback version. A system proposing its next prompt is a bounded optimization loop. These experiments leave open whether repeated self-modification yields sustained general gains without new outside evidence.
+
 ## Check yourself
 
 1. Which layer should hold "cite the URL," and which should hold today's source?
@@ -75,7 +95,7 @@ A prompt is a poor vault. Anything the model can see, a tool result or a later p
 
 ## Sources
 
-- Established practice for separating standing instructions, procedures, tasks, and evidence.
+- The four-layer split and decision rules are **Synthesis**. Research examples above are scoped to their evaluations.
 - [@N01ennn](https://x.com/N01ennn/status/2108182955671580771) — 2026-10-08. Skills plus an engine, and the advice to check repos, per post.
 - [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) — local key encryption, per post, unverified.
 

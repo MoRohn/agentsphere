@@ -49,7 +49,7 @@ In that loop the work product is a chat. A hundred questions leave a hundred tra
 The post's architecture, in its own words, is three pieces: `raw/` as the source of truth, `wiki/` as maintained knowledge, and a schema for how updates happen. Search still matters. It stops being the whole product.
 
 > [!NOTE]
-> **Per post.** This page teaches the pattern as that post describes it. The post does not include a repository URL, a paper, or a video transcript beyond the status and a related link. This guide does not invent one. The attribution to Karpathy is the post's.
+> **Established.** [Karpathy’s own LLM Wiki note](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) describes sources, a maintained wiki and a schema. It is a design note. The particular demonstration retold in the post and the size of any gain remain unverified.
 
 ## Three pieces
 
@@ -71,13 +71,13 @@ A page in the wiki is allowed to hold:
 ```mermaid
 flowchart TD
   Q["Question arrives"] --> S["Search the wiki first"]
-  S --> G{"Gap?"}
+  S --> G{"Missing or stale?"}
   G -->|No| A["Answer from the pages"]
   G -->|Yes| R["Read raw sources"]
   R --> W["Write the answer back"]
   W --> K["Link, note gaps, fix stale claims"]
   K --> A
-  A --> N["Next run starts smarter"]
+  A --> N["Next run checks the revision"]
 ```
 
 The SVG at the top of this page is the same loop, drawn with the two stores on either side.
@@ -93,7 +93,7 @@ The post argues that the wiki pattern is "bigger than just better RAG" (per post
 | Unit | A retrieved passage | A page someone, or something, maintains |
 | When it is read | At question time | At question time, first |
 | What the run leaves | A transcript, plus whatever the index already held | An updated page |
-| Stale facts | Re-fetched if the corpus changed | Corrected in the page, with the new source |
+| Stale facts | Can persist until the index refreshes | Corrected in the page, with the new source |
 | Search | The product | One tool inside the product |
 
 Use retrieval to find the passage. Use the wiki so you do not have to rediscover the conclusion. The [research-agent playbook](../09-playbooks/research-agent.md) turns this table into folders and rules.
@@ -143,7 +143,7 @@ The repository URL. Do not replace this heading with a search result that merely
 Gateways and routing.
 ```
 
-A stranger can answer the question from the page. The next run should search this page and stop. That is the whole pattern.
+A stranger can answer the question from the page. For this historical question the next run can reuse the dated finding. For a current repository URL, reopen the primary source. See [correction and retention](how-agents-remember.md#decide-what-to-keep).
 
 ## Check yourself
 

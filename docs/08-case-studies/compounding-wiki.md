@@ -41,13 +41,13 @@ Research agents that only search and answer build a pile of chats. The post says
 
 Related post: [a status by @gippp69](https://twitter.com/gippp69/status/2106744347836153989). This guide has not given that second post its own page.
 
-## What to steal
+## What to use
 
 The three nouns, and the rule that the run is unfinished until a page exists. agentsphere uses them as the linked post, [`docs/`](../README.md), and [CONTRIBUTING](../../CONTRIBUTING.md).
 
 ## What to leave
 
-The tone. The missing primary link. Any implication that a wiki replaces search. The post says search still matters.
+The assumption that a longer wiki means better answers. [Karpathy’s design note and a correction exercise](../01-agent-patterns/wiki-memory.md) ground the architecture. Compare search alone and a maintained page on a repeat question and a changed answer. Include maintenance time. A cheaper stale answer fails.
 
 ## Sources
 
