@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/agent-loop-dark.svg">
   <img src="../../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -17,12 +19,11 @@
 
 Sketch one agent on a single page, then walk one task through the loop. You do not need a model, an API key, or a repository.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
 | --- | --- |
-| Path | Explorer |
-| Time | About 40 minutes |
-| You need | [What is an agent](../00-foundations/what-is-an-agent.md) and [the loop](../00-foundations/the-agent-loop.md) |
-| Produces | `agent-card.md`: six parts, a stop rule, and one trace |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 40 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [What is an agent](../00-foundations/what-is-an-agent.md) and [the loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | `agent-card.md`: six parts, a stop rule, and one trace |
 
 This is synthesis. The card is a way to see an agent before you buy one.
 
@@ -40,21 +41,21 @@ Write the task as a sentence with a done-when. "Look into our agents" is not a t
 
 Copy this into `agent-card.md` and replace the brackets.
 
-```markdown
-# Agent card
+[Open first-agent.md to copy the source](../../assets/examples/first-agent.md.txt)
 
-Task:
-Done when:
-
-| Part | This agent |
-| --- | --- |
-| Model | [who chooses the next step] |
-| Instructions | [the rules that do not change mid-run] |
-| Tools | [named actions: read, search, write, and what each may touch] |
-| Memory | [what must still exist tomorrow] |
-| Environment | [laptop, remote runner, or CI, and who can see the files] |
-| Stop | [the condition, plus a budget] |
-```
+<blockquote lang="markdown"><samp># Agent card<br>
+<br>
+Task:<br>
+Done when:<br>
+<br>
+| Part | This agent |<br>
+| --- | --- |<br>
+| Model | [who chooses the next step] |<br>
+| Instructions | [the rules that do not change mid-run] |<br>
+| Tools | [named actions: read, search, write, and what each may touch] |<br>
+| Memory | [what must still exist tomorrow] |<br>
+| Environment | [laptop, remote runner, or CI, and who can see the files] |<br>
+| Stop | [the condition, plus a budget] |</samp></blockquote>
 
 If a row is "the chat window," say so. An empty memory row is a finding, not a failure of the exercise.
 
@@ -77,12 +78,12 @@ Your trace should be this specific. "The agent does research" is the step you st
 
 Circle the step that would fail first if you ran this tomorrow with a model in the loop. The usual ones:
 
-| If you notice | The thin step | The smallest fix |
-| --- | --- | --- |
-| It would search again next week | Remember | Name the file that must exist |
-| It would keep going after the page exists | Stop | Write done-when, and a maximum number of steps |
-| It would claim the file was written | Observe | Require a read of the file after the write |
-| It would plan and never open the post | Act | The next step after a plan is a tool call |
+| If you notice · The thin step · The smallest fix |
+| --- |
+| <strong>It would search again next week</strong><br>**The thin step** — Remember<br>**The smallest fix** — Name the file that must exist |
+| <strong>It would keep going after the page exists</strong><br>**The thin step** — Stop<br>**The smallest fix** — Write done-when, and a maximum number of steps |
+| <strong>It would claim the file was written</strong><br>**The thin step** — Observe<br>**The smallest fix** — Require a read of the file after the write |
+| <strong>It would plan and never open the post</strong><br>**The thin step** — Act<br>**The smallest fix** — The next step after a plan is a tool call |
 
 ## 5. Check the card
 

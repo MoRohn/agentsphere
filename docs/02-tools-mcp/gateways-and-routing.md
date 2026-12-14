@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/gateway-routing-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/gateway-routing-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/gateway-routing-dark.svg">
   <img src="../../assets/diagrams/gateway-routing-light.svg" alt="Clients call one local OpenAI-compatible gateway, which routes to many providers and can fall back." width="100%">
 </picture>
@@ -19,11 +21,10 @@
 
 One client API in front. Many models behind it. A gateway is a routing layer, and it is also a place keys, logs, and provider terms collect.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder, then Operator |
 | --- | --- |
-| Path | Builder, then Operator |
-| Time | About 20 minutes |
-| You need | [Tools and MCP](tools-and-mcp.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Tools and MCP](tools-and-mcp.md) |
 
 ## What you will be able to do
 
@@ -41,22 +42,18 @@ That idea is established. Which software does it well, under which terms, is a s
 
 [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) describes OmniRoute as a local, high-performance AI gateway that pools free limits from many providers into one stream (per post). The post also points at a video on the status and [an earlier status by the same author](https://twitter.com/bober_smart/status/2103462864870686848). The project URL in the post is shortened. This guide does not guess the repository.
 
-| Claim in the post | Status in this guide |
-| --- | --- |
-| A single OpenAI-compatible endpoint | Per post |
-| Model fallback and context compression | Per post. Verify actual routes and fidelity. |
-| Local key encryption and no telemetry | Per post. Check the built version and logs. |
-| MCP and agent handoffs | Per post. No negotiated versions shown. |
+| Claim in the post · Status in this guide |
+| --- |
+| <strong>A single OpenAI-compatible endpoint</strong><br>Per post |
+| <strong>Model fallback and context compression</strong><br>Per post. Verify actual routes and fidelity. |
+| <strong>Local key encryption and no telemetry</strong><br>Per post. Check the built version and logs. |
+| <strong>MCP and agent handoffs</strong><br>Per post. No negotiated versions shown. |
 
-```mermaid
-flowchart LR
-  Clients["Clients"] --> Gateway["Model gateway"]
-  Gateway --> Route["Router and fallback"]
-  Route --> Providers["Provider pool"]
-  Gateway --> Keys["Local key store"]
-  %% route Request path | Clients/devices Gateway/router-network Route/source-branch Providers/server-network |
-  %% route Credential access | Gateway/router-network Keys/key-outline |
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-gateways-and-routing-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-gateways-and-routing-wide.svg">
+  <img src="../../assets/native/flow-gateways-and-routing-wide.svg" alt="Clients · Model gateway · Router and fallback · Provider pool · Local key store" width="100%">
+</picture>
 
 ## When routing is worth it
 

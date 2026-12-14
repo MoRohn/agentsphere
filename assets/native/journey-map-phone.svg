@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 433" width="336" height="433" role="img">
+<title>Four levels, one path</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="43" font-size="24" font-weight="700" text-anchor="start">Four levels, one path</text>
+<text class="body" x="8" y="71" font-size="17" font-weight="400" text-anchor="start">Stop at the end of a level and you</text>
+<text class="body" x="8" y="94" font-size="17" font-weight="400" text-anchor="start">still have a skill.</text>
+<path class="wire" d="M8 117H328"/>
+<g class="accent" transform="translate(8 132) scale(1)"><path d="m7 17 3.2-6.8L17 7l-3.2 6.8zm5-5.9a.9.9 0 0 0-.9.9.9.9 0 0 0 .9.9.9.9 0 0 0 .9-.9.9.9 0 0 0-.9-.9M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></g>
+<text class="ink" x="42" y="150" font-size="18" font-weight="700" text-anchor="start">Explorer</text>
+<text class="body" x="42" y="174" font-size="16" font-weight="400" text-anchor="start">Check a draft.</text>
+<g class="accent" transform="translate(8 211) scale(1)"><path d="m13.78 15.3 6 6 2.11-2.16-6-6zm3.72-5.2c-.39 0-.81-.05-1.14-.19L4.97 21.25l-2.11-2.11 7.41-7.4L8.5 9.96l-.72.7-1.45-1.41v2.86l-.7.7-3.52-3.56.7-.7h2.81l-1.4-1.41 3.56-3.56a2.976 2.976 0 0 1 4.22 0L9.89 5.74l1.41 1.4-.71.71 1.79 1.78 1.82-1.88c-.14-.33-.2-.75-.2-1.12a3.49 3.49 0 0 1 3.5-3.52c.59 0 1.11.14 1.58.42L16.41 6.2l1.5 1.5 2.67-2.67c.28.47.42.97.42 1.6 0 1.92-1.55 3.47-3.5 3.47"/></g>
+<text class="ink" x="42" y="229" font-size="18" font-weight="700" text-anchor="start">Builder</text>
+<text class="body" x="42" y="253" font-size="16" font-weight="400" text-anchor="start">Verify a file.</text>
+<g class="accent" transform="translate(8 290) scale(1)"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></g>
+<text class="ink" x="42" y="308" font-size="18" font-weight="700" text-anchor="start">Operator</text>
+<text class="body" x="42" y="332" font-size="16" font-weight="400" text-anchor="start">Gate a release.</text>
+<g class="accent" transform="translate(8 369) scale(1)"><path d="m3 14 .5.07L8.07 9.5a1.95 1.95 0 0 1 .52-1.91c.78-.79 2.04-.79 2.82 0 .53.52.7 1.26.52 1.91l2.57 2.57.5-.07c.18 0 .35 0 .5.07l3.57-3.57C19 8.35 19 8.18 19 8a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2c-.18 0-.35 0-.5-.07l-3.57 3.57c.07.15.07.32.07.5a2 2 0 0 1-2 2 2 2 0 0 1-2-2l.07-.5-2.57-2.57c-.32.07-.68.07-1 0L4.93 15.5 5 16a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2"/></g>
+<text class="ink" x="42" y="387" font-size="18" font-weight="700" text-anchor="start">Power user</text>
+<text class="body" x="42" y="411" font-size="16" font-weight="400" text-anchor="start">Test one change.</text>
+</svg>

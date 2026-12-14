@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 447" width="740" height="447" role="img">
+<title>Plan / Phase 2 · Parallel work / Review both outputs</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+<rect class="frame" x="1" y="1" width="738" height="445" rx="15"/>
+<text class="ink" x="18" y="30" font-size="18" font-weight="700" text-anchor="start">Plan</text>
+<text class="ink" x="192" y="114" font-size="16" font-weight="700" text-anchor="middle">Lead agent writes the plan</text>
+<circle cx="192" cy="68" r="22" class="start"/>
+<g class="accent" transform="translate(180 56) scale(1)"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m0 7c2.67 0 8 1.33 8 4v3H4v-3c0-2.67 5.33-4 8-4m0 1.9c-2.97 0-6.1 1.46-6.1 2.1v1.1h12.2V17c0-.64-3.13-2.1-6.1-2.1"/></g>
+<path class="wire" d="M220 68H520m-5 -5l5 5 -5 5"/>
+<text class="ink" x="548" y="114" font-size="16" font-weight="700" text-anchor="middle">Phase 1: map</text>
+<circle cx="548" cy="68" r="22" class="finish"/>
+<g class="end" transform="translate(536 56) scale(1)"><path d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5a.5.5 0 0 0 .5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5a.5.5 0 0 0-.5-.5M10 5.47l4 1.4v11.66l-4-1.4zm-5 .99 3-1.01v11.7l-3 1.16zm14 11.08-3 1.01V6.86l3-1.16z"/></g>
+<path class="wire" d="M1 149H739"/>
+<text class="ink" x="18" y="179" font-size="18" font-weight="700" text-anchor="start">Phase 2 · Parallel work</text>
+<text class="ink" x="192" y="263" font-size="16" font-weight="700" text-anchor="middle">Worker A: billing</text>
+<circle cx="192" cy="217" r="22" class="step"/>
+<g class="ink" transform="translate(180 205) scale(1)"><path d="m3 22 1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2"/></g>
+<text class="ink" x="548" y="263" font-size="16" font-weight="700" text-anchor="middle">Worker B: access</text>
+<circle cx="548" cy="217" r="22" class="step"/>
+<g class="ink" transform="translate(536 205) scale(1)"><path d="M21 18h-6v-3h-1.7c-1.1 2.4-3.6 4-6.3 4-3.9 0-7-3.1-7-7s3.1-7 7-7c2.7 0 5.2 1.6 6.3 4H24v6h-3zm-4-2h2v-3h3v-2H11.9l-.2-.7C11 8.3 9.1 7 7 7c-2.8 0-5 2.2-5 5s2.2 5 5 5c2.1 0 4-1.3 4.7-3.3l.2-.7H17zM7 15c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3m0-4c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1"/></g>
+<path class="wire" d="M1 298H739"/>
+<text class="ink" x="18" y="328" font-size="18" font-weight="700" text-anchor="start">Review both outputs</text>
+<text class="ink" x="192" y="412" font-size="16" font-weight="700" text-anchor="middle">Phase 3: check</text>
+<circle cx="192" cy="366" r="22" class="start"/>
+<g class="accent" transform="translate(180 354) scale(1)"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></g>
+<path class="wire" d="M220 366H520m-5 -5l5 5 -5 5"/>
+<text class="ink" x="548" y="412" font-size="16" font-weight="700" text-anchor="middle">Combine the results</text>
+<circle cx="548" cy="366" r="22" class="finish"/>
+<g class="end" transform="translate(536 354) scale(1)"><path d="M7 3a3 3 0 0 1 3 3c0 1.29-.81 2.39-1.96 2.81.54 5 5.04 5.96 7.15 6.15A2.985 2.985 0 0 1 18 13a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.31 0-2.43-.84-2.84-2-4.25-.2-5.72-1.81-7.16-3.61v1.78c1.17.41 2 1.52 2 2.83a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V8.83A2.99 2.99 0 0 1 4 6a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m0 12a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m11-2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></g>
+</svg>

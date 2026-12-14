@@ -1,0 +1,7 @@
+flowchart TB
+  Model["Model"] -->|Proposal| Host["Host and MCP client"]
+  Host -->|Allowed call| Server["MCP server"]
+  Server -->|Result| Host
+  Host -->|Observation| Model
+  %% route Proposal and allowed call | Model/brain Host/shield-check-outline Server/server-network |
+  %% route Result and observation | Server/server-network Host/shield-check-outline Model/brain |

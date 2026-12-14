@@ -1,0 +1,14 @@
+flowchart TD
+  subgraph reactLoop [ReAct]
+    R["Reason"] --> Act["Act"]
+    Act --> Obs["Observe"]
+    Obs --> R
+  end
+  subgraph planExec [Plan-and-execute]
+    Plan["Write the plan"] --> Step["Execute one step"]
+    Step --> Check["Observe and revise"]
+    Check --> Step
+    Check --> Stop["Done-when is true"]
+  end
+  %% route ReAct | R/brain Act/lightning-bolt-outline Obs/eye-outline | Feed the observation into the next decision.
+  %% route Plan-and-execute | Plan/map-outline Step/play-outline Check/magnify Stop/flag-checkered | Repeat the step and review until the completion check passes.

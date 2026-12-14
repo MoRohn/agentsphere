@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/cloud-vs-local-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/cloud-vs-local-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/cloud-vs-local-dark.svg">
   <img src="../../assets/diagrams/cloud-vs-local-light.svg" alt="Local agents share your machine. Cloud agents run the task in a remote environment." width="100%">
 </picture>
@@ -17,11 +19,10 @@
 
 A local agent shares your machine. A cloud agent takes a task and runs it somewhere else, then hands you an artifact. One post is a strong argument for the second, aimed at teams still buying a license per seat.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
 | --- | --- |
-| Path | Operator |
-| Time | About 20 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -31,26 +32,18 @@ A local agent shares your machine. A cloud agent takes a task and runs it somewh
 
 ## Two topologies
 
-| | Local | Cloud |
-| --- | --- | --- |
-| Where the loop is | Your process, IDE, or terminal | A remote environment |
-| Review | Inspect local edits and tool events | Demand a reviewable artifact and event trail |
-| Availability | Depends on the local worker and power | Depends on service limits and job lifetime |
-| Data boundary | Check remote inference, connectors and logs | Check tenants, region, credentials and retention |
+| Compare · Local · Cloud |
+| --- |
+| <strong>Where the loop is</strong><br>**Local** — Your process, IDE, or terminal<br>**Cloud** — A remote environment |
+| <strong>Review</strong><br>**Local** — Inspect local edits and tool events<br>**Cloud** — Demand a reviewable artifact and event trail |
+| <strong>Availability</strong><br>**Local** — Depends on the local worker and power<br>**Cloud** — Depends on service limits and job lifetime |
+| <strong>Data boundary</strong><br>**Local** — Check remote inference, connectors and logs<br>**Cloud** — Check tenants, region, credentials and retention |
 
-```mermaid
-flowchart LR
-  subgraph localRun [Local]
-    You["You"] --> IDE["IDE or terminal"]
-    IDE --> LocalAgent["Agent on the machine"]
-  end
-  subgraph cloudRun [Cloud]
-    Task["Task"] --> Remote["Remote environment"]
-    Remote --> Artifact["Branch, checks, review"]
-  end
-  %% route Local | You/account-outline IDE/console LocalAgent/robot-outline |
-  %% route Cloud | Task/clipboard-list-outline Remote/cloud-outline Artifact/source-branch |
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-cloud-and-local-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-cloud-and-local-wide.svg">
+  <img src="../../assets/native/flow-cloud-and-local-wide.svg" alt="You · IDE or terminal · Agent on the machine · Task · Remote environment · Branch, checks, review" width="100%">
+</picture>
 
 These are execution locations. Either can run unattended or wait for review. In a hybrid setup a local process may send excerpts to a hosted model. Map the worker, model endpoint, tools, state and telemetry separately. If material must stay offline, verify every destination, including fallback paths, before processing it.
 
@@ -60,12 +53,12 @@ These are execution locations. Either can run unattended or wait for review. In 
 
 What the post is asserting, stripped to propositions:
 
-| Proposition | Status |
-| --- | --- |
-| Per-seat local coding agents leave a team behind cloud-agent teams | Per post. An argument, not a measurement in the post |
-| Named cloud options include Devin, Amp, and Factory | Per post, as examples |
-| Building your own "code factory" is the wrong project | Per post, as advice |
-| A named team is offered as a sighting | Per post |
+| Proposition · Status |
+| --- |
+| <strong>Per-seat local coding agents leave a team behind cloud-agent teams</strong><br>Per post. An argument, not a measurement in the post |
+| <strong>Named cloud options include Devin, Amp, and Factory</strong><br>Per post, as examples |
+| <strong>Building your own "code factory" is the wrong project</strong><br>Per post, as advice |
+| <strong>A named team is offered as a sighting</strong><br>Per post |
 
 > [!NOTE]
 > **Per post.** There is no benchmark, cost table, or definition of "code factory" in the post. Quote the post as a position. Do not quote it as an outcome study.
@@ -74,13 +67,13 @@ What the post is asserting, stripped to propositions:
 
 **Synthesis.** Use the post as a prompt to choose on purpose. These questions are the guide's, not the post's:
 
-| Question | Lean local | Lean cloud |
-| --- | --- | --- |
-| How long is the task? | Minutes, you are pairing | Long enough that you will context-switch away |
-| How secret is the repo? | Keys, unpublished data, a machine that must stay offline | A repo the platform is allowed to see |
-| What do you review? | The steps, live | A branch and a log |
-| Who else needs the same agent? | Just you, learning | A team that should share one way of working |
-| Are you building infrastructure? | You are studying how a loop works | You want the product, not the queue, sandbox, and auth project |
+| Question · Lean local · Lean cloud |
+| --- |
+| <strong>How long is the task?</strong><br>**Lean local** — Minutes, you are pairing<br>**Lean cloud** — Long enough that you will context-switch away |
+| <strong>How secret is the repo?</strong><br>**Lean local** — Keys, unpublished data, a machine that must stay offline<br>**Lean cloud** — A repo the platform is allowed to see |
+| <strong>What do you review?</strong><br>**Lean local** — The steps, live<br>**Lean cloud** — A branch and a log |
+| <strong>Who else needs the same agent?</strong><br>**Lean local** — Just you, learning<br>**Lean cloud** — A team that should share one way of working |
+| <strong>Are you building infrastructure?</strong><br>**Lean local** — You are studying how a loop works<br>**Lean cloud** — You want the product, not the queue, sandbox, and auth project |
 
 "Do not build your own code factory" is compatible with still understanding the pieces. A factory, in the ordinary sense of the phrase, is a queue of tasks, an isolated environment, credentials, logs, and a way to merge results. Buying that is a reasonable default when your business is the product, not the agent platform. Building a small local loop is still how you learn the rest of this guide.
 

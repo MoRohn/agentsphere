@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/orchestration-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/orchestration-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/orchestration-dark.svg">
   <img src="../../assets/diagrams/orchestration-light.svg" alt="Lead agent orchestration diagram" width="100%">
 </picture>
@@ -17,12 +19,11 @@
 
 A public-beta announcement of a lead agent that plans in phases and combines the results.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Source | [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655) |
-| Posted | 2026-10-09, @ClaudeDevs |
-| Concept | [Orchestration](../04-multi-agent/orchestration.md) |
+| <img src="../../assets/native/source.svg" width="17" alt=""> Source | [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655) |
+| <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-09, @ClaudeDevs |
+| <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Orchestration](../04-multi-agent/orchestration.md) |
 
 ## The situation
 
@@ -30,12 +31,12 @@ A public-beta announcement of a lead agent that plans in phases and combines the
 
 ## Claims
 
-| Claim | Status |
-| --- | --- |
-| The feature is in public beta | Per post, as of 2026-10-09. Check current docs before you depend on it |
-| It is multi-agent orchestration for ambitious workloads | Per post, marketing scope included |
-| A lead writes a phased plan and combines results | Per post |
-| Anything about pricing, limits, models, or phase types | Not in the post. Not invented here |
+| Claim · Status |
+| --- |
+| <strong>The feature is in public beta</strong><br>Per post, as of 2026-10-09. Check current docs before you depend on it |
+| <strong>It is multi-agent orchestration for ambitious workloads</strong><br>Per post, marketing scope included |
+| <strong>A lead writes a phased plan and combines results</strong><br>Per post |
+| <strong>Anything about pricing, limits, models, or phase types</strong><br>Not in the post. Not invented here |
 
 The post includes a video URL on the status and a shortened link. The shortened link stays unresolved.
 

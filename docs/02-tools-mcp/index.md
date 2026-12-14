@@ -19,18 +19,17 @@ Tools are how an agent does more than talk: search, read a file, send a draft. *
 
 **Why it matters.** A tool is the difference between an answer and an action. The [Builder guide](../../paths/builder/README.md) adds one tool to a small agent. These pages are the contract, the plug, and the gateway in front of the model.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 40 minutes |
-| You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 40 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
 
 ## Pages
 
-| Page | You leave able to |
-| --- | --- |
-| [Tools and MCP](tools-and-mcp.md) | Sketch a host, a model API, tool servers, and an agent-to-agent handoff |
-| [Gateways and routing](gateways-and-routing.md) | Read a gateway claim sheet, including OmniRoute, without treating hype as a spec |
+| Page · You leave able to |
+| --- |
+| <strong>[Tools and MCP](tools-and-mcp.md)</strong><br>Sketch a host, a model API, tool servers, and an agent-to-agent handoff |
+| <strong>[Gateways and routing](gateways-and-routing.md)</strong><br>Read a gateway claim sheet, including OmniRoute, without treating hype as a spec |
 
 ## Practice
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 308" width="740" height="308" role="img">
+<title>What the next run can use</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="49" font-size="30" font-weight="700" text-anchor="start">What the next run can use</text>
+<text class="body" x="8" y="83" font-size="17" font-weight="400" text-anchor="start">A fetched passage still needs a source check.</text>
+<path class="wire" d="M8 106H732"/>
+<g class="accent" transform="translate(8 121) scale(1)"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"/></g>
+<text class="ink" x="42" y="139" font-size="18" font-weight="700" text-anchor="start">Question</text>
+<text class="body" x="42" y="163" font-size="16" font-weight="400" text-anchor="start">Name the decision and</text>
+<text class="body" x="42" y="185" font-size="16" font-weight="400" text-anchor="start">the done-when.</text>
+<g class="accent" transform="translate(254 121) scale(1)"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></g>
+<text class="ink" x="288" y="139" font-size="18" font-weight="700" text-anchor="start">Notes</text>
+<text class="body" x="288" y="163" font-size="16" font-weight="400" text-anchor="start">Search what you</text>
+<text class="body" x="288" y="185" font-size="16" font-weight="400" text-anchor="start">already wrote.</text>
+<g class="accent" transform="translate(500 121) scale(1)"><path d="M21 4H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 19V6h8v13zm18 0h-8V6h8zm-7-9.5h6V11h-6zm0 2.5h6v1.5h-6zm0 2.5h6V16h-6z"/></g>
+<text class="ink" x="534" y="139" font-size="18" font-weight="700" text-anchor="start">Sources</text>
+<text class="body" x="534" y="163" font-size="16" font-weight="400" text-anchor="start">Read them. Do not</text>
+<text class="body" x="534" y="185" font-size="16" font-weight="400" text-anchor="start">rewrite them.</text>
+<g class="accent" transform="translate(8 222) scale(1)"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></g>
+<text class="ink" x="42" y="240" font-size="18" font-weight="700" text-anchor="start">Write back</text>
+<text class="body" x="42" y="264" font-size="16" font-weight="400" text-anchor="start">One page: answer,</text>
+<text class="body" x="42" y="286" font-size="16" font-weight="400" text-anchor="start">source, gap.</text>
+<g class="accent" transform="translate(254 222) scale(1)"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></g>
+<text class="ink" x="288" y="240" font-size="18" font-weight="700" text-anchor="start">Reflect</text>
+<text class="body" x="288" y="264" font-size="16" font-weight="400" text-anchor="start">A rule the next run</text>
+<text class="body" x="288" y="286" font-size="16" font-weight="400" text-anchor="start">will see.</text>
+<g class="accent" transform="translate(500 222) scale(1)"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></g>
+<text class="ink" x="534" y="240" font-size="18" font-weight="700" text-anchor="start">Next run</text>
+<text class="body" x="534" y="264" font-size="16" font-weight="400" text-anchor="start">Start from the page,</text>
+<text class="body" x="534" y="286" font-size="16" font-weight="400" text-anchor="start">not the chat.</text>
+</svg>

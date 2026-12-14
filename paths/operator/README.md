@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/operator-route-dark.svg">
+  <source media="(max-width: 760px)" srcset="../../assets/native/operator-route-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/operator-route-wide.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/operator-route-dark.svg">
     <img src="../../assets/diagrams/operator-route-light.svg" alt="Run it for a team: place the run, orchestrate, score outcome trace and cost, and put a person before the write." width="100%">
   </picture>
 </p>
@@ -17,22 +19,18 @@
 
 You run agents for other people. This path is the practical side: where a job runs, how several agents share a plan, how you notice the work got worse, what a success costs, and what you will not let the agent do alone. A score here is a written pass or fail, not a feeling.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
 | --- | --- |
-| Path | Operator |
-| Time | A few sittings. The placement note and the score sheet are the artifacts |
-| You need | A [Builder](../builder/README.md) agent, a hosted product, or the synthetic practice runs below |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | A few sittings. The placement note and the score sheet are the artifacts |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | A [Builder](../builder/README.md) agent, a hosted product, or the synthetic practice runs below |
 
 A score that names only the model is unfinished. The harness is part of the result: what the run could see, which tools it could call, and which checks ran.
 
-```mermaid
-flowchart LR
-  P["Place"] --> O["Orchestrate"]
-  O --> S["Score"]
-  S --> G["Secure"]
-  G --> P
-  %% route Run and review | P/map-marker-outline O/source-branch S/chart-line G/shield-check-outline | Recheck placement whenever permissions or data change.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-operator-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-operator-wide.svg">
+  <img src="../../assets/native/flow-operator-wide.svg" alt="Place · Orchestrate · Score · Secure" width="100%">
+</picture>
 
 ## First shift
 
@@ -54,20 +52,20 @@ People who keep agents running. You care about a teammate who was not in the roo
 
 ## Further practice
 
-| Order | Open | You can leave when |
-| --- | --- | --- |
-| 1 | [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md) | You can say which part a task will stress, and read a SWE-bench line as a model–harness pair |
-| 2 | [Cloud and local](../../docs/05-runtime-infra/cloud-and-local.md) | You can place a task and defend the side you chose |
-| 3 | [Hosted agents](../../docs/10-hosted-agents/index.md) | One real task sits on a named product, with the stressed part written down |
-| 4 | [Orchestration](../../docs/04-multi-agent/orchestration.md) | You can draw a lead, phases, and a merge |
-| 5 | [Efficient inference](../../docs/05-runtime-infra/efficient-inference.md) | You can separate a paper's claim from a post's retelling, and say why a loop multiplies cost |
-| 6 | [Evals](../../docs/06-evals/index.md) | You can name outcome, trajectory, and cost together |
-| 7 | [Threat model](../../docs/07-security/threat-model.md) | Four threats in your own stack have names |
-| 8 | [Find, review, fix, retest](../../docs/07-security/find-fix-retest.md) | You can point at the human gate |
-| 9 | [Gateways and supply chain](../../docs/07-security/gateway-and-supply-chain.md) | A new proxy or skill has a review list |
-| 10 | [Operate agents](../../docs/09-playbooks/operate-agents.md) | Three real tasks have a placement |
-| 11 | [Score a run](../../docs/09-playbooks/score-a-run.md) | One trajectory has a written pass or fail |
-| 12 | [Review a gateway](../../docs/09-playbooks/review-a-gateway.md) | The decision is use, sandbox only, or do not use |
+| Order · Open · You can leave when |
+| --- |
+| <strong>1</strong><br>**Open** — [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md)<br>**You can leave when** — You can say which part a task will stress, and read a SWE-bench line as a model–harness pair |
+| <strong>2</strong><br>**Open** — [Cloud and local](../../docs/05-runtime-infra/cloud-and-local.md)<br>**You can leave when** — You can place a task and defend the side you chose |
+| <strong>3</strong><br>**Open** — [Hosted agents](../../docs/10-hosted-agents/index.md)<br>**You can leave when** — One real task sits on a named product, with the stressed part written down |
+| <strong>4</strong><br>**Open** — [Orchestration](../../docs/04-multi-agent/orchestration.md)<br>**You can leave when** — You can draw a lead, phases, and a merge |
+| <strong>5</strong><br>**Open** — [Efficient inference](../../docs/05-runtime-infra/efficient-inference.md)<br>**You can leave when** — You can separate a paper's claim from a post's retelling, and say why a loop multiplies cost |
+| <strong>6</strong><br>**Open** — [Evals](../../docs/06-evals/index.md)<br>**You can leave when** — You can name outcome, trajectory, and cost together |
+| <strong>7</strong><br>**Open** — [Threat model](../../docs/07-security/threat-model.md)<br>**You can leave when** — Four threats in your own stack have names |
+| <strong>8</strong><br>**Open** — [Find, review, fix, retest](../../docs/07-security/find-fix-retest.md)<br>**You can leave when** — You can point at the human gate |
+| <strong>9</strong><br>**Open** — [Gateways and supply chain](../../docs/07-security/gateway-and-supply-chain.md)<br>**You can leave when** — A new proxy or skill has a review list |
+| <strong>10</strong><br>**Open** — [Operate agents](../../docs/09-playbooks/operate-agents.md)<br>**You can leave when** — Three real tasks have a placement |
+| <strong>11</strong><br>**Open** — [Score a run](../../docs/09-playbooks/score-a-run.md)<br>**You can leave when** — One trajectory has a written pass or fail |
+| <strong>12</strong><br>**Open** — [Review a gateway](../../docs/09-playbooks/review-a-gateway.md)<br>**You can leave when** — The decision is use, sandbox only, or do not use |
 
 ## What "watch it" means here
 

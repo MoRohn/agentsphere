@@ -19,11 +19,10 @@ Two established ways to shape the loop. One keeps the plan inside the next actio
 
 The loop in the [Builder guide](../../paths/builder/README.md) is the first shape, small enough to run: the model proposes, a tool may act, the result comes back, and a check decides whether the answer counts. `Runner.run_sync` in the OpenAI Agents SDK is one implementation of that cycle. This page is how to choose when the plan should be written down instead.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 15 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -60,22 +59,11 @@ Use it when:
 
 The risk is a plan that becomes fan fiction. A plan step that does not end in a tool call or a written artifact is still a wish. Require each step to name its observation.
 
-```mermaid
-flowchart TD
-  subgraph reactLoop [ReAct]
-    R["Reason"] --> Act["Act"]
-    Act --> Obs["Observe"]
-    Obs --> R
-  end
-  subgraph planExec [Plan-and-execute]
-    Plan["Write the plan"] --> Step["Execute one step"]
-    Step --> Check["Observe and revise"]
-    Check --> Step
-    Check --> Stop["Done-when is true"]
-  end
-  %% route ReAct | R/brain Act/lightning-bolt-outline Obs/eye-outline | Feed the observation into the next decision.
-  %% route Plan-and-execute | Plan/map-outline Step/play-outline Check/magnify Stop/flag-checkered | Repeat the step and review until the completion check passes.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-react-and-plan-execute-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-react-and-plan-execute-wide.svg">
+  <img src="../../assets/native/flow-react-and-plan-execute-wide.svg" alt="Reason · Act · Observe · Write the plan · Execute one step · Observe and revise · Done-when is true" width="100%">
+</picture>
 
 ## The failure the posts start from
 
@@ -95,11 +83,11 @@ Compare one attempt, one retry with test feedback and candidate selection at equ
 
 ## Choosing
 
-| Situation | Lean toward |
-| --- | --- |
-| One sitting, a few tool calls, you are watching | ReAct |
-| A goal you can state, work you can split, a definition of done | Plan-and-execute |
-| Either, if the same questions will return tomorrow | Add [wiki memory](wiki-memory.md) |
+| Situation · Lean toward |
+| --- |
+| <strong>One sitting, a few tool calls, you are watching</strong><br>ReAct |
+| <strong>A goal you can state, work you can split, a definition of done</strong><br>Plan-and-execute |
+| <strong>Either, if the same questions will return tomorrow</strong><br>Add [wiki memory](wiki-memory.md) |
 
 ## Check yourself
 

@@ -1,0 +1,11 @@
+flowchart LR
+  Host["Execution"] --> Cloud["Cloud"]
+  Cloud --> Grok["Grok Bot · shared"]
+  Cloud --> Muse["Muse · dedicated VM"]
+  Cloud --> Dots["Dots"]
+  Cloud --> Cowork["Cowork"]
+  Host --> Device["Device access"]
+  Device --> Cowork
+  Device --> Copilot["Copilot Studio · assigned machine"]
+  %% group @Host · @Cloud | Grok/account-group-outline Muse/monitor Dots/cloud-outline Cowork/laptop |
+  %% group @Host · @Device | Cowork/laptop Copilot/desktop-classic | Cowork appears in both groups. The task determines which machine is involved.

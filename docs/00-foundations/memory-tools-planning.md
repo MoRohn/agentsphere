@@ -19,11 +19,10 @@
 
 Three different jobs get blurred into "the context window." Separating them is the practical skill in this section.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer, and the start of Builder |
 | --- | --- |
-| Path | Explorer, and the start of Builder |
-| Time | About 15 minutes |
-| You need | [The agent loop](the-agent-loop.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -33,11 +32,11 @@ Three different jobs get blurred into "the context window." Separating them is t
 
 ## Three stores for information
 
-| Store | Lifetime | Good for | Weak for |
-| --- | --- | --- | --- |
-| **Context window** | This call | The goal, the last observation, a short plan | A month of decisions |
-| **Files the agent maintains** | As long as you keep them | Conclusions, links, open questions, corrections | Raw evidence you must not rewrite |
-| **Retrieval** | As long as the index does | Finding a passage in a large corpus | Being the place a conclusion is maintained |
+| Store · Lifetime · Good for · Weak for |
+| --- |
+| <strong>**Context window**</strong><br>**Lifetime** — This call<br>**Good for** — The goal, the last observation, a short plan<br>**Weak for** — A month of decisions |
+| <strong>**Files the agent maintains**</strong><br>**Lifetime** — As long as you keep them<br>**Good for** — Conclusions, links, open questions, corrections<br>**Weak for** — Raw evidence you must not rewrite |
+| <strong>**Retrieval**</strong><br>**Lifetime** — As long as the index does<br>**Good for** — Finding a passage in a large corpus<br>**Weak for** — Being the place a conclusion is maintained |
 
 Retrieval, including the pattern usually called RAG, fetches passages into the window. It does not, by itself, maintain a conclusion. A wiki page is a conclusion with links back to the passages. You will often want both: search to find, pages to remember. The file layout is [wiki memory](../01-agent-patterns/wiki-memory.md). Working, episodic, semantic, and procedural memory, and the habit of writing a conclusion back, are [how agents remember](../01-agent-patterns/how-agents-remember.md). The runtime that holds observation, context, action, state, and the check together is [harness engineering](../01-agent-patterns/harness-engineering.md).
 

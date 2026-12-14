@@ -19,11 +19,10 @@ Put stable procedure in a skill, facts in a file, and secrets in a store the pro
 
 **Why it matters.** A procedure that lives only in a long prompt is hard to review, and important steps can be missed. The [Builder guide](../../paths/builder/README.md) loads one `SKILL.md` into a working agent and leaves today's job in the message. This page is how to split the rest: system prompt, skill, task, and context.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 15 minutes |
-| You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
 
 ## What you will be able to do
 
@@ -33,12 +32,12 @@ Put stable procedure in a skill, facts in a file, and secrets in a store the pro
 
 ## Four layers
 
-| Layer | Changes | Holds | Example |
-| --- | --- | --- | --- |
-| **System prompt** | Rarely | Role, safety rules, definition of done | "You maintain a wiki. Cite sources. Mark per-post claims." |
-| **Skill** | When the job type changes | Steps, checks, formats for one kind of work | "To cite a source, follow this checklist." |
-| **Task** | Every run | The goal for this run | "Update the gateway page from a new source." |
-| **Context** | Every step | Files, tool results, the plan | The raw post, the current page |
+| Layer · Changes · Holds · Example |
+| --- |
+| <strong>**System prompt**</strong><br>**Changes** — Rarely<br>**Holds** — Role, safety rules, definition of done<br>**Example** — "You maintain a wiki. Cite sources. Mark per-post claims." |
+| <strong>**Skill**</strong><br>**Changes** — When the job type changes<br>**Holds** — Steps, checks, formats for one kind of work<br>**Example** — "To cite a source, follow this checklist." |
+| <strong>**Task**</strong><br>**Changes** — Every run<br>**Holds** — The goal for this run<br>**Example** — "Update the gateway page from a new source." |
+| <strong>**Context**</strong><br>**Changes** — Every step<br>**Holds** — Files, tool results, the plan<br>**Example** — The raw post, the current page |
 
 **Synthesis.** Separate the layers so reviewers can change one at a time. Prompts express policy. The runtime must enforce access and consequences independently.
 
@@ -73,13 +72,13 @@ A prompt is a poor vault. Anything the model can see, a tool result or a later p
 
 Close the session, clear the store in a test copy and check which versioned artifact changed. An improved second answer alone does not identify the cause.
 
-| What changes | What persists | When to try it |
-| --- | --- | --- |
-| Examples or feedback in the current call | Only what you supply again | Teach a format before changing code |
-| Retrieved facts, saved episodes or a reviewed skill | External data or procedure | Frequently revised knowledge or repeated tasks |
-| Prompt, tool or routing policy selected by an optimizer | Versioned harness | A recurring failure with a trustworthy score |
-| Supervised fine-tuning on examples or successful trajectories | New model parameters or adapters | Stable behavior that prompting still misses across many cases |
-| Reinforcement learning from scored attempts | Updated policy weights | Reliable rewards, repeatable environments and resources for training and evaluation |
+| What changes · What persists · When to try it |
+| --- |
+| <strong>Examples or feedback in the current call</strong><br>**What persists** — Only what you supply again<br>**When to try it** — Teach a format before changing code |
+| <strong>Retrieved facts, saved episodes or a reviewed skill</strong><br>**What persists** — External data or procedure<br>**When to try it** — Frequently revised knowledge or repeated tasks |
+| <strong>Prompt, tool or routing policy selected by an optimizer</strong><br>**What persists** — Versioned harness<br>**When to try it** — A recurring failure with a trustworthy score |
+| <strong>Supervised fine-tuning on examples or successful trajectories</strong><br>**What persists** — New model parameters or adapters<br>**When to try it** — Stable behavior that prompting still misses across many cases |
+| <strong>Reinforcement learning from scored attempts</strong><br>**What persists** — Updated policy weights<br>**When to try it** — Reliable rewards, repeatable environments and resources for training and evaluation |
 
 [Voyager](https://arxiv.org/abs/2305.16291) stored executable skills in a game environment. [GEPA](https://arxiv.org/abs/2507.19457) uses execution feedback to search prompt variants. Neither mechanism requires the deployed base model to update its weights on every task. For harness optimization, propose a small change, test on development cases, review permission changes separately and promote only after a held-out comparison. Keep the grader fixed and protected.
 

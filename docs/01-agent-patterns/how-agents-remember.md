@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/knowledge-flow-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/knowledge-flow-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/knowledge-flow-dark.svg">
   <img src="../../assets/diagrams/knowledge-flow-light.svg" alt="Six moves of a research agent: question, notes, sources, write back, reflect, next run." width="100%">
 </picture>
@@ -19,11 +21,10 @@ A chat product may reload history, saved preferences or nothing at all. Check wh
 
 The [Builder guide](../../paths/builder/README.md) uses one file for a verified result. This page explains when to keep more, how to find it again and when a fresh lookup is safer.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 25 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) and [wiki memory](wiki-memory.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 25 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) and [wiki memory](wiki-memory.md) |
 
 ## What you will be able to do
 
@@ -40,30 +41,27 @@ The context window bounds what the model can use in a call. In [Lost in the Midd
 
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/memory-map-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/memory-map-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/memory-map-dark.svg">
   <img src="../../assets/diagrams/memory-map-light.svg" alt="Working memory is the context window. Episodic, semantic, and procedural memories live outside it. Retrieval selects stored information for a call." width="100%">
 </picture>
 </p>
 
-| Memory | What it holds | Where it lives | A research agent uses it for |
-| --- | --- | --- | --- |
-| **Working** | This call only | The context window | The question, the skill, the last few steps |
-| **Episodic** | What happened | A trace, a log, a reflection | "We already searched this and the link was shortened." |
-| **Semantic** | What is true, with a source | A wiki page | The answer a stranger can read tomorrow |
-| **Procedural** | How to work | A skill, a schema, a checklist | The steps, reviewed like code |
+| Memory · What it holds · Where it lives · A research agent uses it for |
+| --- |
+| <strong>**Working**</strong><br>**What it holds** — This call only<br>**Where it lives** — The context window<br>**A research agent uses it for** — The question, the skill, the last few steps |
+| <strong>**Episodic**</strong><br>**What it holds** — What happened<br>**Where it lives** — A trace, a log, a reflection<br>**A research agent uses it for** — "We already searched this and the link was shortened." |
+| <strong>**Semantic**</strong><br>**What it holds** — What is true, with a source<br>**Where it lives** — A wiki page<br>**A research agent uses it for** — The answer a stranger can read tomorrow |
+| <strong>**Procedural**</strong><br>**What it holds** — How to work<br>**Where it lives** — A skill, a schema, a checklist<br>**A research agent uses it for** — The steps, reviewed like code |
 
 Retrieval sits next to these and is easy to confuse with them. [Retrieval-augmented generation](https://arxiv.org/abs/2005.11401) fetches passages and puts them in the window so the model can use them now. An index can itself be durable memory. Retrieval reads it. Write-back changes what can be retrieved later.
 
-```mermaid
-flowchart TB
-  W["Working memory: this call"]
-  W --> E["Episodic: what happened"]
-  W --> S["Semantic: what is true"]
-  W --> P["Procedural: how to work"]
-  R["Retrieval: select evidence"] -.->|write back| S
-  %% group @W | E/history S/book-open-outline P/clipboard-list-outline |
-  %% route Reviewed write-back | R/magnify S/book-open-outline |
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-how-agents-remember-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-how-agents-remember-wide.svg">
+  <img src="../../assets/native/flow-how-agents-remember-wide.svg" alt="Working memory: this call · Episodic: what happened · Semantic: what is true · Procedural: how to work · Retrieval: select evidence" width="100%">
+</picture>
 
 The SVG is the designed figure. This block is the same split in a form you can edit.
 
@@ -95,10 +93,10 @@ A reflection is a note about the run, stored where the next run will see it befo
 
 Write reflections as rules, not as mood.
 
-| Weak | Strong |
-| --- | --- |
-| "The search was messy." | "Search notes before the web. The page already had the URL." |
-| "I should be more careful." | "If the link is shortened, write the gap. Do not guess the destination." |
+| Weak · Strong |
+| --- |
+| <strong>"The search was messy."</strong><br>"Search notes before the web. The page already had the URL." |
+| <strong>"I should be more careful."</strong><br>"If the link is shortened, write the gap. Do not guess the destination." |
 
 ## Context engineering and compaction
 
@@ -106,11 +104,11 @@ Write reflections as rules, not as mood.
 
 For a long job, that essay names three techniques:
 
-| Technique | What it does | What it must not do |
-| --- | --- | --- |
-| **Compaction** | Summarize a window that is about to fill, then continue from the summary | Drop the decision, the failing check, or the open question |
-| **Structured notes** | A file outside the window, read again later | Become a second transcript |
-| **Sub-agents** | One worker returns a short result, not its whole search | Hide a conclusion the lead cannot source |
+| Technique · What it does · What it must not do |
+| --- |
+| <strong>**Compaction**</strong><br>**What it does** — Summarize a window that is about to fill, then continue from the summary<br>**What it must not do** — Drop the decision, the failing check, or the open question |
+| <strong>**Structured notes**</strong><br>**What it does** — A file outside the window, read again later<br>**What it must not do** — Become a second transcript |
+| <strong>**Sub-agents**</strong><br>**What it does** — One worker returns a short result, not its whole search<br>**What it must not do** — Hide a conclusion the lead cannot source |
 
 Compaction is the first lever, and the dangerous one. Anthropic's note is that the art is what you keep. Tool output deep in the history is often safe to drop. The name of the failing test is not. Keep that name in a note, because a summary will sometimes lose the detail whose importance shows up later.
 
@@ -122,13 +120,13 @@ In the harness survey, this job is one of six runtime parts, the context manager
 
 Start stateless for one-off, sensitive or rapidly changing questions. Persist information only if a future task benefits, a named owner can correct it and the reader is authorized. For a structured record such as invitation M2, query the authoritative ID. For prose, try this progression.
 
-| Test on a question with a known passage | What to try next |
-| --- | --- |
-| Passage absent from the permitted corpus | Fix ingestion, permissions or freshness. More tokens cannot supply it. |
-| Present but missing from the first results | Compare exact term search with embedding similarity. Exact codes favor literal matches, paraphrases may favor similarity. |
-| In the candidates but dropped before the call | Merge and deduplicate both lists, then rerank the short list against the question. Measure the extra latency. |
-| In the prompt but ignored | Remove distracting copies, move the passage and require the claim to cite its supporting line. |
-| Correct before compaction only | Replay the next decision from the summary. Preserve constraints, pending actions, source IDs and failed checks outside it. |
+| Test on a question with a known passage · What to try next |
+| --- |
+| <strong>Passage absent from the permitted corpus</strong><br>Fix ingestion, permissions or freshness. More tokens cannot supply it. |
+| <strong>Present but missing from the first results</strong><br>Compare exact term search with embedding similarity. Exact codes favor literal matches, paraphrases may favor similarity. |
+| <strong>In the candidates but dropped before the call</strong><br>Merge and deduplicate both lists, then rerank the short list against the question. Measure the extra latency. |
+| <strong>In the prompt but ignored</strong><br>Remove distracting copies, move the passage and require the claim to cite its supporting line. |
+| <strong>Correct before compaction only</strong><br>Replay the next decision from the summary. Preserve constraints, pending actions, source IDs and failed checks outside it. |
 
 This is **hybrid retrieval** when you combine lexical and semantic results. Apply access and effective-date filters before exposing candidates. Track both the fraction of questions with supporting evidence in the first k results and the fraction answered correctly. [Anthropic's retrieval experiments](https://www.anthropic.com/news/contextual-retrieval) measured retrieval failures under particular chunking and ranking choices. Local answer quality and cost need their own tests.
 
@@ -144,40 +142,40 @@ When a bad note spreads, quarantine it, identify summaries and index entries der
 
 Forgetting is a feature. A window that keeps every tool result, and a wiki that never deletes a stale page, both rot.
 
-| Forget this | Keep this |
-| --- | --- |
-| Expired logs after audit and recovery needs are met | The page, with the source URL |
-| A passage that was fetched and not used | The gap, if you still do not know |
-| A reflection the next run will not read | A rule you are willing to enforce |
-| A fact a newer source contradicted | The old source, linked, marked as superseded |
-| Duplicate instructions copied into the chat | The skill file |
+| Forget this · Keep this |
+| --- |
+| <strong>Expired logs after audit and recovery needs are met</strong><br>The page, with the source URL |
+| <strong>A passage that was fetched and not used</strong><br>The gap, if you still do not know |
+| <strong>A reflection the next run will not read</strong><br>A rule you are willing to enforce |
+| <strong>A fact a newer source contradicted</strong><br>The old source, linked, marked as superseded |
+| <strong>Duplicate instructions copied into the chat</strong><br>The skill file |
 
 Delete or mark the stale page in place. Do not leave two pages that answer the same question differently. Do not rewrite the raw source so it matches the new conclusion.
 
 ## Failure modes
 
-| What you see | Likely cause | The change |
-| --- | --- | --- |
-| The same search every session | No write-back | A page the next run must open |
-| Fluent answers, no sources | Retrieval treated as memory | A claim table with URLs |
-| A long self-critique, same mistake next time | Reflection not in the path | A rule stored where step 2 looks |
-| After compaction, it forgot the task | Summary dropped the decision | A note outside the summary |
-| The wiki and the window disagree | No one is allowed to correct a page | Edit the page. Link both sources. |
-| The procedure lives in a chat | Procedural memory was never written | Move the steps into a skill |
-| It followed a sentence inside a fetched page | Working memory trusts everything it holds | Treat retrieved text as data. A person accepts writes. |
+| What you see · Likely cause · The change |
+| --- |
+| <strong>The same search every session</strong><br>**Likely cause** — No write-back<br>**The change** — A page the next run must open |
+| <strong>Fluent answers, no sources</strong><br>**Likely cause** — Retrieval treated as memory<br>**The change** — A claim table with URLs |
+| <strong>A long self-critique, same mistake next time</strong><br>**Likely cause** — Reflection not in the path<br>**The change** — A rule stored where step 2 looks |
+| <strong>After compaction, it forgot the task</strong><br>**Likely cause** — Summary dropped the decision<br>**The change** — A note outside the summary |
+| <strong>The wiki and the window disagree</strong><br>**Likely cause** — No one is allowed to correct a page<br>**The change** — Edit the page. Link both sources. |
+| <strong>The procedure lives in a chat</strong><br>**Likely cause** — Procedural memory was never written<br>**The change** — Move the steps into a skill |
+| <strong>It followed a sentence inside a fetched page</strong><br>**Likely cause** — Working memory trusts everything it holds<br>**The change** — Treat retrieved text as data. A person accepts writes. |
 
 The last row is a threat, named on the [threat model](../07-security/threat-model.md). This page does not add a procedure for it.
 
 ## Patterns worth copying
 
-| Pattern | Use it when | Do not use it when |
-| --- | --- | --- |
-| **Notes first** | The question might already be answered | You have never written a page |
-| **One page per question** | A stranger should be able to answer tomorrow | The "question" is a whole project |
-| **Claim, source, gap** | A number or a product feature is in play | You are only renaming a file |
-| **Reflection as a rule** | A run failed in a way that will recur | You want a journal |
-| **Compact the trace, keep the note** | The window is mostly tool output | The only copy of the decision is in that trace |
-| **Skill for the repeated job** | The steps are stable | The job is new and you do not know the steps yet |
+| Pattern · Use it when · Do not use it when |
+| --- |
+| <strong>**Notes first**</strong><br>**Use it when** — The question might already be answered<br>**Do not use it when** — You have never written a page |
+| <strong>**One page per question**</strong><br>**Use it when** — A stranger should be able to answer tomorrow<br>**Do not use it when** — The "question" is a whole project |
+| <strong>**Claim, source, gap**</strong><br>**Use it when** — A number or a product feature is in play<br>**Do not use it when** — You are only renaming a file |
+| <strong>**Reflection as a rule**</strong><br>**Use it when** — A run failed in a way that will recur<br>**Do not use it when** — You want a journal |
+| <strong>**Compact the trace, keep the note**</strong><br>**Use it when** — The window is mostly tool output<br>**Do not use it when** — The only copy of the decision is in that trace |
+| <strong>**Skill for the repeated job**</strong><br>**Use it when** — The steps are stable<br>**Do not use it when** — The job is new and you do not know the steps yet |
 
 ## Checklist
 
@@ -195,30 +193,23 @@ The last row is a threat, named on the [threat model](../07-security/threat-mode
 
 Task: a coding agent filled its window with test logs and then forgot which file it was migrating.
 
-| Move | What a good run does |
-| --- | --- |
-| Question | "Migrate the billing client. Done when the tests in `billing/` pass and NOTES.md names the remaining failure, if any." |
-| Notes | Open NOTES.md before reading the repo. It already says the client lives in `billing/client.ts`. |
-| Sources | Read the latest test output and the context-engineering note on what compaction may drop. Do not edit either one. |
-| Write back | NOTES.md: the decision, the failing assertion's name, the files in play, and a link to the log file. The log stays on disk. |
-| Reflect | Rule: "After a test run, keep the assertion name in NOTES.md. Do not keep the log body in the window." |
-| Forget | Drop the log bodies from the window. Do not delete the note. |
-| Next run | Starts by reading NOTES.md. It does not re-read the morning's logs to remember the filename. |
+| Move · What a good run does |
+| --- |
+| <strong>Question</strong><br>"Migrate the billing client. Done when the tests in `billing/` pass and NOTES.md names the remaining failure, if any." |
+| <strong>Notes</strong><br>Open NOTES.md before reading the repo. It already says the client lives in `billing/client.ts`. |
+| <strong>Sources</strong><br>Read the latest test output and the context-engineering note on what compaction may drop. Do not edit either one. |
+| <strong>Write back</strong><br>NOTES.md: the decision, the failing assertion's name, the files in play, and a link to the log file. The log stays on disk. |
+| <strong>Reflect</strong><br>Rule: "After a test run, keep the assertion name in NOTES.md. Do not keep the log body in the window." |
+| <strong>Forget</strong><br>Drop the log bodies from the window. Do not delete the note. |
+| <strong>Next run</strong><br>Starts by reading NOTES.md. It does not re-read the morning's logs to remember the filename. |
 
 That preserves the handoff. The migration still needs a passing test run. A failure of provenance is a confident paragraph that names a repository or a file the notes and the test output did not contain. Grade it with [score a run](../09-playbooks/score-a-run.md). If the same miss happens twice, [unstick the loop](../09-playbooks/unstick-a-loop.md) at the thin step, which here is write-back.
 
-```mermaid
-flowchart TB
-  Q["Question and done-when"] --> N["Search notes"]
-  N --> A["Answer from the page"]
-  N --> G["Gap"]
-  G --> S["Read the source"]
-  S --> W["Write the page"]
-  W --> R["Reflect: keep, fix, or drop"]
-  R --> Q
-  %% route Answer from existing notes | Q/help-circle-outline N/magnify A/message-text-outline |
-  %% route When the search leaves a gap | G/file-question-outline S/book-open-outline W/pencil-outline R/lightbulb-outline | Take the reviewed notes into the next question.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-how-agents-remember-2-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-how-agents-remember-2-wide.svg">
+  <img src="../../assets/native/flow-how-agents-remember-2-wide.svg" alt="Question and done-when · Search notes · Answer from the page · Gap · Read the source · Write the page · Reflect: keep, fix, or drop" width="100%">
+</picture>
 
 The designed figures are the SVGs above. This block is the same loop in a form you can edit.
 

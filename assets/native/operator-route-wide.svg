@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 264" width="740" height="264" role="img">
+<title>Run it for a team</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="49" font-size="30" font-weight="700" text-anchor="start">Run it for a team</text>
+<text class="body" x="8" y="83" font-size="17" font-weight="400" text-anchor="start">Place it, score it, and gate the write.</text>
+<path class="wire" d="M8 106H732"/>
+<g class="accent" transform="translate(8 121) scale(1)"><path d="M12 6.5A2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 1-2.5 2.5A2.5 2.5 0 0 1 9.5 9 2.5 2.5 0 0 1 12 6.5M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7m0 2a5 5 0 0 0-5 5c0 1 0 3 5 9.71C17 12 17 10 17 9a5 5 0 0 0-5-5"/></g>
+<text class="ink" x="42" y="139" font-size="18" font-weight="700" text-anchor="start">Place</text>
+<text class="body" x="42" y="163" font-size="16" font-weight="400" text-anchor="start">Cloud, local, or hosted</text>
+<g class="accent" transform="translate(378 121) scale(1)"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></g>
+<text class="ink" x="412" y="139" font-size="18" font-weight="700" text-anchor="start">Orchestrate</text>
+<text class="body" x="412" y="163" font-size="16" font-weight="400" text-anchor="start">Lead, phases, and a merge</text>
+<g class="accent" transform="translate(8 200) scale(1)"><path d="m16 11.78 4.24-7.33 1.73 1-5.23 9.05-6.51-3.75L5.46 19H22v2H2V3h2v14.54L9.5 8z"/></g>
+<text class="ink" x="42" y="218" font-size="18" font-weight="700" text-anchor="start">Score</text>
+<text class="body" x="42" y="242" font-size="16" font-weight="400" text-anchor="start">Outcome, trace, and cost</text>
+<g class="accent" transform="translate(378 200) scale(1)"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m-2-4-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9"/></g>
+<text class="ink" x="412" y="218" font-size="18" font-weight="700" text-anchor="start">Secure</text>
+<text class="body" x="412" y="242" font-size="16" font-weight="400" text-anchor="start">A person before the write</text>
+</svg>

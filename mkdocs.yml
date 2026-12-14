@@ -23,6 +23,7 @@ watch:
   - assets
 
 hooks:
+  - hooks/native.py
   - hooks/pages.py
   - hooks/visuals.py
 

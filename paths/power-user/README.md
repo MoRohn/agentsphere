@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/power-route-dark.svg">
+  <source media="(max-width: 760px)" srcset="../../assets/native/power-route-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/power-route-wide.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/power-route-dark.svg">
     <img src="../../assets/diagrams/power-route-light.svg" alt="Change one component: tune the harness, run a lead and a merge, keep a workflow you can repeat, and debug with one change." width="100%">
   </picture>
 </p>
@@ -17,22 +19,18 @@
 
 Start with a failure you can reproduce. Did the agent receive the wrong record, ignore the right one or save a proposal that should have failed review? Pick one explanation and test it. You can practice on the four cases below before touching a real system.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Time | Ongoing. One diagnosis is a sitting. A workflow is longer |
-| You need | An [Operator](../operator/README.md) score sheet, a failing trace, or Python 3.11+ for the replay below |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | Ongoing. One diagnosis is a sitting. A workflow is longer |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | An [Operator](../operator/README.md) score sheet, a failing trace, or Python 3.11+ for the replay below |
 
 Changing several parts together makes it harder to attribute a gain. Start with a controlled comparison.
 
-```mermaid
-flowchart LR
-  T["Tune"] --> M["Many agents"]
-  M --> W["Workflow"]
-  W --> D["Debug"]
-  D --> T
-  %% route Improve a workflow | T/tune M/account-group-outline W/source-branch D/bug-outline | Return to tuning with one failure you can reproduce.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-power-user-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-power-user-wide.svg">
+  <img src="../../assets/native/flow-power-user-wide.svg" alt="Tune · Many agents · Workflow · Debug" width="100%">
+</picture>
 
 ## Prove one improvement
 
@@ -40,24 +38,24 @@ Use this **synthetic replay** if you have no trace. Start with [Builder's helper
 
 Save as `compare.py` beside `helper.py` and run `python compare.py`.
 
-```python
-from helper import CURRENT, verify
+[Open compare.py to copy the source](../../assets/examples/compare.py)
 
-cases = [
-    (CURRENT, [CURRENT], True),
-    (CURRENT, [], False),
-    (dict(CURRENT, room="3"), [CURRENT], False),
-    (dict(CURRENT, source="M1"), [CURRENT], False),
-]
-for proposal, receipts, expected in cases:
-    before = bool(proposal.get("source"))
-    try:
-        verify(proposal, receipts)
-        after = True
-    except ValueError:
-        after = False
-    print(before, after, expected)
-```
+<blockquote lang="python"><samp>from helper import CURRENT, verify<br>
+<br>
+cases = [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(CURRENT, [CURRENT], True),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(CURRENT, [], False),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(dict(CURRENT, room="3"), [CURRENT], False),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(dict(CURRENT, source="M1"), [CURRENT], False),<br>
+]<br>
+for proposal, receipts, expected in cases:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;before = bool(proposal.get("source"))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;try:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;verify(proposal, receipts)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;after = True<br>
+&nbsp;&nbsp;&nbsp;&nbsp;except ValueError:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;after = False<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print(before, after, expected)</samp></blockquote>
 
 Read each row as old decision, new decision, expected decision. The first is three true values. The other three are `True False False`. False accepts fall from three to zero on these cases, with the one valid draft still accepted. This demonstrates a gate improvement on fixed inputs. It says nothing yet about the model's success rate or the saved file.
 
@@ -77,17 +75,17 @@ If you have a trace, mark the first step where the run diverged from what you ex
 
 ## Further practice
 
-| Order | Open | You can leave when |
-| --- | --- | --- |
-| 1 | [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md) | A real failure has one diagnosis and one change |
-| 2 | [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md) | You can add a note on that page's terms without inventing a benchmark number |
-| 3 | [Orchestration](../../docs/04-multi-agent/orchestration.md) | A job you have is drawn as a lead, phases, and a merge, with the log lines you require |
-| 4 | [Write a skill](../../docs/09-playbooks/write-a-skill.md) | The workflow's repeated steps live in one file |
-| 5 | [Research-agent playbook](../../docs/09-playbooks/research-agent.md) | The workflow's memory has raw, wiki, and schema |
-| 6 | [Hosted agents](../../docs/10-hosted-agents/index.md) | You have run that page's checklist against one product you actually use |
-| 7 | [Score a run](../../docs/09-playbooks/score-a-run.md) | The same task, after the one change, has a new pass or fail |
-| 8 | [Case studies](../../docs/08-case-studies/index.md) | You have opened at least three of the source posts, and kept their claims marked |
-| 9 | [Style guide](../../docs/style-guide.md) and [Contributing](../../CONTRIBUTING.md) | A page you would add matches the anatomy, and the source is linked |
+| Order · Open · You can leave when |
+| --- |
+| <strong>1</strong><br>**Open** — [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md)<br>**You can leave when** — A real failure has one diagnosis and one change |
+| <strong>2</strong><br>**Open** — [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md)<br>**You can leave when** — You can add a note on that page's terms without inventing a benchmark number |
+| <strong>3</strong><br>**Open** — [Orchestration](../../docs/04-multi-agent/orchestration.md)<br>**You can leave when** — A job you have is drawn as a lead, phases, and a merge, with the log lines you require |
+| <strong>4</strong><br>**Open** — [Write a skill](../../docs/09-playbooks/write-a-skill.md)<br>**You can leave when** — The workflow's repeated steps live in one file |
+| <strong>5</strong><br>**Open** — [Research-agent playbook](../../docs/09-playbooks/research-agent.md)<br>**You can leave when** — The workflow's memory has raw, wiki, and schema |
+| <strong>6</strong><br>**Open** — [Hosted agents](../../docs/10-hosted-agents/index.md)<br>**You can leave when** — You have run that page's checklist against one product you actually use |
+| <strong>7</strong><br>**Open** — [Score a run](../../docs/09-playbooks/score-a-run.md)<br>**You can leave when** — The same task, after the one change, has a new pass or fail |
+| <strong>8</strong><br>**Open** — [Case studies](../../docs/08-case-studies/index.md)<br>**You can leave when** — You have opened at least three of the source posts, and kept their claims marked |
+| <strong>9</strong><br>**Open** — [Style guide](../../docs/style-guide.md) and [Contributing](../../CONTRIBUTING.md)<br>**You can leave when** — A page you would add matches the anatomy, and the source is linked |
 
 [Review a gateway](../../docs/09-playbooks/review-a-gateway.md) belongs in this path when the workflow sends prompts through a proxy. The decision is still use, sandbox only, or do not use.
 
@@ -101,11 +99,11 @@ Use [the six responsibilities](../../docs/01-agent-patterns/harness-engineering.
 
 Document three things so a teammate can repeat the work.
 
-| Piece | Where it lives | Playbook |
-| --- | --- | --- |
-| The steps that repeat | `SKILL.md` | [Write a skill](../../docs/09-playbooks/write-a-skill.md) |
-| What the next run must already know | raw, wiki, schema | [Research agent](../../docs/09-playbooks/research-agent.md) |
-| What a person still accepts | the gate on the score sheet | [Score a run](../../docs/09-playbooks/score-a-run.md) |
+| Piece · Where it lives · Playbook |
+| --- |
+| <strong>The steps that repeat</strong><br>**Where it lives** — `SKILL.md`<br>**Playbook** — [Write a skill](../../docs/09-playbooks/write-a-skill.md) |
+| <strong>What the next run must already know</strong><br>**Where it lives** — raw, wiki, schema<br>**Playbook** — [Research agent](../../docs/09-playbooks/research-agent.md) |
+| <strong>What a person still accepts</strong><br>**Where it lives** — the gate on the score sheet<br>**Playbook** — [Score a run](../../docs/09-playbooks/score-a-run.md) |
 
 If the job is a hosted product, the workflow includes that product's limits. The checklist on [Hosted agents](../../docs/10-hosted-agents/index.md) is synthesis from the official pages. Run it against the product you use.
 

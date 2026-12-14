@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 308" width="740" height="308" role="img">
+<title>Six parts, one runtime</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="49" font-size="30" font-weight="700" text-anchor="start">Six parts, one runtime</text>
+<text class="body" x="8" y="83" font-size="17" font-weight="400" text-anchor="start">The model proposes. These parts decide.</text>
+<path class="wire" d="M8 106H732"/>
+<g class="accent" transform="translate(8 121) scale(1)"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></g>
+<text class="ink" x="42" y="139" font-size="18" font-weight="700" text-anchor="start">Observation</text>
+<text class="body" x="42" y="163" font-size="16" font-weight="400" text-anchor="start">What it can see.</text>
+<g class="accent" transform="translate(254 121) scale(1)"><path d="m12 18.54 7.37-5.74L21 14.07l-9 7-9-7 1.62-1.26zM12 16 3 9l9-7 9 7zm0-11.47L6.26 9 12 13.47 17.74 9z"/></g>
+<text class="ink" x="288" y="139" font-size="18" font-weight="700" text-anchor="start">Context</text>
+<text class="body" x="288" y="163" font-size="16" font-weight="400" text-anchor="start">What enters this call.</text>
+<g class="accent" transform="translate(500 121) scale(1)"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></g>
+<text class="ink" x="534" y="139" font-size="18" font-weight="700" text-anchor="start">Control</text>
+<text class="body" x="534" y="163" font-size="16" font-weight="400" text-anchor="start">Plan, act, retry,</text>
+<text class="body" x="534" y="185" font-size="16" font-weight="400" text-anchor="start">stop.</text>
+<g class="accent" transform="translate(8 222) scale(1)"><path d="m22.61 19-9.08-9.09c.93-2.34.47-5.1-1.44-7C9.79.61 6.21.4 3.66 2.26L7.5 6.11 6.08 7.5 2.25 3.69C.39 6.23.6 9.82 2.9 12.11c1.86 1.86 4.57 2.35 6.89 1.48l9.11 9.11c.39.39 1.02.39 1.41 0l2.3-2.3c.39-.4.39-1.01 0-1.4m-3 1.59-9.46-9.46c-.61.45-1.29.72-2 .82-1.36.2-2.79-.21-3.83-1.25C3.37 9.76 2.93 8.5 3 7.26l3.09 3.09 4.24-4.24L7.24 3c1.26-.05 2.49.39 3.44 1.33a4.47 4.47 0 0 1 1.24 3.96 4.35 4.35 0 0 1-.88 1.96l9.46 9.45z"/></g>
+<text class="ink" x="42" y="240" font-size="18" font-weight="700" text-anchor="start">Action</text>
+<text class="body" x="42" y="264" font-size="16" font-weight="400" text-anchor="start">What it may do.</text>
+<g class="accent" transform="translate(254 222) scale(1)"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4m6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2"/></g>
+<text class="ink" x="288" y="240" font-size="18" font-weight="700" text-anchor="start">State</text>
+<text class="body" x="288" y="264" font-size="16" font-weight="400" text-anchor="start">What outlives the</text>
+<text class="body" x="288" y="286" font-size="16" font-weight="400" text-anchor="start">call.</text>
+<g class="accent" transform="translate(500 222) scale(1)"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m-2-4-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9"/></g>
+<text class="ink" x="534" y="240" font-size="18" font-weight="700" text-anchor="start">Verification</text>
+<text class="body" x="534" y="264" font-size="16" font-weight="400" text-anchor="start">What holds the run.</text>
+</svg>

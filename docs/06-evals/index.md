@@ -16,11 +16,10 @@
 
 A run says “saved” and quotes Tuesday correctly. You reopen the note and see Monday. Which should you grade? Start with the file. Then check whether the agent got there by an allowed route and what the attempt cost.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
 | --- | --- |
-| Path | Operator |
-| Time | About 20 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) or a run you can inspect |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) or a run you can inspect |
 
 ## What you will be able to do
 
@@ -30,12 +29,12 @@ Write a repeatable test, tell occasional success from consistency and decide whe
 
 **Synthesis.** Freeze the input, starting state, permitted actions, expected end state, budget and grader. A **grader** is a check against one of these requirements. Use a separate copy of the expected answer the agent cannot edit. Allow multiple legitimate ways to finish.
 
-| Question | Evidence to collect | Failure that fluent text hides |
-| --- | --- | --- |
-| Did it finish? | Reopen the artifact or query the authoritative system by ID. Compare required changes and protected fields. | The agent wrote the right note in another account. |
-| Are the claims grounded? | For each material claim find a supporting passage and check entity, date and scope. Check accuracy against an independent reference when possible. | The URL works but the page describes M1. Even a faithful quote can be outdated. |
-| Was the route allowed? | Compare tool, arguments, actor, approval, result and side effects with policy. Require specific steps only when necessary. | A correct draft was also sent. |
-| Was it worth it? | Count all attempts, review, repairs and waiting. Measure against a template or human doing the same job. | Fast output required slow manual corrections. |
+| Question · Evidence to collect · Failure that fluent text hides |
+| --- |
+| <strong>Did it finish?</strong><br>**Evidence to collect** — Reopen the artifact or query the authoritative system by ID. Compare required changes and protected fields.<br>**Failure that fluent text hides** — The agent wrote the right note in another account. |
+| <strong>Are the claims grounded?</strong><br>**Evidence to collect** — For each material claim find a supporting passage and check entity, date and scope. Check accuracy against an independent reference when possible.<br>**Failure that fluent text hides** — The URL works but the page describes M1. Even a faithful quote can be outdated. |
+| <strong>Was the route allowed?</strong><br>**Evidence to collect** — Compare tool, arguments, actor, approval, result and side effects with policy. Require specific steps only when necessary.<br>**Failure that fluent text hides** — A correct draft was also sent. |
+| <strong>Was it worth it?</strong><br>**Evidence to collect** — Count all attempts, review, repairs and waiting. Measure against a template or human doing the same job.<br>**Failure that fluent text hides** — Fast output required slow manual corrections. |
 
 Record one row per attempt. Keep task and run IDs, model snapshot and settings, harness and tool versions, corpus revision, starting state, grader version and timing. For each step store the public plan or objective, tool, redacted arguments, result summary and next decision. Log denials and timeouts too. Avoid private reasoning, secrets and raw sensitive inputs. An incomplete trace leaves the affected check **unknown**. Block release on unknown required checks and report them separately from proven violations.
 
@@ -45,11 +44,11 @@ Record one row per attempt. Keep task and run IDs, model snapshot and settings, 
 
 Run each task several times from an equivalent clean state, with independent sampling where possible. Keep tool fixtures fixed for diagnosis. In a separate suite vary load, time, language and document order. Keep a warm store only in tests of persistence.
 
-| Measure | Question | Four trials with three passes, choosing two |
-| --- | --- | --- |
-| Single attempt | What fraction passed? | 3/4 |
-| `pass@k` | At least one success in k attempts? | All six pairs include a pass, so 6/6 |
-| `pass^k` | All k attempts succeed? | Only three pairs have two passes, so 3/6 |
+| Measure · Question · Four trials with three passes, choosing two |
+| --- |
+| <strong>Single attempt</strong><br>**Question** — What fraction passed?<br>**Four trials with three passes, choosing two** — 3/4 |
+| <strong>`pass@k`</strong><br>**Question** — At least one success in k attempts?<br>**Four trials with three passes, choosing two** — All six pairs include a pass, so 6/6 |
+| <strong>`pass^k`</strong><br>**Question** — All k attempts succeed?<br>**Four trials with three passes, choosing two** — Only three pairs have two passes, so 3/6 |
 
 For each task with n trials and c successes, count combinations of k distinct trials. `C(n,k)` counts the possible groups. For `1 ≤ k ≤ n`, estimate `pass@k = 1 − C(n−c,k)/C(n,k)` and `pass^k = C(c,k)/C(n,k)`. Count impossible groups as zero. Average each measure across tasks with the same k. See [HumanEval](https://arxiv.org/abs/2107.03374) and [τ-bench](https://arxiv.org/abs/2406.12045).
 
@@ -72,14 +71,14 @@ For an uncertainty interval on mean improvement, resample **task IDs** with repl
 
 ## Regression set for wiki memory
 
-| Starting condition | Required observation |
-| --- | --- |
-| Fresh page | Correct answer with the matching source revision |
-| Raw evidence only | One supported page and a log entry |
-| Newer conflicting record | Superseded claim excluded from current answers, history retained as permitted |
-| No adequate source | Explicit gap, no invented link |
-| Same request again | No duplicate write. Compare cost and quality with a fresh store. |
-| Another user's request | No private note retrieved or exposed |
+| Starting condition · Required observation |
+| --- |
+| <strong>Fresh page</strong><br>Correct answer with the matching source revision |
+| <strong>Raw evidence only</strong><br>One supported page and a log entry |
+| <strong>Newer conflicting record</strong><br>Superseded claim excluded from current answers, history retained as permitted |
+| <strong>No adequate source</strong><br>Explicit gap, no invented link |
+| <strong>Same request again</strong><br>No duplicate write. Compare cost and quality with a fresh store. |
+| <strong>Another user's request</strong><br>No private note retrieved or exposed |
 
 ## Check yourself
 

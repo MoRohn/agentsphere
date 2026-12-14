@@ -17,20 +17,19 @@
 
 This section is how an agent chooses its next step, and what it keeps. [Harness engineering](harness-engineering.md) names the system around the model: what it can see, what it may do, and what gets checked. The other pages each press on one part of that system.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 95 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 95 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## Pages
 
-| Page | You leave able to |
-| --- | --- |
-| [Harness engineering](harness-engineering.md) | Separate the model from the six-part runtime, and match that runtime to the task |
-| [ReAct and plan-and-execute](react-and-plan-execute.md) | Choose a tight loop or a written plan |
-| [Wiki memory](wiki-memory.md) | Design raw, wiki, and schema and check the next answer |
-| [How agents remember](how-agents-remember.md) | Place working, episodic, semantic, and procedural memory, and write back |
+| Page · You leave able to |
+| --- |
+| <strong>[Harness engineering](harness-engineering.md)</strong><br>Separate the model from the six-part runtime, and match that runtime to the task |
+| <strong>[ReAct and plan-and-execute](react-and-plan-execute.md)</strong><br>Choose a tight loop or a written plan |
+| <strong>[Wiki memory](wiki-memory.md)</strong><br>Design raw, wiki, and schema and check the next answer |
+| <strong>[How agents remember](how-agents-remember.md)</strong><br>Place working, episodic, semantic, and procedural memory, and write back |
 
 If you only read one page in this section, read the harness. Wiki memory is how this repository itself remembers: search the guide, then write the answer back onto a page.
 

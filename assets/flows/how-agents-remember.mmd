@@ -1,0 +1,8 @@
+flowchart TB
+  W["Working memory: this call"]
+  W --> E["Episodic: what happened"]
+  W --> S["Semantic: what is true"]
+  W --> P["Procedural: how to work"]
+  R["Retrieval: select evidence"] -.->|write back| S
+  %% group @W | E/history S/book-open-outline P/clipboard-list-outline |
+  %% route Reviewed write-back | R/magnify S/book-open-outline |

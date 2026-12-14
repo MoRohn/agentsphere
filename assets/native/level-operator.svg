@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 110" width="390" height="110" role="img">
+<title>Operator</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+<rect class="frame" x="1" y="1" width="388" height="108" rx="15"/>
+<rect x="2" y="16" width="4" height="78" rx="2" fill="#f5a31a"/>
+<g class="accent" transform="translate(20.5 18.5) scale(1.125)"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"/></g>
+<text class="ink" x="59" y="39" font-size="21" font-weight="700" text-anchor="start">Operator</text>
+<text class="body" x="59" y="68" font-size="17" font-weight="400" text-anchor="start">Score reliability and rehearse a</text>
+<text class="body" x="59" y="91" font-size="17" font-weight="400" text-anchor="start">rollback.</text>
+<path class="wire" d="M345 32h22m-7 -7l7 7 -7 7"/>
+</svg>

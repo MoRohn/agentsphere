@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/wiki-memory-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/wiki-memory-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/wiki-memory-dark.svg">
   <img src="../../assets/diagrams/wiki-memory-light.svg" alt="Wiki memory" width="100%">
 </picture>
@@ -19,26 +21,23 @@ Stand up the smallest version of raw, wiki, and schema. Use it on a question you
 
 The notes file in the [Builder guide](../../paths/builder/README.md) is one page and nothing else. Start there if you do not have a folder layout yet. This playbook is that page grown into raw sources, a wiki, and rules.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Time | About 90 minutes the first time |
-| You need | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
-| Produces | A folder layout, seven rules, and one page written from a real source |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 90 minutes the first time |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
+| <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A folder layout, seven rules, and one page written from a real source |
 
 This is synthesis on top of [@fleyta88](https://x.com/fleyta88/status/2108619644399415565). The post names the three pieces. The files below are a concrete way to keep them. They are not a recovered Karpathy repository.
 
 ## 1. Make the folders
 
-```text
-research/
-  raw/                 evidence, append-only
-    inbox/             posts, pdfs, clips, as they arrived
-  wiki/                maintained pages
-    index.md
-    log.md             one line per run: date, question, pages touched
-  SCHEMA.md            the rules below
-```
+<blockquote lang="text"><samp>research/<br>
+&nbsp;&nbsp;raw/                 evidence, append-only<br>
+&nbsp;&nbsp;&nbsp;&nbsp;inbox/             posts, pdfs, clips, as they arrived<br>
+&nbsp;&nbsp;wiki/                maintained pages<br>
+&nbsp;&nbsp;&nbsp;&nbsp;index.md<br>
+&nbsp;&nbsp;&nbsp;&nbsp;log.md             one line per run: date, question, pages touched<br>
+&nbsp;&nbsp;SCHEMA.md            the rules below</samp></blockquote>
 
 Keep `raw/` boring. A file's name can include the date and the author. Do not summarize inside `raw/`. The summary is a wiki page.
 
@@ -58,13 +57,11 @@ Put these rules in `SCHEMA.md`. Edit them when they fail you. Do not keep a seco
 
 Short on purpose:
 
-```text
-You are maintaining research/wiki using research/SCHEMA.md.
-Search the wiki before the raw files.
-Update only when needed. Reopen the result and log the decision.
-Use per post only for a claim you can trace to a specific post.
-Do not invent URLs, numbers, or repository names.
-```
+<blockquote lang="text"><samp>You are maintaining research/wiki using research/SCHEMA.md.<br>
+Search the wiki before the raw files.<br>
+Update only when needed. Reopen the result and log the decision.<br>
+Use per post only for a claim you can trace to a specific post.<br>
+Do not invent URLs, numbers, or repository names.</samp></blockquote>
 
 The procedure lives in the schema. The prompt only points at it. That split is [prompts and skills](../03-prompting-skills/prompts-and-skills.md).
 

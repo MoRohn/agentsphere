@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 352" width="740" height="352" role="img">
+<title>Single turn / Feedback loop</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+<rect class="frame" x="1" y="1" width="738" height="350" rx="15"/>
+<text class="ink" x="18" y="30" font-size="18" font-weight="700" text-anchor="start">Single turn</text>
+<text class="ink" x="192" y="114" font-size="16" font-weight="700" text-anchor="middle">Chat turn</text>
+<circle cx="192" cy="68" r="22" class="start"/>
+<g class="accent" transform="translate(180 56) scale(1)"><path d="M12 3C6.5 3 2 6.58 2 11a7.22 7.22 0 0 0 2.75 5.5c0 .6-.42 2.17-2.75 4.5 2.37-.11 4.64-1 6.47-2.5 1.14.33 2.34.5 3.53.5 5.5 0 10-3.58 10-8s-4.5-8-10-8m0 14c-4.42 0-8-2.69-8-6s3.58-6 8-6 8 2.69 8 6-3.58 6-8 6"/></g>
+<path class="wire" d="M220 68H520m-5 -5l5 5 -5 5"/>
+<text class="ink" x="548" y="114" font-size="16" font-weight="700" text-anchor="middle">One reply</text>
+<circle cx="548" cy="68" r="22" class="finish"/>
+<g class="end" transform="translate(536 56) scale(1)"><path d="M9 11h9v2H9zm9-4H6v2h12zm4-3v18l-4-4H4a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2h16a2 2 0 0 1 2 2m-2 0H4v12h14.83L20 17.17z"/></g>
+<g class="end" transform="translate(18.5 139.5) scale(0.791667)"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z"/></g>
+<text class="body" x="46" y="154" font-size="16" font-weight="400" text-anchor="start">The next move is yours.</text>
+<path class="wire" d="M1 176H739"/>
+<text class="ink" x="18" y="206" font-size="18" font-weight="700" text-anchor="start">Feedback loop</text>
+<text class="ink" x="103" y="290" font-size="16" font-weight="700" text-anchor="middle">Agent run</text>
+<circle cx="103" cy="244" r="22" class="start"/>
+<g class="accent" transform="translate(91 232) scale(1)"><path d="M17.5 15.5c0 1.11-.89 2-2 2s-2-.89-2-2 .9-2 2-2 2 .9 2 2m-9-2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.89 2-2-.89-2-2-2M23 15v3c0 .55-.45 1-1 1h-1v1c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2v-1H2c-.55 0-1-.45-1-1v-3c0-.55.45-1 1-1h1c0-3.87 3.13-7 7-7h1V5.73c-.6-.34-1-.99-1-1.73 0-1.1.9-2 2-2s2 .9 2 2c0 .74-.4 1.39-1 1.73V7h1c3.87 0 7 3.13 7 7h1c.55 0 1 .45 1 1m-2 1h-2v-2c0-2.76-2.24-5-5-5h-4c-2.76 0-5 2.24-5 5v2H3v1h2v3h14v-3h2z"/></g>
+<path class="wire" d="M131 244H253m-5 -5l5 5 -5 5"/>
+<text class="ink" x="281" y="290" font-size="16" font-weight="700" text-anchor="middle">Choose a step</text>
+<circle cx="281" cy="244" r="22" class="step"/>
+<g class="ink" transform="translate(269 232) scale(1)"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></g>
+<path class="wire" d="M309 244H431m-5 -5l5 5 -5 5"/>
+<text class="ink" x="459" y="290" font-size="16" font-weight="700" text-anchor="middle">Read the result</text>
+<circle cx="459" cy="244" r="22" class="step"/>
+<g class="ink" transform="translate(447 232) scale(1)"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></g>
+<path class="wire" d="M487 244H609m-5 -5l5 5 -5 5"/>
+<text class="ink" x="637" y="290" font-size="16" font-weight="700" text-anchor="middle">Stop for review</text>
+<circle cx="637" cy="244" r="22" class="finish"/>
+<g class="end" transform="translate(625 232) scale(1)"><path d="m21.1 12.5 1.4 1.41-6.53 6.59L12.5 17l1.4-1.41 2.07 2.08zM11 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 2a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2m0 7c.68 0 1.5.09 2.41.26l-1.67 1.67-.74-.03c-2.97 0-6.1 1.46-6.1 2.1v1.1h6.2L13 20H3v-3c0-2.66 5.33-4 8-4"/></g>
+<g class="end" transform="translate(18.5 315.5) scale(0.791667)"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z"/></g>
+<text class="body" x="46" y="330" font-size="16" font-weight="400" text-anchor="start">Need more? Choose another step. Done or blocked? Stop for review.</text>
+</svg>

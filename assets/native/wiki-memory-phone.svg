@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 354" width="336" height="354" role="img">
+<title>Wiki memory</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="43" font-size="24" font-weight="700" text-anchor="start">Wiki memory</text>
+<text class="body" x="8" y="71" font-size="17" font-weight="400" text-anchor="start">Raw stays raw. The page is the</text>
+<text class="body" x="8" y="94" font-size="17" font-weight="400" text-anchor="start">memory.</text>
+<path class="wire" d="M8 117H328"/>
+<g class="accent" transform="translate(8 132) scale(1)"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></g>
+<text class="ink" x="42" y="150" font-size="18" font-weight="700" text-anchor="start">Raw</text>
+<text class="body" x="42" y="174" font-size="16" font-weight="400" text-anchor="start">Sources, unedited.</text>
+<g class="accent" transform="translate(8 211) scale(1)"><path d="M21 4H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 19V6h8v13zm18 0h-8V6h8zm-7-9.5h6V11h-6zm0 2.5h6v1.5h-6zm0 2.5h6V16h-6z"/></g>
+<text class="ink" x="42" y="229" font-size="18" font-weight="700" text-anchor="start">Wiki</text>
+<text class="body" x="42" y="253" font-size="16" font-weight="400" text-anchor="start">The page you keep.</text>
+<g class="accent" transform="translate(8 290) scale(1)"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></g>
+<text class="ink" x="42" y="308" font-size="18" font-weight="700" text-anchor="start">Next run</text>
+<text class="body" x="42" y="332" font-size="16" font-weight="400" text-anchor="start">Search the page first.</text>
+</svg>

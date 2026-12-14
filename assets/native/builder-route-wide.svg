@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 343" width="740" height="343" role="img">
+<title>Build one small agent</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+
+<rect x="8" y="5" width="44" height="4" rx="2" fill="#f5a31a"/>
+<text class="ink" x="8" y="49" font-size="30" font-weight="700" text-anchor="start">Build one small agent</text>
+<text class="body" x="8" y="83" font-size="17" font-weight="400" text-anchor="start">Add one piece at a time. Stop when the check passes.</text>
+<path class="wire" d="M8 106H732"/>
+<g class="accent" transform="translate(8 121) scale(1)"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></g>
+<text class="ink" x="42" y="139" font-size="18" font-weight="700" text-anchor="start">Loop</text>
+<text class="body" x="42" y="163" font-size="16" font-weight="400" text-anchor="start">Ask, act, and stop</text>
+<g class="accent" transform="translate(378 121) scale(1)"><path d="m22.61 19-9.08-9.09c.93-2.34.47-5.1-1.44-7C9.79.61 6.21.4 3.66 2.26L7.5 6.11 6.08 7.5 2.25 3.69C.39 6.23.6 9.82 2.9 12.11c1.86 1.86 4.57 2.35 6.89 1.48l9.11 9.11c.39.39 1.02.39 1.41 0l2.3-2.3c.39-.4.39-1.01 0-1.4m-3 1.59-9.46-9.46c-.61.45-1.29.72-2 .82-1.36.2-2.79-.21-3.83-1.25C3.37 9.76 2.93 8.5 3 7.26l3.09 3.09 4.24-4.24L7.24 3c1.26-.05 2.49.39 3.44 1.33a4.47 4.47 0 0 1 1.24 3.96 4.35 4.35 0 0 1-.88 1.96l9.46 9.45z"/></g>
+<text class="ink" x="412" y="139" font-size="18" font-weight="700" text-anchor="start">Tool</text>
+<text class="body" x="412" y="163" font-size="16" font-weight="400" text-anchor="start">One action it may take</text>
+<g class="accent" transform="translate(8 200) scale(1)"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></g>
+<text class="ink" x="42" y="218" font-size="18" font-weight="700" text-anchor="start">Notes</text>
+<text class="body" x="42" y="242" font-size="16" font-weight="400" text-anchor="start">A file the next run opens</text>
+<g class="accent" transform="translate(378 200) scale(1)"><path d="M21 4H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 19V6h8v13zm18 0h-8V6h8zm-7-9.5h6V11h-6zm0 2.5h6v1.5h-6zm0 2.5h6V16h-6z"/></g>
+<text class="ink" x="412" y="218" font-size="18" font-weight="700" text-anchor="start">Skill</text>
+<text class="body" x="412" y="242" font-size="16" font-weight="400" text-anchor="start">The steps, saved in a file</text>
+<g class="accent" transform="translate(8 279) scale(1)"><path d="m23.5 17-5 5-3.5-3.5 1.5-1.5 2 2 3.5-3.5zm-10.41 3H6V4h7v5h5v4.09c.33-.05.66-.09 1-.09s.67.04 1 .09V8l-6-6H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h7.81c-.35-.61-.6-1.28-.72-2"/></g>
+<text class="ink" x="42" y="297" font-size="18" font-weight="700" text-anchor="start">Check</text>
+<text class="body" x="42" y="321" font-size="16" font-weight="400" text-anchor="start">Reopen and compare</text>
+</svg>

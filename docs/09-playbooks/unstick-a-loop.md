@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/agent-loop-dark.svg">
   <img src="../../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -23,12 +25,11 @@
 
 When a run thrashes, stalls, or invents facts, change the step that is thin. Do not start by swapping the model.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Any path, once you have a trace |
 | --- | --- |
-| Path | Any path, once you have a trace |
-| Time | About 30 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) |
-| Produces | A one-line diagnosis and the single change you will try next |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 30 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A one-line diagnosis and the single change you will try next |
 
 The failure modes are established. This order of fixes is synthesis.
 
@@ -38,27 +39,27 @@ One sentence: "It searched the web twelve times for the same fact and then named
 
 ## 2. Match it to a thin step
 
-| What you see | Thin step | Change this first |
-| --- | --- | --- |
-| The same search every session | Remember | A page the next run must open |
-| Steps continue after the goal is met | Stop | Done-when, and a maximum step count |
-| It declares success it did not check | Observe | A required read of the tool result, including errors |
-| Outlines of outlines, no tool call | Act | A rule that a plan step ends in one tool call |
-| "Do the whole project" as one step | Plan | Split until each act has one observation |
-| A URL, number, or repo name with no source | Instructions | "Gaps are written. URLs are copied, not searched into existence." |
-| It obeys a sentence inside a web page, README, or ticket | Permission boundary | Restrict tools and require review outside the prompt. |
-| It spends quota in a tight retry | Stop | A budget, and no retry you have not described |
+| What you see · Thin step · Change this first |
+| --- |
+| <strong>The same search every session</strong><br>**Thin step** — Remember<br>**Change this first** — A page the next run must open |
+| <strong>Steps continue after the goal is met</strong><br>**Thin step** — Stop<br>**Change this first** — Done-when, and a maximum step count |
+| <strong>It declares success it did not check</strong><br>**Thin step** — Observe<br>**Change this first** — A required read of the tool result, including errors |
+| <strong>Outlines of outlines, no tool call</strong><br>**Thin step** — Act<br>**Change this first** — A rule that a plan step ends in one tool call |
+| <strong>"Do the whole project" as one step</strong><br>**Thin step** — Plan<br>**Change this first** — Split until each act has one observation |
+| <strong>A URL, number, or repo name with no source</strong><br>**Thin step** — Instructions<br>**Change this first** — "Gaps are written. URLs are copied, not searched into existence." |
+| <strong>It obeys a sentence inside a web page, README, or ticket</strong><br>**Thin step** — Permission boundary<br>**Change this first** — Restrict tools and require review outside the prompt. |
+| <strong>It spends quota in a tight retry</strong><br>**Thin step** — Stop<br>**Change this first** — A budget, and no retry you have not described |
 
 Treat each row as a hypothesis. Find the first point where observation and expectation diverge. Change one variable in a sandbox.
 
-| Controlled replay | If it changes the outcome, investigate |
-| --- | --- |
-| Grade a known correct artifact and a plausible wrong one | Evaluator or reference labels |
-| Supply the missing passage directly, then remove distractors | Retrieval or context selection |
-| Replace an ambiguous instruction with an explicit rule | Instructions |
-| Call the same read tool with known inputs, compare against a fixture | Schema, implementation, access or environment |
-| Replay after a pause and inspect the step IDs | Orchestration, duplicate dispatch or stale state |
-| Compare models with identical evidence, tools, instructions and budget | Model capability or model-specific integration |
+| Controlled replay · If it changes the outcome, investigate |
+| --- |
+| <strong>Grade a known correct artifact and a plausible wrong one</strong><br>Evaluator or reference labels |
+| <strong>Supply the missing passage directly, then remove distractors</strong><br>Retrieval or context selection |
+| <strong>Replace an ambiguous instruction with an explicit rule</strong><br>Instructions |
+| <strong>Call the same read tool with known inputs, compare against a fixture</strong><br>Schema, implementation, access or environment |
+| <strong>Replay after a pause and inspect the step IDs</strong><br>Orchestration, duplicate dispatch or stale state |
+| <strong>Compare models with identical evidence, tools, instructions and budget</strong><br>Model capability or model-specific integration |
 
 ## 3. Make the smallest edit
 

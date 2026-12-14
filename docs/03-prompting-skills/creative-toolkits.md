@@ -17,11 +17,10 @@
 
 Two social catalogs mix renderers, references and installable skills. Separate those roles before deciding what a project needs.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 20 minutes |
-| You need | [Prompts and skills](prompts-and-skills.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Prompts and skills](prompts-and-skills.md) |
 
 ## What you will be able to do
 
@@ -42,11 +41,11 @@ The established pattern underneath the slogan: generation, constraint, and a rea
 
 The [website catalog](https://x.com/himanshubuildss/status/2108540618553356666) points to design examples including [Scrolltide](https://scrolltide.co). The post is a lead. Check the terms and provenance of any assets before reuse.
 
-| Need | Start with | Test |
-| --- | --- | --- |
-| A title card | Your existing renderer and a written timing brief | Watch the export and measure duration. Add a skill only if it improves repeated work. |
-| A scrolling section | One reference and a static layout | Check narrow screens, keyboard use and reduced motion before adding transitions. |
-| A reusable motion skill | A reviewed, pinned procedure in a clean project | Compare the same brief with and without it. Reject unexpected tools or extra permissions. |
+| Need · Start with · Test |
+| --- |
+| <strong>A title card</strong><br>**Start with** — Your existing renderer and a written timing brief<br>**Test** — Watch the export and measure duration. Add a skill only if it improves repeated work. |
+| <strong>A scrolling section</strong><br>**Start with** — One reference and a static layout<br>**Test** — Check narrow screens, keyboard use and reduced motion before adding transitions. |
+| <strong>A reusable motion skill</strong><br>**Start with** — A reviewed, pinned procedure in a clean project<br>**Test** — Compare the same brief with and without it. Reject unexpected tools or extra permissions. |
 
 The [case study](../08-case-studies/motion-and-web-stacks.md) keeps the original attributions separate from these tests. A shortened link, a model name or a count of examples cannot establish quality.
 

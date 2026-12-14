@@ -2,6 +2,10 @@
 
 The guide version tracks the pages. Dates are the day the change landed in this repository.
 
+## 0.5.2 — 2026-12-14
+
+- Added illustrated path links, responsive diagrams and compact comparisons to the repository Markdown. Long examples wrap on GitHub. Use the linked source files for exact indentation.
+
 ## 0.5.1 — 2026-12-14
 
 - Rebuilt lesson summaries, comparisons and illustrated flows for the width of the reading column. Narrow screens show labeled records and vertical paths. Code wraps without changing the copied text.

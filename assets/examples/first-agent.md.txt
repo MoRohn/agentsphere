@@ -1,0 +1,13 @@
+# Agent card
+
+Task:
+Done when:
+
+| Part | This agent |
+| --- | --- |
+| Model | [who chooses the next step] |
+| Instructions | [the rules that do not change mid-run] |
+| Tools | [named actions: read, search, write, and what each may touch] |
+| Memory | [what must still exist tomorrow] |
+| Environment | [laptop, remote runner, or CI, and who can see the files] |
+| Stop | [the condition, plus a budget] |

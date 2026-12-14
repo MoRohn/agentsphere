@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.1" src="assets/badges/version-light.svg" height="28"></picture></a>
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.2" src="assets/badges/version-light.svg" height="28"></picture></a>
   &nbsp;
   <a href="docs/learning-paths.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/paths-dark.svg"><img alt="four learning paths" src="assets/badges/paths-light.svg" height="28"></picture></a>
   &nbsp;
@@ -21,26 +21,16 @@
 
 **A field guide to AI agents.** Learn how agents choose their next step, what can go wrong and how to check the result. No code required to start.
 
-<p align="center">
-  <a href="paths/explorer/README.md"><img src="assets/badges/level-explorer.svg" alt="Explorer" height="28"></a>
-  &nbsp;
-  <a href="paths/builder/README.md"><img src="assets/badges/level-builder.svg" alt="Builder" height="28"></a>
-  &nbsp;
-  <a href="paths/operator/README.md"><img src="assets/badges/level-operator.svg" alt="Operator" height="28"></a>
-  &nbsp;
-  <a href="paths/power-user/README.md"><img src="assets/badges/level-power.svg" alt="Power user" height="28"></a>
-</p>
-
 ## Choose a level
 
-| Level | You will be able to |
-| --- | --- |
-| [Explorer](paths/explorer/README.md) | Check a draft against its sources. |
-| [Builder](paths/builder/README.md) | Build a helper that verifies a saved note. |
-| [Operator](paths/operator/README.md) | Score reliability and rehearse a rollback. |
-| [Power user](paths/power-user/README.md) | Test one change against a baseline. |
+<p align="center">
+<a href="paths/explorer/README.md"><img src="assets/native/level-explorer.svg" alt="Explorer · Check a draft against its sources." width="390"></a>
+<a href="paths/builder/README.md"><img src="assets/native/level-builder.svg" alt="Builder · Build a helper that verifies a saved note." width="390"></a>
+<a href="paths/operator/README.md"><img src="assets/native/level-operator.svg" alt="Operator · Score reliability and rehearse a rollback." width="390"></a>
+<a href="paths/power-user/README.md"><img src="assets/native/level-power-user.svg" alt="Power user · Test one change against a baseline." width="390"></a>
+</p>
 
-[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.1](CHANGELOG.md)
+[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.2](CHANGELOG.md)
 
 ## Would you accept this draft?
 
@@ -61,6 +51,8 @@ The model proposes a step. The **harness** is the software around it that choose
 
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="assets/native/harness-hero-phone.svg">
+  <source media="(min-width: 761px)" srcset="assets/native/harness-hero-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/harness-hero-dark.svg">
   <img src="assets/diagrams/harness-hero-light.svg" alt="A model inside a six-part harness: observation, context, control, action, state, and verification." width="100%">
 </picture>
@@ -69,29 +61,29 @@ The model proposes a step. The **harness** is the software around it that choose
 <details>
 <summary>The six parts, in one screen</summary>
 
-| Part | In everyday words | Read |
-| --- | --- | --- |
-| Observation | What it is allowed to look at | [The loop](docs/00-foundations/the-agent-loop.md) |
-| Context | What you put in front of it for this step | [How agents remember](docs/01-agent-patterns/how-agents-remember.md) |
-| Control | Whether it plans, acts, retries, or stops | [ReAct](docs/01-agent-patterns/react-and-plan-execute.md), [several agents](docs/04-multi-agent/orchestration.md) |
-| Action | The move it is allowed to make | [Tools](docs/02-tools-mcp/tools-and-mcp.md) |
-| State | What is still there tomorrow | [Wiki memory](docs/01-agent-patterns/wiki-memory.md) |
-| Verification | The check before the result counts | [Threat model](docs/07-security/threat-model.md) |
+| Part · In everyday words · Read |
+| --- |
+| <strong>Observation</strong><br>**In everyday words** — What it is allowed to look at<br>**Read** — [The loop](docs/00-foundations/the-agent-loop.md) |
+| <strong>Context</strong><br>**In everyday words** — What you put in front of it for this step<br>**Read** — [How agents remember](docs/01-agent-patterns/how-agents-remember.md) |
+| <strong>Control</strong><br>**In everyday words** — Whether it plans, acts, retries, or stops<br>**Read** — [ReAct](docs/01-agent-patterns/react-and-plan-execute.md), [several agents](docs/04-multi-agent/orchestration.md) |
+| <strong>Action</strong><br>**In everyday words** — The move it is allowed to make<br>**Read** — [Tools](docs/02-tools-mcp/tools-and-mcp.md) |
+| <strong>State</strong><br>**In everyday words** — What is still there tomorrow<br>**Read** — [Wiki memory](docs/01-agent-patterns/wiki-memory.md) |
+| <strong>Verification</strong><br>**In everyday words** — The check before the result counts<br>**Read** — [Threat model](docs/07-security/threat-model.md) |
 
 </details>
 
 ## Follow a decision
 
-| If the question is… | Start here |
-| --- | --- |
-| Does this need an agent? | [A script, workflow or delegated decision](docs/00-foundations/what-is-an-agent.md#how-much-choice-does-the-job-need) |
-| What should survive the next call? | [Memory and retrieval](docs/01-agent-patterns/how-agents-remember.md#locate-missing-evidence) |
-| Is it learning when I correct it? | [Prompts, skills and training](docs/03-prompting-skills/prompts-and-skills.md#what-actually-learned) |
-| Should I run several agents? | [Compare with a single worker](docs/04-multi-agent/orchestration.md#does-the-split-pay-for-itself) |
-| What if the worker crashes after saving? | [Safe resumption](docs/01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) |
-| Can I count on it every time? | [Repeated trials](docs/06-evals/index.md#one-win-or-every-time) |
-| Which hosted product fits? | [Access, cost and operating limits](docs/10-hosted-agents/index.md) |
-| What should wait for approval? | [Permission boundaries](docs/07-security/threat-model.md#test-the-boundary) |
+| If the question is… · Start here |
+| --- |
+| <strong>Does this need an agent?</strong><br>[A script, workflow or delegated decision](docs/00-foundations/what-is-an-agent.md#how-much-choice-does-the-job-need) |
+| <strong>What should survive the next call?</strong><br>[Memory and retrieval](docs/01-agent-patterns/how-agents-remember.md#locate-missing-evidence) |
+| <strong>Is it learning when I correct it?</strong><br>[Prompts, skills and training](docs/03-prompting-skills/prompts-and-skills.md#what-actually-learned) |
+| <strong>Should I run several agents?</strong><br>[Compare with a single worker](docs/04-multi-agent/orchestration.md#does-the-split-pay-for-itself) |
+| <strong>What if the worker crashes after saving?</strong><br>[Safe resumption](docs/01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) |
+| <strong>Can I count on it every time?</strong><br>[Repeated trials](docs/06-evals/index.md#one-win-or-every-time) |
+| <strong>Which hosted product fits?</strong><br>[Access, cost and operating limits](docs/10-hosted-agents/index.md) |
+| <strong>What should wait for approval?</strong><br>[Permission boundaries](docs/07-security/threat-model.md#test-the-boundary) |
 
 ## Map
 
@@ -168,10 +160,10 @@ Prefer text? [Open the guide index](docs/README.md#sections) or [choose a hands-
 
 Research cutoff **13 December 2026**. The [evidence record](docs/references.md#evidence-record) links the findings, versions and limits behind this edition.
 
-| Label | Meaning |
-| --- | --- |
-| **Established** | A bounded finding or specification, with the conditions that support it |
-| **Per post** | A linked claim awaiting independent verification |
-| **Synthesis** | Guidance or an exercise developed for this guide |
+| Label · Meaning |
+| --- |
+| <strong>**Established**</strong><br>A bounded finding or specification, with the conditions that support it |
+| <strong>**Per post**</strong><br>A linked claim awaiting independent verification |
+| <strong>**Synthesis**</strong><br>Guidance or an exercise developed for this guide |
 
 [How to read a claim](docs/how-to-read.md) · [Diagram atlas](docs/diagrams.md) · [Contribute a correction](CONTRIBUTING.md)

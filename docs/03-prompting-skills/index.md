@@ -19,18 +19,17 @@ A prompt is what you tell the model for this job. A skill is the procedure you s
 
 **Why it matters.** The steps you repeat belong in a file you can edit. The [Builder guide](../../paths/builder/README.md) loads one `SKILL.md` into a working agent. These pages are how to split a long prompt, and how to review a skill someone else wrote.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 35 minutes |
-| You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 35 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## Pages
 
-| Page | You leave able to |
-| --- | --- |
-| [Prompts and skills](prompts-and-skills.md) | Split a giant instruction into prompt, skill, file, and secret |
-| [Creative toolkits](creative-toolkits.md) | Use the two catalogs without installing a pile of unseen code |
+| Page · You leave able to |
+| --- |
+| <strong>[Prompts and skills](prompts-and-skills.md)</strong><br>Split a giant instruction into prompt, skill, file, and secret |
+| <strong>[Creative toolkits](creative-toolkits.md)</strong><br>Use the two catalogs without installing a pile of unseen code |
 
 ## Practice
 

@@ -1,0 +1,32 @@
+---
+name: update-wiki
+description: Update one research wiki page from a supplied post URL.
+---
+
+# Update one wiki page
+
+Use when: you have a post URL and a wiki page that should absorb it.
+Do not use when: you have no URL, or the task is to invent a survey.
+
+## Inputs
+- The post URL.
+- The path of the wiki page, or a statement that the page does not exist yet.
+
+## Steps
+1. Search the wiki for the question before opening the post.
+2. If it already covers this exact source revision, log the match and stop.
+3. Open the post. Copy claims. Do not guess shortened links.
+4. Update one page: answer, claim table, gaps, links.
+5. Mark post-only claims as per post. Link the URL.
+6. Reopen the saved page, verify the claims against the post and log the result.
+
+## Checks
+- Every non-obvious claim has a URL.
+- Gaps are a heading, not a missing sentence.
+- The raw post was not rewritten.
+- The run stopped after one page.
+
+## Tools
+- Read wiki pages and the post.
+- Write the one wiki page and a log line.
+- Do not send messages, delete files, or print secrets.

@@ -17,12 +17,11 @@
 
 Two catalogs: a stack for agent-made motion, and a list of references for visual craft for websites.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Sources | [@N01ennn](https://x.com/N01ennn/status/2108182955671580771), [@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666) |
-| Posted | 2026-10-08 and 2026-10-09 |
-| Concept | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
+| <img src="../../assets/native/sources.svg" width="17" alt=""> Sources | [@N01ennn](https://x.com/N01ennn/status/2108182955671580771), [@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666) |
+| <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-08 and 2026-10-09 |
+| <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
 
 ## The situation
 
@@ -30,15 +29,15 @@ Two catalogs: a stack for agent-made motion, and a list of references for visual
 
 ## Claims worth isolating
 
-| Claim | Status |
-| --- | --- |
-| The one-line stack: model, skill, engine | Per post, and a useful established split even if the credits are wrong |
-| Netflix engineers posted the twenty repos | Per post. Unverified here |
-| Built for, or demonstrated on, Opus 5.5 | Per post |
-| [claude-motion](https://github.com/whaleyxbt/claude-motion) is the first repo | This guide links this URL. The other nineteen links in the post were not expanded |
-| Check each repo before you install | Per post, and good advice regardless |
-| scrolltide.co is the first of the ten site resources, with the post's asset counts | The domain was resolved. The counts are per post |
-| The other nine site links | Only inside the post |
+| Claim · Status |
+| --- |
+| <strong>The one-line stack: model, skill, engine</strong><br>Per post, and a useful established split even if the credits are wrong |
+| <strong>Netflix engineers posted the twenty repos</strong><br>Per post. Unverified here |
+| <strong>Built for, or demonstrated on, Opus 5.5</strong><br>Per post |
+| <strong>[claude-motion](https://github.com/whaleyxbt/claude-motion) is the first repo</strong><br>This guide links this URL. The other nineteen links in the post were not expanded |
+| <strong>Check each repo before you install</strong><br>Per post, and good advice regardless |
+| <strong>scrolltide.co is the first of the ten site resources, with the post's asset counts</strong><br>The domain was resolved. The counts are per post |
+| <strong>The other nine site links</strong><br>Only inside the post |
 
 The [concept page](../03-prompting-skills/creative-toolkits.md) turns the catalogs into acceptance tests. Unresolved URLs stay with the original posts.
 

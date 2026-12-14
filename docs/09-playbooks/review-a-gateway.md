@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/gateway-routing-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/gateway-routing-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/gateway-routing-dark.svg">
   <img src="../../assets/diagrams/gateway-routing-light.svg" alt="Gateway routing" width="100%">
 </picture>
@@ -17,12 +19,11 @@
 
 Decide whether a local model gateway is allowed to see your prompts. The worked example is the OmniRoute post. The checklist fits the next gateway someone sends you.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Time | About an hour, longer if you read the code |
-| You need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [supply chain](../07-security/gateway-and-supply-chain.md) |
-| Produces | A note with a decision: use, use only on a sandbox repo, or do not use |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About an hour, longer if you read the code |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [supply chain](../07-security/gateway-and-supply-chain.md) |
+| <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A note with a decision: use, use only on a sandbox repo, or do not use |
 
 ## 1. Start from the claim sheet
 
@@ -30,16 +31,16 @@ Write the claims you are being sold. For OmniRoute, copy them from the [concept 
 
 ## 2. Answer the eight questions
 
-| # | Question | Your note |
-| --- | --- | --- |
-| 1 | Which commit or image are you reviewing? | |
-| 2 | Where are keys stored, and can the process print them? | |
-| 3 | List every host the process talks to, besides the provider. | |
-| 4 | What is written to logs? Paste a redacted sample. | |
-| 5 | On a 429, what exactly is retried, and to which account? | |
-| 6 | Whose keys are configured? Did you create them? | |
-| 7 | Do the provider terms allow this routing? | |
-| 8 | What is the blast radius if the proxy is malicious or buggy? | |
+| # · Question · Your note |
+| --- |
+| <strong>1</strong><br>**Question** — Which commit or image are you reviewing?<br>**Your note** — ____ |
+| <strong>2</strong><br>**Question** — Where are keys stored, and can the process print them?<br>**Your note** — ____ |
+| <strong>3</strong><br>**Question** — List every host the process talks to, besides the provider.<br>**Your note** — ____ |
+| <strong>4</strong><br>**Question** — What is written to logs? Paste a redacted sample.<br>**Your note** — ____ |
+| <strong>5</strong><br>**Question** — On a 429, what exactly is retried, and to which account?<br>**Your note** — ____ |
+| <strong>6</strong><br>**Question** — Whose keys are configured? Did you create them?<br>**Your note** — ____ |
+| <strong>7</strong><br>**Question** — Do the provider terms allow this routing?<br>**Your note** — ____ |
+| <strong>8</strong><br>**Question** — What is the blast radius if the proxy is malicious or buggy?<br>**Your note** — ____ |
 
 A "0 telemetry" sentence in a post does not answer question 3. An AES-256-GCM mention does not answer question 2 until you see the call.
 
@@ -57,11 +58,11 @@ Use a simulated error on an approved test route. Verify each configured branch s
 
 ## 4. Decide
 
-| Decision | When it is honest |
-| --- | --- |
-| Use | Verified permitted routes, credentials, logging, redaction and terms for this build |
-| Sandbox only | The code looks fine and you have not finished the log and terms checks |
-| Do not use | You cannot find the source, the keys are not yours, or the terms say no |
+| Decision · When it is honest |
+| --- |
+| <strong>Use</strong><br>Verified permitted routes, credentials, logging, redaction and terms for this build |
+| <strong>Sandbox only</strong><br>The code looks fine and you have not finished the log and terms checks |
+| <strong>Do not use</strong><br>You cannot find the source, the keys are not yours, or the terms say no |
 
 Write the decision in your team wiki, with the date and the commit. That is the memory pattern. The next person should not have to trust the chat where you said "seems legit."
 

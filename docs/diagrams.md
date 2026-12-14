@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 761px)" srcset="../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/agent-loop-dark.svg">
   <img src="../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -23,43 +25,42 @@
 
 Follow the arrows in order. Steps run across a wide column and down a narrow one. A group without arrows shows alternatives or parallel work. Read the note underneath for a branch, a retry or a stopping rule.
 
-Use the expand icon on an overview to open its original vector illustration. On GitHub the paired SVG and Mermaid source render directly. On the website the same labels become selectable text, so you can increase the text size without panning across a diagram.
+Use the expand icon on an overview to open its original vector illustration. GitHub shows illustrations generated from the same SVG and Mermaid sources at two widths. On the website the same labels become selectable text, so you can increase the text size without panning across a diagram.
 
 Each figure is a light file and a dark file. The page picks one with `<picture>` and `prefers-color-scheme`. The canvas is transparent, so the figure sits on GitHub’s page color. The viewBox is 830 wide, about the README column. Titles are 36px. Names are 28px. Gloss is 18px. Nothing in a figure is smaller than 16px. The table below links the light file. The dark twin is the same name with `-dark`.
 
 Three maps are SVG only. They are the front door, not a second copy of a lesson: the harness hero, the learning-path journey, and the agent landscape. The pages they open carry the editable detail.
 
-| | |
+| <img src="../assets/native/path.svg" width="17" alt=""> Path | All paths |
 | --- | --- |
-| Path | All paths |
-| Time | Browse |
-| You need | Nothing |
+| <img src="../assets/native/time.svg" width="17" alt=""> Time | Browse |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
 
-| Figure | SVG | Mermaid and lesson |
-| --- | --- | --- |
-| Agent loop | [agent-loop-light.svg](../assets/diagrams/agent-loop-light.svg) | [The agent loop](00-foundations/the-agent-loop.md) |
-| Wiki memory | [wiki-memory-light.svg](../assets/diagrams/wiki-memory-light.svg) | [Wiki memory](01-agent-patterns/wiki-memory.md) |
-| Model, host and MCP server | [mcp-light.svg](../assets/diagrams/mcp-light.svg) | [Tools and MCP](02-tools-mcp/tools-and-mcp.md) |
-| Gateway routing | [gateway-routing-light.svg](../assets/diagrams/gateway-routing-light.svg) | [Gateways](02-tools-mcp/gateways-and-routing.md) |
-| Lead agent, phases | [orchestration-light.svg](../assets/diagrams/orchestration-light.svg) | [Orchestration](04-multi-agent/orchestration.md) |
-| Local and cloud | [cloud-vs-local-light.svg](../assets/diagrams/cloud-vs-local-light.svg) | [Cloud and local](05-runtime-infra/cloud-and-local.md) |
-| Find, review, fix, retest | [security-loop-light.svg](../assets/diagrams/security-loop-light.svg) | [Security loop](07-security/find-fix-retest.md) |
-| Research loop | [knowledge-flow-light.svg](../assets/diagrams/knowledge-flow-light.svg) | [How agents remember](01-agent-patterns/how-agents-remember.md) |
-| Where memory lives | [memory-map-light.svg](../assets/diagrams/memory-map-light.svg) | [How agents remember](01-agent-patterns/how-agents-remember.md) |
-| Harness hero | [harness-hero-light.svg](../assets/diagrams/harness-hero-light.svg) | SVG only. Lesson: [Harness engineering](01-agent-patterns/harness-engineering.md) |
-| Model plus harness | [harness-light.svg](../assets/diagrams/harness-light.svg) | [Harness engineering](01-agent-patterns/harness-engineering.md) |
-| Learning path | [journey-map-light.svg](../assets/diagrams/journey-map-light.svg) | SVG only. Lesson: [Learning paths](learning-paths.md) |
-| Agent landscape | [landscape-light.svg](../assets/diagrams/landscape-light.svg) | SVG only. The clickable cards are on the [README map](../README.md#map) and in [assets/map](../assets/map/README.md). |
-| Four eras | [harness-eras-light.svg](../assets/diagrams/harness-eras-light.svg) | [Harness engineering](01-agent-patterns/harness-engineering.md) |
-| Hosted agents | [hosted-agents-light.svg](../assets/diagrams/hosted-agents-light.svg) | [Hosted agents](10-hosted-agents/index.md) |
-| Explorer route | [explorer-route-light.svg](../assets/diagrams/explorer-route-light.svg) | [Explorer](../paths/explorer/README.md) |
-| Builder route | [builder-route-light.svg](../assets/diagrams/builder-route-light.svg) | [Builder](../paths/builder/README.md) |
-| Operator route | [operator-route-light.svg](../assets/diagrams/operator-route-light.svg) | [Operator](../paths/operator/README.md) |
-| Power user route | [power-route-light.svg](../assets/diagrams/power-route-light.svg) | [Power user](../paths/power-user/README.md) |
+| Figure · SVG · Mermaid and lesson |
+| --- |
+| <strong>Agent loop</strong><br>**SVG** — [agent-loop-light.svg](../assets/diagrams/agent-loop-light.svg)<br>**Mermaid and lesson** — [The agent loop](00-foundations/the-agent-loop.md) |
+| <strong>Wiki memory</strong><br>**SVG** — [wiki-memory-light.svg](../assets/diagrams/wiki-memory-light.svg)<br>**Mermaid and lesson** — [Wiki memory](01-agent-patterns/wiki-memory.md) |
+| <strong>Model, host and MCP server</strong><br>**SVG** — [mcp-light.svg](../assets/diagrams/mcp-light.svg)<br>**Mermaid and lesson** — [Tools and MCP](02-tools-mcp/tools-and-mcp.md) |
+| <strong>Gateway routing</strong><br>**SVG** — [gateway-routing-light.svg](../assets/diagrams/gateway-routing-light.svg)<br>**Mermaid and lesson** — [Gateways](02-tools-mcp/gateways-and-routing.md) |
+| <strong>Lead agent, phases</strong><br>**SVG** — [orchestration-light.svg](../assets/diagrams/orchestration-light.svg)<br>**Mermaid and lesson** — [Orchestration](04-multi-agent/orchestration.md) |
+| <strong>Local and cloud</strong><br>**SVG** — [cloud-vs-local-light.svg](../assets/diagrams/cloud-vs-local-light.svg)<br>**Mermaid and lesson** — [Cloud and local](05-runtime-infra/cloud-and-local.md) |
+| <strong>Find, review, fix, retest</strong><br>**SVG** — [security-loop-light.svg](../assets/diagrams/security-loop-light.svg)<br>**Mermaid and lesson** — [Security loop](07-security/find-fix-retest.md) |
+| <strong>Research loop</strong><br>**SVG** — [knowledge-flow-light.svg](../assets/diagrams/knowledge-flow-light.svg)<br>**Mermaid and lesson** — [How agents remember](01-agent-patterns/how-agents-remember.md) |
+| <strong>Where memory lives</strong><br>**SVG** — [memory-map-light.svg](../assets/diagrams/memory-map-light.svg)<br>**Mermaid and lesson** — [How agents remember](01-agent-patterns/how-agents-remember.md) |
+| <strong>Harness hero</strong><br>**SVG** — [harness-hero-light.svg](../assets/diagrams/harness-hero-light.svg)<br>**Mermaid and lesson** — SVG only. Lesson: [Harness engineering](01-agent-patterns/harness-engineering.md) |
+| <strong>Model plus harness</strong><br>**SVG** — [harness-light.svg](../assets/diagrams/harness-light.svg)<br>**Mermaid and lesson** — [Harness engineering](01-agent-patterns/harness-engineering.md) |
+| <strong>Learning path</strong><br>**SVG** — [journey-map-light.svg](../assets/diagrams/journey-map-light.svg)<br>**Mermaid and lesson** — SVG only. Lesson: [Learning paths](learning-paths.md) |
+| <strong>Agent landscape</strong><br>**SVG** — [landscape-light.svg](../assets/diagrams/landscape-light.svg)<br>**Mermaid and lesson** — SVG only. The clickable cards are on the [README map](../README.md#map) and in [assets/map](../assets/map/README.md). |
+| <strong>Four eras</strong><br>**SVG** — [harness-eras-light.svg](../assets/diagrams/harness-eras-light.svg)<br>**Mermaid and lesson** — [Harness engineering](01-agent-patterns/harness-engineering.md) |
+| <strong>Hosted agents</strong><br>**SVG** — [hosted-agents-light.svg](../assets/diagrams/hosted-agents-light.svg)<br>**Mermaid and lesson** — [Hosted agents](10-hosted-agents/index.md) |
+| <strong>Explorer route</strong><br>**SVG** — [explorer-route-light.svg](../assets/diagrams/explorer-route-light.svg)<br>**Mermaid and lesson** — [Explorer](../paths/explorer/README.md) |
+| <strong>Builder route</strong><br>**SVG** — [builder-route-light.svg](../assets/diagrams/builder-route-light.svg)<br>**Mermaid and lesson** — [Builder](../paths/builder/README.md) |
+| <strong>Operator route</strong><br>**SVG** — [operator-route-light.svg](../assets/diagrams/operator-route-light.svg)<br>**Mermaid and lesson** — [Operator](../paths/operator/README.md) |
+| <strong>Power user route</strong><br>**SVG** — [power-route-light.svg](../assets/diagrams/power-route-light.svg)<br>**Mermaid and lesson** — [Power user](../paths/power-user/README.md) |
 
 Section openers live in [assets/sections](../assets/sections/README.md). The mark and the masthead live at [logo-light.png](../assets/logo-light.png), [logo-dark.png](../assets/logo-dark.png), [banner-light.png](../assets/banner-light.png), and [banner-dark.png](../assets/banner-dark.png).
 
-When a figure changes, update the SVG, the Mermaid block, and this table's description if the title changed. Rules: [style guide](style-guide.md).
+When a figure changes, update the SVG, the Mermaid source, and this table's description if the title changed. Rules: [style guide](style-guide.md).
 
 ## Continue
 

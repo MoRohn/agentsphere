@@ -7,7 +7,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+
 from xml.etree import ElementTree
+
+from hooks.native import restore
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def blocks(path, language):
     page = (ROOT / "paths" / path / "README.md").read_text(encoding="utf-8")
-    return re.findall(rf"^```{language}\n(.*?)^```$", page, re.M | re.S)
+    return re.findall(rf"^```{language}\n(.*?)^```$", restore(page), re.M | re.S)
 
 
 class GuideTests(unittest.TestCase):

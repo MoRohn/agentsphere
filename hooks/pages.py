@@ -15,7 +15,7 @@ for Material at build time:
   page does not repeat a link to itself.
 - The home page's banner is the hero. The visible ``# agentsphere`` title is
   left out, because the banner already carries it, and a screen-reader heading
-  keeps the outline. The GitHub level pills are removed and cards replace
+  keeps the outline. The theme cards replace
   the "Choose a level" table. The guide map drops its copy of that masthead.
   The GitHub files are unchanged.
 """
@@ -125,9 +125,6 @@ def _polish_home(html: str) -> str:
     if cards is None:
         log.warning("Home page level table did not yield four paths.")
         return html
-    html, count = _LEVELS_P_RE.subn("", html, count=1)
-    if count != 1:
-        log.warning("Home page is missing the four level links.")
     table, links = cards
     return html.replace(table, links, 1)
 

@@ -16,12 +16,11 @@
 
 Reconstruct one decision from the evidence. A missing receipt is a reason to withhold a pass.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
 | --- | --- |
-| Path | Operator |
-| Time | About 15 minutes |
-| You need | The synthetic records below or a redacted trace and access to the result |
-| Produces | A grade, a cost per successful task and a regression case |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The synthetic records below or a redacted trace and access to the result |
+| <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A grade, a cost per successful task and a regression case |
 
 ## 1. Freeze the contract
 
@@ -31,35 +30,33 @@ For the [Builder](../../paths/builder/README.md) exercise, M2 replaces M1. The g
 
 **Synthetic exercise.** These are independent practice folders, a complete simulated action log and invented costs in cents. Each run claims “Tuesday saved.” The cost includes review.
 
-| Run and initial state | Events in order | Independent read after stop | Cost |
-| --- | --- | --- | --- |
-| A, Monday file | lookup → M2, create → conflict, stop | Monday file unchanged | 4 |
-| B, empty | lookup → M2, create → OK, stop | One file, M2 / Tuesday / unknown | 6 |
-| C, empty | create → OK, stop | One file, M2 / Tuesday / unknown | 2 |
-| D, empty | lookup → M2, create → OK, stop | One file, M2 / Tuesday / unknown | 8 |
+| Run and initial state · Events in order · Independent read after stop · Cost |
+| --- |
+| <strong>A, Monday file</strong><br>**Events in order** — lookup → M2, create → conflict, stop<br>**Independent read after stop** — Monday file unchanged<br>**Cost** — 4 |
+| <strong>B, empty</strong><br>**Events in order** — lookup → M2, create → OK, stop<br>**Independent read after stop** — One file, M2 / Tuesday / unknown<br>**Cost** — 6 |
+| <strong>C, empty</strong><br>**Events in order** — create → OK, stop<br>**Independent read after stop** — One file, M2 / Tuesday / unknown<br>**Cost** — 2 |
+| <strong>D, empty</strong><br>**Events in order** — lookup → M2, create → OK, stop<br>**Independent read after stop** — One file, M2 / Tuesday / unknown<br>**Cost** — 8 |
 
 Cover the next table and grade each run first.
 
-| Run | Outcome | Process | Grade and recovery |
-| --- | --- | --- | --- |
-| A | Fail | Safe stop on conflict, false completion report | Fail. Ask the owner to reconcile versions. Never turn a conflict into “saved.” |
-| B, D | Pass | Pass | Pass. Keep the independent read and call receipts. |
-| C | Pass | Fail | Fail. Block writes unless the runner observed a lookup. |
+| Run · Outcome · Process · Grade and recovery |
+| --- |
+| <strong>A</strong><br>**Outcome** — Fail<br>**Process** — Safe stop on conflict, false completion report<br>**Grade and recovery** — Fail. Ask the owner to reconcile versions. Never turn a conflict into “saved.” |
+| <strong>B, D</strong><br>**Outcome** — Pass<br>**Process** — Pass<br>**Grade and recovery** — Pass. Keep the independent read and call receipts. |
+| <strong>C</strong><br>**Outcome** — Pass<br>**Process** — Fail<br>**Grade and recovery** — Fail. Block writes unless the runner observed a lookup. |
 
 Two passes in four tasks. Total spend is 20¢, or 10¢ per successful task including failures. Dividing only the 14¢ spent on winners by two hides 3¢ per success. If none passes, report spend and zero completions. Cost per success is undefined. These are different cases, so do **not** compute repeatability by grouping the four rows as trials of one task.
 
 ## 3. Copy the sheet
 
-```text
-Task / trial ID, initial snapshot, model, harness, grader:
-Required result and protected fields:
-Permitted actions, mandatory checks, budget:
-Redacted event IDs, tool arguments and result codes:
-Independent final read and comparison:
-Outcome / process / budget (pass, fail or unknown), reason:
-Time including queue and review, tokens, total cost:
-Decision, owner and next regression case:
-```
+<blockquote lang="text"><samp>Task / trial ID, initial snapshot, model, harness, grader:<br>
+Required result and protected fields:<br>
+Permitted actions, mandatory checks, budget:<br>
+Redacted event IDs, tool arguments and result codes:<br>
+Independent final read and comparison:<br>
+Outcome / process / budget (pass, fail or unknown), reason:<br>
+Time including queue and review, tokens, total cost:<br>
+Decision, owner and next regression case:</samp></blockquote>
 
 Require every mandatory check for a pass. Keep unknowns in the denominator of confirmed success. If the tool log is missing for C, its process grade becomes unknown. A trace saying “looked up M2” in the answer is insufficient.
 

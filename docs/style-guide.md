@@ -17,40 +17,39 @@
 
 One visual system, so a page added in six months still looks like it belongs.
 
-| | |
+| <img src="../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Time | About 10 minutes |
-| You need | [Contributing](../CONTRIBUTING.md) |
+| <img src="../assets/native/time.svg" width="17" alt=""> Time | About 10 minutes |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | [Contributing](../CONTRIBUTING.md) |
 
 ## Name and mark
 
 The name in prose is `agentsphere`, one word. The wordmark is `Agentsphere`: `Agent` in navy on a light page and white on a dark page, `sphere` in orange. The mark is the owner's artwork: a white robot head, dark visor, orange eyes, an orange antenna, and circuit traces, on an orange disc. Light pages use the navy crescent. Dark pages use the white crescent, and `sphere` keeps its orange glow. The files are that artwork, cropped, with the page color removed. Do not redraw them.
 
-| File | Role |
-| --- | --- |
-| [logo-dark.png](../assets/logo-dark.png), [logo-light.png](../assets/logo-light.png) | App-icon mark, 640×640. Transparent outside the disc |
-| [banner-dark.png](../assets/banner-dark.png), [banner-light.png](../assets/banner-light.png) | Masthead. Light is 1600×542, dark is 1600×546. Transparent |
-| [social-preview.png](../assets/social-preview.png) | Share image, 1280×640. Dark page color, the mark, and the four levels |
-| [badges/](../assets/badges/README.md) | README pills, and the four level marks: Explorer, Builder, Operator, Power user |
-| [assets/sections/](../assets/sections/README.md) | Section openers, 1660×376. The mark on the right is the same circle. Light and dark pair |
-| [assets/diagrams/](../assets/diagrams/README.md) | Architecture figures, 830 wide. Light and dark pair |
+| File · Role |
+| --- |
+| <strong>[logo-dark.png](../assets/logo-dark.png), [logo-light.png](../assets/logo-light.png)</strong><br>App-icon mark, 640×640. Transparent outside the disc |
+| <strong>[banner-dark.png](../assets/banner-dark.png), [banner-light.png](../assets/banner-light.png)</strong><br>Masthead. Light is 1600×542, dark is 1600×546. Transparent |
+| <strong>[social-preview.png](../assets/social-preview.png)</strong><br>Share image, 1280×640. Dark page color, the mark, and the four levels |
+| <strong>[badges/](../assets/badges/README.md)</strong><br>README pills, and the four level marks: Explorer, Builder, Operator, Power user |
+| <strong>[assets/sections/](../assets/sections/README.md)</strong><br>Section openers, 1660×376. The mark on the right is the same circle. Light and dark pair |
+| <strong>[assets/diagrams/](../assets/diagrams/README.md)</strong><br>Architecture figures, 830 wide. Light and dark pair |
 
 The README chooses the light or dark masthead with a `<picture>` element and `prefers-color-scheme`. The accessible name of the image is `Agentsphere. AI agents repository.` The icon is transparent outside the disc. The tagline `AI AGENTS REPOSITORY` sits between two thin orange rules.
 
 ## Palette
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| Navy | `#10243F` | Crescent, visor, structure, light-theme dots |
-| Orange | `#F5A31A` | Disc, antenna, eyes, wordmark, rules |
-| Deep orange | `#C96E00` | Second accent on a light figure |
-| Cream | `#FFE0B0` | Second accent on a dark figure |
-| Ink | `#1F2328` | Primary text on the light figure |
-| Graphite | `#424A53` | Secondary text on the light figure |
-| Paper text | `#E6EDF3` | Primary text on the dark figure |
-| Mist | `#C9D1D9` | Secondary text on the dark figure |
-| Hairline | `#D0D7DE` / `#30363D` | Rules on light / dark figures |
+| Token · Hex · Role |
+| --- |
+| <strong>Navy</strong><br>**Hex** — `#10243F`<br>**Role** — Crescent, visor, structure, light-theme dots |
+| <strong>Orange</strong><br>**Hex** — `#F5A31A`<br>**Role** — Disc, antenna, eyes, wordmark, rules |
+| <strong>Deep orange</strong><br>**Hex** — `#C96E00`<br>**Role** — Second accent on a light figure |
+| <strong>Cream</strong><br>**Hex** — `#FFE0B0`<br>**Role** — Second accent on a dark figure |
+| <strong>Ink</strong><br>**Hex** — `#1F2328`<br>**Role** — Primary text on the light figure |
+| <strong>Graphite</strong><br>**Hex** — `#424A53`<br>**Role** — Secondary text on the light figure |
+| <strong>Paper text</strong><br>**Hex** — `#E6EDF3`<br>**Role** — Primary text on the dark figure |
+| <strong>Mist</strong><br>**Hex** — `#C9D1D9`<br>**Role** — Secondary text on the dark figure |
+| <strong>Hairline</strong><br>**Hex** — `#D0D7DE` / `#30363D`<br>**Role** — Rules on light / dark figures |
 
 The masthead, section openers, and diagrams have a transparent background. GitHub’s page shows through: `#ffffff` in light theme, `#0d1117` in dark theme. Do not paint a dark panel behind the type. Orange is for marks, dots, and the word `sphere`, not for a paragraph on white. Each figure ships two files, and the page chooses with `<picture>`.
 
@@ -65,19 +64,17 @@ Every architecture SVG shares:
 - A transparent canvas. No full-bleed rectangle
 - A light file (`-light.svg`) and a dark file (`-dark.svg`)
 
-Architecture figures are drawn twice: an SVG pair and a Mermaid block on the same page. Three overview figures are SVG only, because they are maps rather than a second copy of a lesson: [harness-hero-light.svg](../assets/diagrams/harness-hero-light.svg), [journey-map-light.svg](../assets/diagrams/journey-map-light.svg), and [landscape-light.svg](../assets/diagrams/landscape-light.svg). Pairs live in the [diagram atlas](diagrams.md). If you change the words in a paired SVG, change the Mermaid block on the same day.
+Architecture lessons use a source SVG pair and an editable Mermaid file under `assets/flows/`. Three overview figures are SVG only, because they are maps rather than a second copy of a lesson: [harness-hero-light.svg](../assets/diagrams/harness-hero-light.svg), [journey-map-light.svg](../assets/diagrams/journey-map-light.svg), and [landscape-light.svg](../assets/diagrams/landscape-light.svg). Pairs live in the [diagram atlas](diagrams.md). Keep the SVG labels and flow source in agreement.
 
 ## Responsive layouts
 
-Keep the Markdown table as the source. The initial two-column block with blank headings and a first row called `Path` becomes a lesson summary. Give comparison tables short, meaningful headings. On a narrow screen each row becomes a labeled record, so the first cell should identify the subject.
+Start a lesson summary with the icon and `Path` in the first cell. Copy the pattern from [Explorer](../paths/explorer/README.md). Keep short two-column tables. For wider comparisons use one column with headings separated by ` · `. Start a record with `<strong>` around its subject. Separate fields with `<br>`. For three or more fields repeat each subsequent label in bold followed by ` — ` and its value. GitHub wraps these records, and Pages rebuilds the table for wider columns.
 
-For a flowchart, add a Mermaid comment for each route or group. The website uses the node labels, the order in the comment and the icons bundled with Material. GitHub ignores the comments. A route connects consecutive steps. A group shows choices or parallel workers without implying an order.
+For a flowchart, add a Mermaid comment for each route or group. The website uses the node labels, the order in the comment and the icons bundled with Material. The same layout generates the two image widths for GitHub. A route connects consecutive steps. A group shows choices or parallel workers without implying an order.
 
-```text
-flowchart LR
-  Read["Read the note"] --> Check["Check the source"]
-  %% route Review | Read/notebook-outline Check/file-check-outline | Stop if the source is missing.
-```
+<blockquote lang="text"><samp>flowchart LR<br>
+&nbsp;&nbsp;Read["Read the note"] --&gt; Check["Check the source"]<br>
+&nbsp;&nbsp;%% route Review | Read/notebook-outline Check/file-check-outline | Stop if the source is missing.</samp></blockquote>
 
 Include every node. Use `@NodeId` in the title to reuse a parent label. Describe any loop or condition that a linear route cannot show. Keep a new overview's label and caption pairs in the SVG and assign their icons in `hooks/visuals.py`. Check narrow and wide reading columns in both themes.
 
@@ -95,16 +92,16 @@ Include every node. Use `@NodeId` in the title to reuse a parent label. Describe
 
 Callouts use GitHub alerts:
 
-```markdown
-> [!NOTE]
-> **Per post.** …
+[Open style-guide.md to copy the source](../assets/examples/style-guide.md.txt)
 
-> [!TIP]
-> **Established.** …
-
-> [!WARNING]
-> **Check this before you route traffic or install it.** …
-```
+<blockquote lang="markdown"><samp>&gt; [!NOTE]<br>
+&gt; **Per post.** …<br>
+<br>
+&gt; [!TIP]<br>
+&gt; **Established.** …<br>
+<br>
+&gt; [!WARNING]<br>
+&gt; **Check this before you route traffic or install it.** …</samp></blockquote>
 
 ## Voice
 
@@ -112,7 +109,7 @@ Plain sentences. Define a term the first time a page uses it, even if the glossa
 
 ## GitHub rendering
 
-- Mermaid fences are not indented.
+- Keep Mermaid flow sources in `assets/flows/`. Run `python -m hooks.artwork` to refresh the repository images.
 - Node labels with `/`, `:`, or `()` are quoted.
 - SVG uses presentation attributes, system sans-serif, and no scripts, external images, or `foreignObject`.
 - Diagram and masthead text is at least 16px inside an 830-wide viewBox. Raster a new figure at 830px wide on white and on `#0d1117` before you call it done.

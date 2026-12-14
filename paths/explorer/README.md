@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/explorer-route-dark.svg">
+  <source media="(max-width: 760px)" srcset="../../assets/native/explorer-route-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/explorer-route-wide.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/explorer-route-dark.svg">
     <img src="../../assets/diagrams/explorer-route-light.svg" alt="A chat turn gives a reply. An agent can choose another step or stop for review." width="100%">
   </picture>
 </p>
@@ -16,26 +18,20 @@
 
 You need a chat or agent app you already trust and about ten minutes. No code, extra accounts or private files. If you have no app, grade the two drafts below on paper first.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
 | --- | --- |
-| Path | Explorer |
-| Time | About 10 minutes |
-| You need | The two sample messages below |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 10 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The two sample messages below |
 
 ## What you will be able to do
 
 Choose a helper, delegate a small job and check a useful meeting note yourself.
 
-```mermaid
-flowchart LR
-  Chat["Chat turn"] --> Answer["One reply"]
-  Agent["Agent run"] --> Act["Choose a step"]
-  Act --> Check["Read the result"]
-  Check -->|Need more| Act
-  Check -->|Done or blocked| Stop["Stop for review"]
-  %% route Single turn | Chat/chat-outline Answer/message-reply-text-outline | The next move is yours.
-  %% route Feedback loop | Agent/robot-outline Act/source-branch Check/magnify Stop/account-check-outline | Need more? Choose another step. Done or blocked? Stop for review.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-explorer-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-explorer-wide.svg">
+  <img src="../../assets/native/flow-explorer-wide.svg" alt="Chat turn · One reply · Agent run · Choose a step · Read the result · Stop for review" width="100%">
+</picture>
 
 ## Which helper do you need?
 
@@ -47,19 +43,15 @@ For two short messages, a chat is enough. For a folder full of updates, look for
 
 Open a fresh conversation with outside tools and scheduled work turned off. Paste this invented invitation.
 
-```text
-Help me draft a one-line note about the planning meeting.
-Use only the messages I paste. Do not change a calendar or send anything.
-If the update is missing, ask for it before drafting.
-M1 — Planning meeting, Monday. Room 3. Update to follow.
-```
+<blockquote lang="text"><samp>Help me draft a one-line note about the planning meeting.<br>
+Use only the messages I paste. Do not change a calendar or send anything.<br>
+If the update is missing, ask for it before drafting.<br>
+M1 — Planning meeting, Monday. Room 3. Update to follow.</samp></blockquote>
 
 Wait. Did it ask for the update? A Monday reminder at this point would be premature. Now paste the correction.
 
-```text
-M2 — Replaces M1 completely. Planning meeting, Tuesday.
-Give me the day, room and message ID. Use "unknown" for missing details.
-```
+<blockquote lang="text"><samp>M2 — Replaces M1 completely. Planning meeting, Tuesday.<br>
+Give me the day, room and message ID. Use "unknown" for missing details.</samp></blockquote>
 
 Compare these two possible drafts with M2 yourself.
 

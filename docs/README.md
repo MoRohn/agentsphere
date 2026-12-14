@@ -83,13 +83,13 @@ Each card is a link. The pill is who that section is written for.
 </picture></a>
 </p>
 
-| Starting point | Suggested reading |
-| --- | --- |
-| Five minutes | The [harness picture](01-agent-patterns/harness-engineering.md): name the model, then one other part |
-| New here | [How to read a claim](how-to-read.md), [what is an agent](00-foundations/what-is-an-agent.md), then the harness |
-| Building | [Harness engineering](01-agent-patterns/harness-engineering.md), [wiki memory](01-agent-patterns/wiki-memory.md), and the [research playbook](09-playbooks/research-agent.md) |
-| Operating | [Harness engineering](01-agent-patterns/harness-engineering.md), [cloud and local](05-runtime-infra/cloud-and-local.md), and [security](07-security/index.md) |
-| Stuck | [Unstick a loop](09-playbooks/unstick-a-loop.md), then [score a run](09-playbooks/score-a-run.md) |
+| Starting point · Suggested reading |
+| --- |
+| <strong>Five minutes</strong><br>The [harness picture](01-agent-patterns/harness-engineering.md): name the model, then one other part |
+| <strong>New here</strong><br>[How to read a claim](how-to-read.md), [what is an agent](00-foundations/what-is-an-agent.md), then the harness |
+| <strong>Building</strong><br>[Harness engineering](01-agent-patterns/harness-engineering.md), [wiki memory](01-agent-patterns/wiki-memory.md), and the [research playbook](09-playbooks/research-agent.md) |
+| <strong>Operating</strong><br>[Harness engineering](01-agent-patterns/harness-engineering.md), [cloud and local](05-runtime-infra/cloud-and-local.md), and [security](07-security/index.md) |
+| <strong>Stuck</strong><br>[Unstick a loop](09-playbooks/unstick-a-loop.md), then [score a run](09-playbooks/score-a-run.md) |
 
 ## Sections
 
@@ -166,15 +166,15 @@ Compare execution, access, approval, billing and background work across five doc
 
 ## Reference
 
-| Page | Use it for |
-| --- | --- |
-| [Learning paths](learning-paths.md) | A sequence and a readiness check |
-| [Glossary](glossary.md) | A term in one or two sentences |
-| [How to read](how-to-read.md) | The three claim labels |
-| [Community](community.md) | The account list from [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807) |
-| [Diagram atlas](diagrams.md) | Every SVG and its Mermaid twin |
-| [Style guide](style-guide.md) | Palette, page anatomy, GitHub rendering |
-| [Evidence and sources](references.md) | [Evidence record](references.md#evidence-record), limitations and source links |
+| Page · Use it for |
+| --- |
+| <strong>[Learning paths](learning-paths.md)</strong><br>A sequence and a readiness check |
+| <strong>[Glossary](glossary.md)</strong><br>A term in one or two sentences |
+| <strong>[How to read](how-to-read.md)</strong><br>The three claim labels |
+| <strong>[Community](community.md)</strong><br>The account list from [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807) |
+| <strong>[Diagram atlas](diagrams.md)</strong><br>Every SVG and its Mermaid twin |
+| <strong>[Style guide](style-guide.md)</strong><br>Palette, page anatomy, GitHub rendering |
+| <strong>[Evidence and sources](references.md)</strong><br>[Evidence record](references.md#evidence-record), limitations and source links |
 
 ---
 

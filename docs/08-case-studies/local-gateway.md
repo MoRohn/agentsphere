@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/gateway-routing-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/gateway-routing-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/gateway-routing-dark.svg">
   <img src="../../assets/diagrams/gateway-routing-light.svg" alt="Gateway routing diagram" width="100%">
 </picture>
@@ -17,12 +19,11 @@
 
 OmniRoute, as one post describes it: a local OpenAI-compatible router in front of a large pool of providers.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Source | [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) |
-| Posted | 2026-10-08, @Bober_smart |
-| Concept | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) |
+| <img src="../../assets/native/source.svg" width="17" alt=""> Source | [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850) |
+| <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-08, @Bober_smart |
+| <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) |
 
 ## The situation
 

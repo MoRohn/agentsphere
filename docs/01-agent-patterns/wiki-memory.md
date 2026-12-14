@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/wiki-memory-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/wiki-memory-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/wiki-memory-dark.svg">
   <img src="../../assets/diagrams/wiki-memory-light.svg" alt="Wiki memory: raw sources on the left, maintained pages on the right, and a loop that writes answers back." width="100%">
 </picture>
@@ -19,11 +21,10 @@ Make the agent write something worth remembering. The next question searches tha
 
 A single notes file is enough to feel this. The [Builder guide](../../paths/builder/README.md) stops there on purpose. This page grows that file into raw sources, wiki pages, and rules, so a later run can search what you already decided.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
 | --- | --- |
-| Path | Builder |
-| Time | About 25 minutes |
-| You need | [ReAct and plan-and-execute](react-and-plan-execute.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 25 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [ReAct and plan-and-execute](react-and-plan-execute.md) |
 
 ## What you will be able to do
 
@@ -53,11 +54,11 @@ The post's architecture, in its own words, is three pieces: `raw/` as the source
 
 ## Three pieces
 
-| Piece | Job | Rule |
-| --- | --- | --- |
-| **raw/** | Evidence, kept as it arrived | Append. Do not quietly rewrite. |
-| **wiki/** | Pages a later run can open, link, and correct | Every non-obvious claim points at a raw source. |
-| **schema** | The rules of the edit | Written down, short enough to follow when you are tired |
+| Piece · Job · Rule |
+| --- |
+| <strong>**raw/**</strong><br>**Job** — Evidence, kept as it arrived<br>**Rule** — Append. Do not quietly rewrite. |
+| <strong>**wiki/**</strong><br>**Job** — Pages a later run can open, link, and correct<br>**Rule** — Every non-obvious claim points at a raw source. |
+| <strong>**schema**</strong><br>**Job** — The rules of the edit<br>**Rule** — Written down, short enough to follow when you are tired |
 
 A page in the wiki is allowed to hold:
 
@@ -68,20 +69,11 @@ A page in the wiki is allowed to hold:
 
 ## The loop
 
-```mermaid
-flowchart TD
-  Q["Question arrives"] --> S["Search the wiki first"]
-  S --> G{"Missing or stale?"}
-  G -->|No| A["Answer from the pages"]
-  G -->|Yes| R["Read raw sources"]
-  R --> W["Write the answer back"]
-  W --> K["Link, note gaps, fix stale claims"]
-  K --> A
-  A --> N["Next run checks the revision"]
-  %% route Check the page | Q/help-circle-outline S/magnify G/file-question-outline | If the page is current, go straight to the answer.
-  %% route Missing or stale | R/book-open-outline W/pencil-outline K/link-variant |
-  %% route Finish and reuse | A/message-text-outline N/restore |
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-wiki-memory-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-wiki-memory-wide.svg">
+  <img src="../../assets/native/flow-wiki-memory-wide.svg" alt="Question arrives · Search the wiki first · Missing or stale? · Answer from the pages · Read raw sources · Write the answer back · Link, note gaps, fix stale claims · Next run checks the revision" width="100%">
+</picture>
 
 The SVG at the top of this page is the same loop, drawn with the two stores on either side.
 
@@ -91,23 +83,23 @@ The SVG at the top of this page is the same loop, drawn with the two stores on e
 
 The post argues that the wiki pattern is "bigger than just better RAG" (per post). The established distinction you can use without taking the slogan on faith:
 
-| | RAG | Wiki memory |
-| --- | --- | --- |
-| Unit | A retrieved passage | A page someone, or something, maintains |
-| When it is read | At question time | At question time, first |
-| What the run leaves | A transcript, plus whatever the index already held | An updated page |
-| Stale facts | Can persist until the index refreshes | Corrected in the page, with the new source |
-| Search | The product | One tool inside the product |
+| Compare · RAG · Wiki memory |
+| --- |
+| <strong>Unit</strong><br>**RAG** — A retrieved passage<br>**Wiki memory** — A page someone, or something, maintains |
+| <strong>When it is read</strong><br>**RAG** — At question time<br>**Wiki memory** — At question time, first |
+| <strong>What the run leaves</strong><br>**RAG** — A transcript, plus whatever the index already held<br>**Wiki memory** — An updated page |
+| <strong>Stale facts</strong><br>**RAG** — Can persist until the index refreshes<br>**Wiki memory** — Corrected in the page, with the new source |
+| <strong>Search</strong><br>**RAG** — The product<br>**Wiki memory** — One tool inside the product |
 
 Use retrieval to find the passage. Use the wiki so you do not have to rediscover the conclusion. The [research-agent playbook](../09-playbooks/research-agent.md) turns this table into folders and rules.
 
 ## How agentsphere follows it
 
-| Karpathy-style piece, per the post | This repository |
-| --- | --- |
-| raw/ | The original post, linked from the page and listed in [references](../references.md) |
-| wiki/ | [`docs/`](../README.md) |
-| schema | [CONTRIBUTING](../../CONTRIBUTING.md) |
+| Karpathy-style piece, per the post · This repository |
+| --- |
+| <strong>raw/</strong><br>The original post, linked from the page and listed in [references](../references.md) |
+| <strong>wiki/</strong><br>[`docs/`](../README.md) |
+| <strong>schema</strong><br>[CONTRIBUTING](../../CONTRIBUTING.md) |
 
 The picture of that flow is [knowledge-flow-light.svg](../../assets/diagrams/knowledge-flow-light.svg), with a dark twin beside it. The four kinds of memory, retrieval, reflection, and compaction are [how agents remember](how-agents-remember.md). In the harness frame, this wiki is the state and artifact store, and the decision of what to load is the context manager: [harness engineering](harness-engineering.md). Saving a source without updating a page is the forgetful loop, wearing a git commit.
 
@@ -127,24 +119,24 @@ If you cannot fill the claim table, you are still in the chat.
 
 This is the shape, filled for a question the guide already answers. Copy the headings, not the conclusion, when the question is yours.
 
-```markdown
-# Does the OmniRoute post name a repository?
+[Open wiki-memory.md to copy the source](../../assets/examples/wiki-memory.md.txt)
 
-## Answer
-Not on this page. The post's project link is shortened. This page does not guess the destination.
-
-## Claims
-| Claim | Status | Source |
-| --- | --- | --- |
-| OmniRoute is described as a local gateway that pools provider limits | per post | https://x.com/Bober_smart/status/2108293657552117850 |
-| A confirmed git URL was in the post | gap | the same post; the project link is shortened |
-
-## Gaps
-The repository URL. Do not replace this heading with a search result that merely shares the name.
-
-## See also
-Gateways and routing.
-```
+<blockquote lang="markdown"><samp># Does the OmniRoute post name a repository?<br>
+<br>
+## Answer<br>
+Not on this page. The post's project link is shortened. This page does not guess the destination.<br>
+<br>
+## Claims<br>
+| Claim | Status | Source |<br>
+| --- | --- | --- |<br>
+| OmniRoute is described as a local gateway that pools provider limits | per post | https://x.com/Bober_smart/status/2108293657552117850 |<br>
+| A confirmed git URL was in the post | gap | the same post; the project link is shortened |<br>
+<br>
+## Gaps<br>
+The repository URL. Do not replace this heading with a search result that merely shares the name.<br>
+<br>
+## See also<br>
+Gateways and routing.</samp></blockquote>
 
 A stranger can answer the question from the page. For this historical question the next run can reuse the dated finding. For a current repository URL, reopen the primary source. See [correction and retention](how-agents-remember.md#decide-what-to-keep).
 

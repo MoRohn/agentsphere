@@ -17,18 +17,17 @@
 
 Two separate choices: whose computer the agent runs on, and how large the model is. Your laptop can call a model in the cloud. A cloud computer can keep working after you close the lid. The pages here are how to choose.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
 | --- | --- |
-| Path | Operator |
-| Time | About 40 minutes |
-| You need | [What is an agent](../00-foundations/what-is-an-agent.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 40 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [What is an agent](../00-foundations/what-is-an-agent.md) |
 
 ## Pages
 
-| Page | You leave able to |
-| --- | --- |
-| [Cloud and local](cloud-and-local.md) | Place a task, and hear one operator's argument without treating it as a law |
-| [Efficient inference](efficient-inference.md) | Read bitnet.cpp and LittleBit with the paper and the post in separate columns |
+| Page · You leave able to |
+| --- |
+| <strong>[Cloud and local](cloud-and-local.md)</strong><br>Place a task, and hear one operator's argument without treating it as a law |
+| <strong>[Efficient inference](efficient-inference.md)</strong><br>Read bitnet.cpp and LittleBit with the paper and the post in separate columns |
 
 ## Practice
 

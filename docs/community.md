@@ -23,35 +23,34 @@
 
 A map of accounts from one post. Useful as a reading list, thin as a method.
 
-| | |
+| <img src="../assets/native/path.svg" width="17" alt=""> Path | Optional, any path |
 | --- | --- |
-| Path | Optional, any path |
-| Time | About 5 minutes |
-| You need | Nothing |
-| Source | [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807), 2026-10-10 |
+| <img src="../assets/native/time.svg" width="17" alt=""> Time | About 5 minutes |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/source.svg" width="17" alt=""> Source | [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807), 2026-10-10 |
 
 > [!NOTE]
 > **Per post.** The labels below ("LLMs king," "vibecode king," and the rest) are the poster's nicknames, not a ranking by this guide. Handles are linked to X profiles. This page does not verify bios, projects, or influence.
 
 [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807) posted fifteen accounts and said to follow them and learn.
 
-| Handle | The post's label |
-| --- | --- |
-| [@karpathy](https://x.com/karpathy) | LLMs |
-| [@steipete](https://x.com/steipete) | Built OpenClaw (the post's words) |
-| [@gregisenberg](https://x.com/gregisenberg) | Startup ideas |
-| [@rileybrown](https://x.com/rileybrown) | Vibecode |
-| [@jackfriks](https://x.com/jackfriks) | Solo apps |
-| [@levelsio](https://x.com/levelsio) | Startups |
-| [@marclou](https://x.com/marclou) | Startups |
-| [@EXM7777](https://x.com/EXM7777) | AI ops and systems |
-| [@eptwts](https://x.com/eptwts) | AI money, in the post's phrase |
-| [@ai_explorer25](https://x.com/ai_explorer25) | The poster's own account |
-| [@godofprompt](https://x.com/godofprompt) | Prompts |
-| [@vasuman](https://x.com/vasuman) | AI agents |
-| [@AmirMushich](https://x.com/AmirMushich) | AI ads |
-| [@0xROAS](https://x.com/0xROAS) | AI UGC |
-| [@egeberkina](https://x.com/egeberkina) | AI images |
+| Handle · The post's label |
+| --- |
+| <strong>[@karpathy](https://x.com/karpathy)</strong><br>LLMs |
+| <strong>[@steipete](https://x.com/steipete)</strong><br>Built OpenClaw (the post's words) |
+| <strong>[@gregisenberg](https://x.com/gregisenberg)</strong><br>Startup ideas |
+| <strong>[@rileybrown](https://x.com/rileybrown)</strong><br>Vibecode |
+| <strong>[@jackfriks](https://x.com/jackfriks)</strong><br>Solo apps |
+| <strong>[@levelsio](https://x.com/levelsio)</strong><br>Startups |
+| <strong>[@marclou](https://x.com/marclou)</strong><br>Startups |
+| <strong>[@EXM7777](https://x.com/EXM7777)</strong><br>AI ops and systems |
+| <strong>[@eptwts](https://x.com/eptwts)</strong><br>AI money, in the post's phrase |
+| <strong>[@ai_explorer25](https://x.com/ai_explorer25)</strong><br>The poster's own account |
+| <strong>[@godofprompt](https://x.com/godofprompt)</strong><br>Prompts |
+| <strong>[@vasuman](https://x.com/vasuman)</strong><br>AI agents |
+| <strong>[@AmirMushich](https://x.com/AmirMushich)</strong><br>AI ads |
+| <strong>[@0xROAS](https://x.com/0xROAS)</strong><br>AI UGC |
+| <strong>[@egeberkina](https://x.com/egeberkina)</strong><br>AI images |
 
 ## How to use a list like this
 

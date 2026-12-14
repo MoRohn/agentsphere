@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 171" width="740" height="171" role="img">
+<title>From request to verified note</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+<rect class="frame" x="1" y="1" width="738" height="169" rx="15"/>
+<text class="ink" x="18" y="30" font-size="18" font-weight="700" text-anchor="start">From request to verified note</text>
+<text class="ink" x="85.2" y="114" font-size="16" font-weight="700" text-anchor="middle">Loop</text>
+<circle cx="85.2" cy="68" r="22" class="start"/>
+<g class="accent" transform="translate(73.2 56) scale(1)"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.8.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26"/></g>
+<path class="wire" d="M113.2 68H199.6m-5 -5l5 5 -5 5"/>
+<text class="ink" x="227.6" y="114" font-size="16" font-weight="700" text-anchor="middle">Read update</text>
+<circle cx="227.6" cy="68" r="22" class="step"/>
+<g class="ink" transform="translate(215.6 56) scale(1)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7c-.41-.25-.8-.56-1.14-.9-.33-.33-.61-.7-.86-1.1H6V4h7v5h5v1.18c.71.16 1.39.43 2 .82V8zm6.31 16.9c1.33-2.11.69-4.9-1.4-6.22-2.11-1.33-4.91-.68-6.22 1.4-1.34 2.11-.69 4.89 1.4 6.22 1.46.93 3.32.93 4.79.02L22 23.39 23.39 22zm-3.81.1a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5"/></g>
+<path class="wire" d="M255.6 68H342m-5 -5l5 5 -5 5"/>
+<text class="ink" x="370" y="114" font-size="16" font-weight="700" text-anchor="middle">Inspect note</text>
+<circle cx="370" cy="68" r="22" class="step"/>
+<g class="ink" transform="translate(358 56) scale(1)"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></g>
+<path class="wire" d="M398 68H484.4m-5 -5l5 5 -5 5"/>
+<text class="ink" x="512.4" y="114" font-size="16" font-weight="700" text-anchor="middle">Apply saved</text>
+<text class="ink" x="512.4" y="136" font-size="16" font-weight="700" text-anchor="middle">rule</text>
+<circle cx="512.4" cy="68" r="22" class="step"/>
+<g class="ink" transform="translate(500.4 56) scale(1)"><path d="M21 4H3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2M3 19V6h8v13zm18 0h-8V6h8zm-7-9.5h6V11h-6zm0 2.5h6v1.5h-6zm0 2.5h6V16h-6z"/></g>
+<path class="wire" d="M540.4 68H626.8m-5 -5l5 5 -5 5"/>
+<text class="ink" x="654.8" y="114" font-size="16" font-weight="700" text-anchor="middle">Verify and read</text>
+<text class="ink" x="654.8" y="136" font-size="16" font-weight="700" text-anchor="middle">back</text>
+<circle cx="654.8" cy="68" r="22" class="finish"/>
+<g class="end" transform="translate(642.8 56) scale(1)"><path d="m23.5 17-5 5-3.5-3.5 1.5-1.5 2 2 3.5-3.5zm-10.41 3H6V4h7v5h5v4.09c.33-.05.66-.09 1-.09s.67.04 1 .09V8l-6-6H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h7.81c-.35-.61-.6-1.28-.72-2"/></g>
+</svg>

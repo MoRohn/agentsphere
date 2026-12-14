@@ -1,0 +1,10 @@
+flowchart TB
+  Q["Question and done-when"] --> N["Search notes"]
+  N --> A["Answer from the page"]
+  N --> G["Gap"]
+  G --> S["Read the source"]
+  S --> W["Write the page"]
+  W --> R["Reflect: keep, fix, or drop"]
+  R --> Q
+  %% route Answer from existing notes | Q/help-circle-outline N/magnify A/message-text-outline |
+  %% route When the search leaves a gap | G/file-question-outline S/book-open-outline W/pencil-outline R/lightbulb-outline | Take the reviewed notes into the next question.

@@ -15,12 +15,12 @@ agentsphere grows when a page gets clearer, a citation gets tighter, or a missin
 
 The shape of a good edit is the memory pattern in [wiki memory](docs/01-agent-patterns/wiki-memory.md): search the guide first, then write the answer back into a page.
 
-| Path | Role | You may |
-| --- | --- | --- |
-| `docs/` | The guide | Add a page, correct a stale claim, add a link. |
-| `docs/references.md` | Influences | Add a post, article, or repository that a page actually cites. |
-| `assets/` | Diagrams and identity | Add or update a figure when the architecture changes. |
-| `CHANGELOG.md` | History of the guide | Add an entry when a batch of pages ships. |
+| Path · Role · You may |
+| --- |
+| <strong>`docs/`</strong><br>**Role** — The guide<br>**You may** — Add a page, correct a stale claim, add a link. |
+| <strong>`docs/references.md`</strong><br>**Role** — Influences<br>**You may** — Add a post, article, or repository that a page actually cites. |
+| <strong>`assets/`</strong><br>**Role** — Diagrams and identity<br>**You may** — Add or update a figure when the architecture changes. |
+| <strong>`CHANGELOG.md`</strong><br>**Role** — History of the guide<br>**You may** — Add an entry when a batch of pages ships. |
 
 ## Principles
 
@@ -30,7 +30,7 @@ The shape of a good edit is the memory pattern in [wiki memory](docs/01-agent-pa
 4. **One idea, one home.** Prefer updating an existing page to opening a near-duplicate. A case study may retell a source, and it should link to the concept page rather than fork the explanation.
 5. **Search the guide first.** Before you add a page, look in [the map](docs/README.md), the [glossary](docs/glossary.md), and the [references](docs/references.md).
 6. **Security stays high level.** Name threats, review gates, and supply-chain checks. Do not add exploit procedures, payloads, or steps for abusing provider quotas.
-7. **Keep the visual system.** New figures follow [the style guide](docs/style-guide.md): an 830-wide viewBox, transparent background, a light file and a dark file, titles at 36px and labels at 16px or larger. Pages choose the file with `<picture>` and `prefers-color-scheme`. Diagrams that explain an architecture also have a Mermaid block. The harness hero, the journey map, and the landscape stay SVG only. Both kinds must render on GitHub. Put a level badge on the page for every path it belongs to.
+7. **Keep the visual system.** New figures follow [the style guide](docs/style-guide.md): an 830-wide viewBox, transparent background, a light file and a dark file, titles at 36px and labels at 16px or larger. Pages choose the file with `<picture>` and `prefers-color-scheme`. Architecture lessons also have a Mermaid source file. The harness hero, the journey map, and the landscape stay SVG only. Both kinds must render on GitHub. Put a level badge on the page for every path it belongs to.
 8. **Leave the next reader smarter.** Update the references list if you cited something new, the learning path if the sequence changed, the glossary if you introduced a term, and the changelog.
 
 ## Preview the website
@@ -41,12 +41,10 @@ Pages has to use the Actions workflow in `.github/workflows/pages.yml`. A Jekyll
 
 From the repository root, with Python 3.11 or newer:
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-mkdocs serve
-```
+<blockquote lang="bash"><samp>python -m venv .venv<br>
+source .venv/bin/activate<br>
+pip install -r requirements.txt<br>
+mkdocs serve</samp></blockquote>
 
 On Windows, activate with `.venv\Scripts\activate`.
 
@@ -54,10 +52,8 @@ Open the URL the command prints, usually http://127.0.0.1:8000. Use the light an
 
 Before opening a pull request, run both checks from the root.
 
-```bash
-python -m unittest discover -s tests -v
-mkdocs build --strict
-```
+<blockquote lang="bash"><samp>python -m unittest discover -s tests -v<br>
+mkdocs build --strict</samp></blockquote>
 
 The tests extract the examples from the published Markdown and run the offline path in temporary folders. They check the Power user comparison and diagram pairs too. The optional SDK paths require separate verification. A strict build checks Markdown navigation and anchors plus media through the build hook. Also inspect rendered HTML links, external destinations and Mermaid output. Neither command demonstrates deployment.
 
@@ -65,14 +61,10 @@ The tests extract the examples from the published Markdown and run the offline p
 
 For a full layout check, run the following after building the site. This optional browser test uses a local Chrome installation and Node.js 22 or newer. Keep the server running in a separate terminal.
 
-```bash
-python -m http.server 8172 --directory site --bind 127.0.0.1
-```
+<blockquote lang="bash"><samp>python -m http.server 8172 --directory site --bind 127.0.0.1</samp></blockquote>
 
-```bash
-npm install --prefix .cache --no-save playwright-core@1.66.0
-NODE_PATH=.cache/node_modules node tests/layout.cjs
-```
+<blockquote lang="bash"><samp>npm install --prefix .cache --no-save playwright-core@1.66.0<br>
+NODE_PATH=.cache/node_modules node tests/layout.cjs</samp></blockquote>
 
 Pass a published site URL ending in `/` as the first argument to check that deployment against the local page inventory. The test opens disclosures and measures the article, nested tables, code and diagrams at multiple widths. Also inspect the reading order, arrows, label contrast and stopping rules visually.
 
@@ -93,67 +85,67 @@ Pass a published site URL ending in `/` as the first argument to check that depl
    - **Appendix** account lists and link dumps without a method in [community](docs/community.md) or a short case-study note, and say why they are thin.
 2. On the concept page, write the idea in the guide's voice. Put figures from a post in a claim table. Link the post. If you checked a paper or an official repo, link that too and say what it supports.
 3. If the source is not already listed, add a row to [Evidence and sources](docs/references.md), including every page that cites it.
-4. If the change affects an architecture the guide draws, update the SVG and the Mermaid block together. See the [diagram atlas](docs/diagrams.md).
+4. If the change affects an architecture the guide draws, update the SVG and the Mermaid source together. See the [diagram atlas](docs/diagrams.md).
 5. Add a case-study page only when the story is useful on its own. Otherwise a section in an existing case study is enough.
 6. Update [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, then move that text into a version section when a batch ships.
-7. Check the SVG and Mermaid drawing on GitHub. With `mkdocs serve`, check that the illustrated routes and labeled tables reflow in both themes. Confirm every new relative link resolves. `mkdocs build --strict` is the check for the website.
+7. Check the generated figures on GitHub. With `mkdocs serve`, check that the illustrated routes and labeled tables reflow in both themes. Confirm every new relative link resolves. `mkdocs build --strict` is the check for the website.
 
 ## Page template
 
 Copy this shape. It is what makes the guide feel like one book.
 
-```markdown
-<p align="center">
-  <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../assets/sections/0N-name-dark.png">
-  <img src="../../assets/sections/0N-name-light.png" alt="Section title" width="100%">
-</picture>
-</p>
+[Open contributing.md to copy the source](assets/examples/contributing.md.txt)
 
-<p>
-  <a href="../../paths/explorer/README.md"><img src="../../assets/badges/level-explorer.svg" alt="Explorer" height="28"></a>
-</p>
-
-# Page title
-
-One sentence a newcomer can repeat.
-
-| | |
-| --- | --- |
-| Path | Explorer, Builder, Operator, or Power user |
-| Time | About N minutes |
-| You need | The previous page, or "nothing" |
-
-## What you will be able to do
-
-- Outcome, in the reader's hands
-
-## Body
-
-Teach the idea. Use a table for claims.
-
-> [!NOTE]
-> **Per post.** What was claimed, who said it, and the URL.
-
-## Check yourself
-
-1. A question the page answers.
-2. A question that should send the reader back to a source.
-3. A question about what this guide refuses to invent.
-
-## Sources
-
-- [@author](url) — date. One line on what was taken from it.
-
-## Continue
-
-- Previous: …
-- Next: …
-
----
-
-[Map](../README.md) | [Paths](../learning-paths.md) | [Glossary](../glossary.md) | [References](../references.md)
-```
+<blockquote lang="markdown"><samp>&lt;p align="center"&gt;<br>
+&nbsp;&nbsp;&lt;picture&gt;<br>
+&nbsp;&nbsp;&lt;source media="(prefers-color-scheme: dark)" srcset="../../assets/sections/0N-name-dark.png"&gt;<br>
+&nbsp;&nbsp;&lt;img src="../../assets/sections/0N-name-light.png" alt="Section title" width="100%"&gt;<br>
+&lt;/picture&gt;<br>
+&lt;/p&gt;<br>
+<br>
+&lt;p&gt;<br>
+&nbsp;&nbsp;&lt;a href="../../paths/explorer/README.md"&gt;&lt;img src="../../assets/badges/level-explorer.svg" alt="Explorer" height="28"&gt;&lt;/a&gt;<br>
+&lt;/p&gt;<br>
+<br>
+# Page title<br>
+<br>
+One sentence a newcomer can repeat.<br>
+<br>
+| | |<br>
+| --- | --- |<br>
+| Path | Explorer, Builder, Operator, or Power user |<br>
+| Time | About N minutes |<br>
+| You need | The previous page, or "nothing" |<br>
+<br>
+## What you will be able to do<br>
+<br>
+- Outcome, in the reader's hands<br>
+<br>
+## Body<br>
+<br>
+Teach the idea. Use a table for claims.<br>
+<br>
+&gt; [!NOTE]<br>
+&gt; **Per post.** What was claimed, who said it, and the URL.<br>
+<br>
+## Check yourself<br>
+<br>
+1. A question the page answers.<br>
+2. A question that should send the reader back to a source.<br>
+3. A question about what this guide refuses to invent.<br>
+<br>
+## Sources<br>
+<br>
+- [@author](url) — date. One line on what was taken from it.<br>
+<br>
+## Continue<br>
+<br>
+- Previous: …<br>
+- Next: …<br>
+<br>
+---<br>
+<br>
+[Map](../README.md) | [Paths](../learning-paths.md) | [Glossary](../glossary.md) | [References](../references.md)</samp></blockquote>
 
 Section landing pages use the section SVG. Deep pages in the same section may reuse it or use the relevant diagram.
 
@@ -168,20 +160,21 @@ State the claim you mean. "The post reports a 6.17x speedup" is a different sent
 - SVG files are images. Wrap them in `<picture>`: a `source` for `(prefers-color-scheme: dark)` pointing at the `-dark.svg`, and an `img` fallback pointing at the `-light.svg`, with a real `alt` and `width="100%"`. The canvas is transparent. Do not put a dark panel behind the type.
 - Keep SVG self-contained: no scripts, no external fonts, no `foreignObject`. Use presentation attributes (`fill`, `stroke`, `font-family`) so a sanitizer that drops `<style>` still leaves a picture.
 - Use `Segoe UI, Helvetica, Arial, sans-serif` for diagram labels. Author at viewBox width 830. Titles are about 36px. Body labels are at least 16px, and 18px when the line is a gloss.
-- Mermaid blocks sit in a ` ```mermaid ` fence at the root of the page, not indented under a list. Use a `flowchart` and supply the [responsive layout comments](docs/style-guide.md#responsive-layouts) for Pages. Quote labels that contain parentheses, slashes, or colons. Do not use `end` as a node id.
-- After a diagram change, open the file on GitHub and look at it. A diagram that only renders locally is unfinished.
+- Edit the Mermaid file in `assets/flows/`. Use a `flowchart` and supply the [responsive layout comments](docs/style-guide.md#responsive-layouts) for Pages. Quote labels that contain parentheses, slashes, or colons. Do not use `end` as a node id.
+- Generate the repository pictures with `python -m hooks.artwork` and verify with `python -m hooks.artwork --check`. Commit the updated files in `assets/native/`. Check the light and dark views at phone and desktop widths on github.com.
+- For an example that needs wrapping, follow the `<blockquote>` and `<samp>` pattern in [Builder](paths/builder/README.md). Use `<br>` before each line break and `&amp;nbsp;` for leading spaces. Keep the linked file in `assets/examples/` identical to the example so readers can copy it with the correct indentation.
 
 ## Palette
 
-| Name | Hex | Use |
-| --- | --- | --- |
-| Deep space | `#0d1117` | GitHub dark page, showing through transparent art |
-| Paper | `#ffffff` | GitHub light page, showing through transparent art |
-| Navy | `#10243F` | Crescent, visor, structure |
-| Orange | `#F5A31A` | Disc, antenna, eyes, the word sphere |
-| Ink | `#1F2328` | Primary text on the light figure |
-| Graphite | `#424A53` | Secondary text on the light figure |
-| Paper text | `#E6EDF3` | Primary text on the dark figure |
-| Mist | `#C9D1D9` | Secondary text on the dark figure |
+| Name · Hex · Use |
+| --- |
+| <strong>Deep space</strong><br>**Hex** — `#0d1117`<br>**Use** — GitHub dark page, showing through transparent art |
+| <strong>Paper</strong><br>**Hex** — `#ffffff`<br>**Use** — GitHub light page, showing through transparent art |
+| <strong>Navy</strong><br>**Hex** — `#10243F`<br>**Use** — Crescent, visor, structure |
+| <strong>Orange</strong><br>**Hex** — `#F5A31A`<br>**Use** — Disc, antenna, eyes, the word sphere |
+| <strong>Ink</strong><br>**Hex** — `#1F2328`<br>**Use** — Primary text on the light figure |
+| <strong>Graphite</strong><br>**Hex** — `#424A53`<br>**Use** — Secondary text on the light figure |
+| <strong>Paper text</strong><br>**Hex** — `#E6EDF3`<br>**Use** — Primary text on the dark figure |
+| <strong>Mist</strong><br>**Hex** — `#C9D1D9`<br>**Use** — Secondary text on the dark figure |
 
 The wordmark is `Agentsphere`, one word. `Agent` is navy on light and white on dark. `sphere` is orange. The mark is the owner's robot on an orange disc: a navy crescent on light pages, a white crescent on dark pages, with the glow on `sphere` kept in the dark masthead. The masthead and the icon are those PNGs. Full notes: [style guide](docs/style-guide.md).

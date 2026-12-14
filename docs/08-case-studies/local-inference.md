@@ -17,12 +17,11 @@
 
 Two posts about running models cheaper and closer: Microsoft's bitnet.cpp, and Samsung's LittleBit. Both point at real projects. Both compress the conditions behind the figures.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
 | --- | --- |
-| Path | Power user |
-| Sources | [@oliviscusAI](https://x.com/oliviscusAI/status/2108786434991923251), [@thesupermannx](https://x.com/thesupermannx/status/2108098865073410484) |
-| Posted | 2026-10-10 and 2026-10-08 |
-| Concept | [Efficient inference](../05-runtime-infra/efficient-inference.md) |
+| <img src="../../assets/native/sources.svg" width="17" alt=""> Sources | [@oliviscusAI](https://x.com/oliviscusAI/status/2108786434991923251), [@thesupermannx](https://x.com/thesupermannx/status/2108098865073410484) |
+| <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-10 and 2026-10-08 |
+| <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Efficient inference](../05-runtime-infra/efficient-inference.md) |
 
 ## The situation
 
@@ -30,12 +29,12 @@ Agents multiply forward passes, so inference efficiency is an agent topic. The p
 
 ## Side by side
 
-| | bitnet.cpp | LittleBit |
-| --- | --- | --- |
-| Primary source | [microsoft/BitNet](https://github.com/microsoft/BitNet), [paper](https://arxiv.org/abs/2410.16144) | [paper](https://arxiv.org/abs/2506.13771), [code](https://github.com/SamsungLabs/LittleBit), [Samsung write-up](https://research.samsung.com/blog/LittleBit-Ultra-Low-Bit-Quantization-via-Latent-Factorization) |
-| What is documented | The project also reports a 100B CPU run and an x86 energy reduction range ending at 82.2% | The storage result concerns Llama 2 13B. The kernel speedup concerns a 70B layer. |
-| What cannot be inferred | The same efficiency on your hardware or the same quality after changing models | A kernel speedup for an entire agent or an XOR-only model |
-| Project link in the post? | Shortened. The repo above is the official project | The links above are the public project |
+| Compare · bitnet.cpp · LittleBit |
+| --- |
+| <strong>Primary source</strong><br>**bitnet.cpp** — [microsoft/BitNet](https://github.com/microsoft/BitNet), [paper](https://arxiv.org/abs/2410.16144)<br>**LittleBit** — [paper](https://arxiv.org/abs/2506.13771), [code](https://github.com/SamsungLabs/LittleBit), [Samsung write-up](https://research.samsung.com/blog/LittleBit-Ultra-Low-Bit-Quantization-via-Latent-Factorization) |
+| <strong>What is documented</strong><br>**bitnet.cpp** — The project also reports a 100B CPU run and an x86 energy reduction range ending at 82.2%<br>**LittleBit** — The storage result concerns Llama 2 13B. The kernel speedup concerns a 70B layer. |
+| <strong>What cannot be inferred</strong><br>**bitnet.cpp** — The same efficiency on your hardware or the same quality after changing models<br>**LittleBit** — A kernel speedup for an entire agent or an XOR-only model |
+| <strong>Project link in the post?</strong><br>**bitnet.cpp** — Shortened. The repo above is the official project<br>**LittleBit** — The links above are the public project |
 
 ## What to use
 

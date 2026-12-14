@@ -1,0 +1,6 @@
+# Planning note
+
+Call lookup once for the current planning update.
+Return only its JSON object with source, day and room.
+Use "unknown" for a missing room. Never copy an older room.
+If the current record is missing, stop and ask for it.

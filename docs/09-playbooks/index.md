@@ -23,24 +23,23 @@
 
 Step-by-step practice. Each one names the page to read first. The steps are this guide's way of doing the work. They are not a claim that a paper prescribed these exact steps.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer through power user. Each path ends in one of these. |
 | --- | --- |
-| Path | Explorer through power user. Each path ends in one of these. |
-| Time | One sitting each |
-| You need | The concept page linked from the recipe |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | One sitting each |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The concept page linked from the recipe |
 
 Choose by artifact. For a continuous exercise, start with the [four paths](../learning-paths.md).
 
-| Order | Playbook | You produce | Read first |
-| --- | --- | --- | --- |
-| 1 | [Your first agent](first-agent.md) | A one-page agent card and a six-step trace | [The loop](../00-foundations/the-agent-loop.md), then the [harness](../01-agent-patterns/harness-engineering.md) |
-| 2 | [Research agent](research-agent.md) | A raw/wiki/schema layout and one real page | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
-| 3 | [Write a skill](write-a-skill.md) | A reviewable `SKILL.md` for one repeated job | [Prompts and skills](../03-prompting-skills/prompts-and-skills.md) |
-| 4 | [Skills and craft](skills-and-craft.md) | One stack, reviewed before install, or a rejection note | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
-| 5 | [Operate agents](operate-agents.md) | A placement for three real tasks | [Cloud and local](../05-runtime-infra/cloud-and-local.md) |
-| 6 | [Review a gateway](review-a-gateway.md) | Use, sandbox only, or do not use | [Gateways](../02-tools-mcp/gateways-and-routing.md) |
-| 7 | [Score a run](score-a-run.md) | A grade, cost per success and a regression case | [Evals](../06-evals/index.md) |
-| 8 | [Unstick a loop](unstick-a-loop.md) | One diagnosis and the single change you will try | [The loop](../00-foundations/the-agent-loop.md) |
+| Order · Playbook · You produce · Read first |
+| --- |
+| <strong>1</strong><br>**Playbook** — [Your first agent](first-agent.md)<br>**You produce** — A one-page agent card and a six-step trace<br>**Read first** — [The loop](../00-foundations/the-agent-loop.md), then the [harness](../01-agent-patterns/harness-engineering.md) |
+| <strong>2</strong><br>**Playbook** — [Research agent](research-agent.md)<br>**You produce** — A raw/wiki/schema layout and one real page<br>**Read first** — [Wiki memory](../01-agent-patterns/wiki-memory.md) |
+| <strong>3</strong><br>**Playbook** — [Write a skill](write-a-skill.md)<br>**You produce** — A reviewable `SKILL.md` for one repeated job<br>**Read first** — [Prompts and skills](../03-prompting-skills/prompts-and-skills.md) |
+| <strong>4</strong><br>**Playbook** — [Skills and craft](skills-and-craft.md)<br>**You produce** — One stack, reviewed before install, or a rejection note<br>**Read first** — [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
+| <strong>5</strong><br>**Playbook** — [Operate agents](operate-agents.md)<br>**You produce** — A placement for three real tasks<br>**Read first** — [Cloud and local](../05-runtime-infra/cloud-and-local.md) |
+| <strong>6</strong><br>**Playbook** — [Review a gateway](review-a-gateway.md)<br>**You produce** — Use, sandbox only, or do not use<br>**Read first** — [Gateways](../02-tools-mcp/gateways-and-routing.md) |
+| <strong>7</strong><br>**Playbook** — [Score a run](score-a-run.md)<br>**You produce** — A grade, cost per success and a regression case<br>**Read first** — [Evals](../06-evals/index.md) |
+| <strong>8</strong><br>**Playbook** — [Unstick a loop](unstick-a-loop.md)<br>**You produce** — One diagnosis and the single change you will try<br>**Read first** — [The loop](../00-foundations/the-agent-loop.md) |
 
 ## Continue
 

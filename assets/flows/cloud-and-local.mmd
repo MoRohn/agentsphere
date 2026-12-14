@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph localRun [Local]
+    You["You"] --> IDE["IDE or terminal"]
+    IDE --> LocalAgent["Agent on the machine"]
+  end
+  subgraph cloudRun [Cloud]
+    Task["Task"] --> Remote["Remote environment"]
+    Remote --> Artifact["Branch, checks, review"]
+  end
+  %% route Local | You/account-outline IDE/console LocalAgent/robot-outline |
+  %% route Cloud | Task/clipboard-list-outline Remote/cloud-outline Artifact/source-branch |

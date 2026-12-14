@@ -19,34 +19,27 @@
 
 A hosted agent is a product you can open, instead of a project you build. The AI still only suggests the next step. The product decides what it can see, what it may change, what it keeps, and when it must ask you. This guide calls that surrounding system the harness.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator, then Power user |
 | --- | --- |
-| Path | Operator, then Power user |
-| Time | About 25 minutes |
-| You need | [Harness engineering](../01-agent-patterns/harness-engineering.md) |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 25 minutes |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Harness engineering](../01-agent-patterns/harness-engineering.md) |
 
 **Research cutoff 13 December 2026.** The examples below describe vendor documentation, not an account test. An announcement shows what was offered at launch. A living help page may have changed since the cutoff. Verify your seat, region, administrator settings, retention and billing screen before connecting data.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/hosted-agents-dark.svg">
+  <source media="(max-width: 760px)" srcset="../../assets/native/hosted-agents-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/hosted-agents-wide.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/hosted-agents-dark.svg">
     <img src="../../assets/diagrams/hosted-agents-light.svg" alt="Grok Bot, Muse and Dots use cloud computers. Cowork offers remote sessions and desktop access. Copilot Studio can use an assigned machine." width="100%">
   </picture>
 </p>
 
-```mermaid
-flowchart LR
-  Host["Execution"] --> Cloud["Cloud"]
-  Cloud --> Grok["Grok Bot · shared"]
-  Cloud --> Muse["Muse · dedicated VM"]
-  Cloud --> Dots["Dots"]
-  Cloud --> Cowork["Cowork"]
-  Host --> Device["Device access"]
-  Device --> Cowork
-  Device --> Copilot["Copilot Studio · assigned machine"]
-  %% group @Host · @Cloud | Grok/account-group-outline Muse/monitor Dots/cloud-outline Cowork/laptop |
-  %% group @Host · @Device | Cowork/laptop Copilot/desktop-classic | Cowork appears in both groups. The task determines which machine is involved.
-```
+<picture>
+  <source media="(max-width: 760px)" srcset="../../assets/native/flow-10-hosted-agents-phone.svg">
+  <source media="(min-width: 761px)" srcset="../../assets/native/flow-10-hosted-agents-wide.svg">
+  <img src="../../assets/native/flow-10-hosted-agents-wide.svg" alt="Execution · Cloud · Grok Bot · shared · Muse · dedicated VM · Dots · Cowork · Device access · Copilot Studio · assigned machine" width="100%">
+</picture>
 
 ## What you will be able to do
 
@@ -56,13 +49,13 @@ Choose a place for a job, identify the authority it needs and verify the cost un
 
 Suppose you want to review meeting changes overnight and leave a draft. **Established** here means the linked source documents the behavior. The last column is **Synthesis**.
 
-| Product and source | Documented boundary | What to test with invented invitations |
-| --- | --- | --- |
-| [Grok Bot](https://docs.grok.com/grok-bot/overview) | Bots can hand off work and share a persistent cloud computer with files, browser and terminal. | Check what the second bot can see. A different name gives no assurance of isolation. |
-| [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) by Meta | A dedicated virtual machine with a browser continues work after the app closes. [Approval guidance](https://www.meta.com/help/superintelligence/1385290430137537/) covers sensitive actions. | Inspect connected accounts, memory and activity. Use a read-only source and keep sending unavailable. |
-| [Dots](https://openai.com/index/introducing-dots/) by OpenAI | A cloud computer and plugins support ongoing work. The November update describes more than one underlying model. | Check scheduled work and plugin scopes. Compare the result with a fresh conversation and log the product settings available to you. |
-| [Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) by Anthropic | Remote sessions and scheduled work are distinct from [desktop computer use](https://claude.com/resources/articles/dispatch-and-computer-use). | Compare a connected source with a local-only file. Close the desktop and check which part still completes. |
-| [Copilot Studio computer use](https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use) by Microsoft | A tool in an agent operates a configured machine. Shared agents can act with maker credentials. | Use a dedicated test identity. Check access as a second user and require an independent read of the draft. |
+| Product and source · Documented boundary · What to test with invented invitations |
+| --- |
+| <strong>[Grok Bot](https://docs.grok.com/grok-bot/overview)</strong><br>**Documented boundary** — Bots can hand off work and share a persistent cloud computer with files, browser and terminal.<br>**What to test with invented invitations** — Check what the second bot can see. A different name gives no assurance of isolation. |
+| <strong>[Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) by Meta</strong><br>**Documented boundary** — A dedicated virtual machine with a browser continues work after the app closes. [Approval guidance](https://www.meta.com/help/superintelligence/1385290430137537/) covers sensitive actions.<br>**What to test with invented invitations** — Inspect connected accounts, memory and activity. Use a read-only source and keep sending unavailable. |
+| <strong>[Dots](https://openai.com/index/introducing-dots/) by OpenAI</strong><br>**Documented boundary** — A cloud computer and plugins support ongoing work. The November update describes more than one underlying model.<br>**What to test with invented invitations** — Check scheduled work and plugin scopes. Compare the result with a fresh conversation and log the product settings available to you. |
+| <strong>[Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) by Anthropic</strong><br>**Documented boundary** — Remote sessions and scheduled work are distinct from [desktop computer use](https://claude.com/resources/articles/dispatch-and-computer-use).<br>**What to test with invented invitations** — Compare a connected source with a local-only file. Close the desktop and check which part still completes. |
+| <strong>[Copilot Studio computer use](https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use) by Microsoft</strong><br>**Documented boundary** — A tool in an agent operates a configured machine. Shared agents can act with maker credentials.<br>**What to test with invented invitations** — Use a dedicated test identity. Check access as a second user and require an independent read of the draft. |
 
 ## Access and cost
 

@@ -17,11 +17,10 @@
 
 An agent is a system you can sketch on a napkin. This section is that napkin, with the words defined carefully enough to build on.
 
-| | |
+| <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
 | --- | --- |
-| Path | Explorer |
-| Time | About 45 minutes for the three pages |
-| You need | [How to read a claim](../how-to-read.md), if you will quote numbers later |
+| <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 45 minutes for the three pages |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [How to read a claim](../how-to-read.md), if you will quote numbers later |
 
 ## Pages
 
