@@ -16,7 +16,7 @@ agentsphere grows when a page gets clearer, a citation gets tighter, or a missin
 The shape of a good edit is the memory pattern in [wiki memory](docs/01-agent-patterns/wiki-memory.md): search the guide first, then write the answer back into a page.
 
 | Path · Role · You may |
-| --- |
+| :--- |
 | <strong>`docs/`</strong><br>**Role** — The guide<br>**You may** — Add a page, correct a stale claim, add a link. |
 | <strong>`docs/references.md`</strong><br>**Role** — Influences<br>**You may** — Add a post, article, or repository that a page actually cites. |
 | <strong>`assets/`</strong><br>**Role** — Diagrams and identity<br>**You may** — Add or update a figure when the architecture changes. |
@@ -67,6 +67,8 @@ For a full layout check, run the following after building the site. This optiona
 NODE_PATH=.cache/node_modules node tests/layout.cjs</samp></blockquote>
 
 Pass a published site URL ending in `/` as the first argument to check that deployment against the local page inventory. The test opens disclosures and measures the article, nested tables, code and diagrams at multiple widths. Also inspect the reading order, arrows, label contrast and stopping rules visually.
+
+After publishing, run `NODE_PATH=.cache/node_modules node tests/github-layout.cjs` to check the public GitHub Markdown. Use the same browser setup as above. It opens the repository README and each file preview, expands disclosures and measures nested elements as well as the article. Test a single page by appending its repository path, such as `paths/explorer/README.md`.
 
 ## Review evidence when it changes
 
@@ -167,7 +169,7 @@ State the claim you mean. "The post reports a 6.17x speedup" is a different sent
 ## Palette
 
 | Name · Hex · Use |
-| --- |
+| :--- |
 | <strong>Deep space</strong><br>**Hex** — `#0d1117`<br>**Use** — GitHub dark page, showing through transparent art |
 | <strong>Paper</strong><br>**Hex** — `#ffffff`<br>**Use** — GitHub light page, showing through transparent art |
 | <strong>Navy</strong><br>**Hex** — `#10243F`<br>**Use** — Crescent, visor, structure |

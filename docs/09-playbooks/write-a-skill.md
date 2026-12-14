@@ -20,9 +20,9 @@ Take one job your agent repeats and move the procedure out of the system prompt.
 **Why it matters.** The file is what you will edit when the steps change. A paragraph in a chat is not. The [Builder guide](../../paths/builder/README.md) loads one short `SKILL.md` into a working agent. This playbook is how you write that file for a job you actually repeat.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 45 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Prompts and skills](../03-prompting-skills/prompts-and-skills.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Prompts and skills](../03-prompting-skills/prompts-and-skills.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | `SKILL.md` for one job, and a note of what you removed from the prompt |
 
 A skill is a procedure. This file is synthesis: a shape you can copy, not a format required by any one product.
@@ -92,7 +92,7 @@ Stop after one checked update or a verified match, and one log entry.</samp></bl
 Give the task in one or two lines: the URL, the page path, and nothing else. Then read the trajectory against the skill's checks.
 
 | Pass · Fail |
-| --- |
+| :--- |
 | <strong>It searched the wiki first</strong><br>It opened the post and answered in chat |
 | <strong>The page has a claim table</strong><br>The page is a paraphrase with no URLs |
 | <strong>A shortened link stayed a gap</strong><br>A search result was pasted as the destination |

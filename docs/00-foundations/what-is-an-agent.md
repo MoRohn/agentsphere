@@ -18,9 +18,9 @@
 An **assistant** is a role a product plays for you. A **model** turns input into predictions. In the language-model agents covered here, software delegates some choices about what to do next to the model, acts in an environment and feeds the results back. A chat window can be the front door to any of these systems.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 
 ## What you will be able to do
 
@@ -33,7 +33,7 @@ An **assistant** is a role a product plays for you. A **model** turns input into
 These six are a way to look at a product. A later page, [Harness engineering](../01-agent-patterns/harness-engineering.md), uses a different list of six. That list is what the system around the model does. This list is what you can name while you are still looking at the product.
 
 | Part · What it is · If it is missing |
-| --- |
+| :--- |
 | <strong>**Model**</strong><br>**What it is** — Proposes an action from the input it receives<br>**If it is missing** — You have a script, which can still be the right tool |
 | <strong>**Instructions**</strong><br>**What it is** — The standing rules: role, format, what "done" means<br>**If it is missing** — The goal may be ambiguous |
 | <strong>**Tools**</strong><br>**What it is** — Named operations, some of which change state: read, search, write, call an API<br>**If it is missing** — The model can only talk |
@@ -46,7 +46,7 @@ These six are a way to look at a product. A later page, [Harness engineering](..
 **Synthesis.** We use the distinction in [Anthropic's engineering guide](https://www.anthropic.com/engineering/building-effective-agents). Usage varies across products.
 
 | Job · Start with · Who chooses the route? |
-| --- |
+| :--- |
 | <strong>Copy a date from a known field</strong><br>**Start with** — Ordinary software<br>**Who chooses the route?** — The programmer |
 | <strong>Extract dates from prose, validate them, then draft a reminder</strong><br>**Start with** — A workflow with one model call<br>**Who chooses the route?** — Code fixes the sequence even if the wording varies |
 | <strong>Resolve inconsistent invitations by choosing which record to inspect next</strong><br>**Start with** — An agent with read access<br>**Who chooses the route?** — The model chooses among allowed actions after each observation |
@@ -60,7 +60,7 @@ With the same inputs a deterministic check gives the same decision. A model may 
 Goal: "Turn these three posts into one page a teammate can trust."
 
 | Part · In this miniature |
-| --- |
+| :--- |
 | <strong>Model</strong><br>Chooses whether to read another post or to write |
 | <strong>Instructions</strong><br>Cite the URL. Mark unverified claims. One page, not three essays. |
 | <strong>Tools</strong><br>Open a post, write a markdown file |
@@ -75,7 +75,7 @@ This repository uses that page layout. The long version is [wiki memory](../01-a
 The ten posts from 8–10 October 2026 each lean on one part. The rest of the guide unpacks them. None of these one-liners are a verdict. They are a table of contents.
 
 | Source · The part it presses on |
-| --- |
+| :--- |
 | <strong>[@fleyta88](https://x.com/fleyta88/status/2108619644399415565), wiki memory</strong><br>Memory as files, not as a longer transcript |
 | <strong>[@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655), managed workflows</strong><br>One plan across many models |
 | <strong>[@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850), OmniRoute</strong><br>Tools and model access behind one local API |

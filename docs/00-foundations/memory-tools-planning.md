@@ -20,9 +20,9 @@
 Three different jobs get blurred into "the context window." Separating them is the practical skill in this section.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer, and the start of Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -33,7 +33,7 @@ Three different jobs get blurred into "the context window." Separating them is t
 ## Three stores for information
 
 | Store · Lifetime · Good for · Weak for |
-| --- |
+| :--- |
 | <strong>**Context window**</strong><br>**Lifetime** — This call<br>**Good for** — The goal, the last observation, a short plan<br>**Weak for** — A month of decisions |
 | <strong>**Files the agent maintains**</strong><br>**Lifetime** — As long as you keep them<br>**Good for** — Conclusions, links, open questions, corrections<br>**Weak for** — Raw evidence you must not rewrite |
 | <strong>**Retrieval**</strong><br>**Lifetime** — As long as the index does<br>**Good for** — Finding a passage in a large corpus<br>**Weak for** — Being the place a conclusion is maintained |

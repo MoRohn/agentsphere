@@ -18,12 +18,12 @@
 These studies examine claims in posts. They are not deployment reports. The claim stays attached to the person who made it. Read these when you want the story, not a new definition.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user, or anyone auditing a claim |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 10 minutes each |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [How to read a claim](../how-to-read.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [How to read a claim](../how-to-read.md) |
 
 | Study · Sources · Concept page |
-| --- |
+| :--- |
 | <strong>[Compounding wiki](compounding-wiki.md)</strong><br>**Sources** — [@fleyta88](https://x.com/fleyta88/status/2108619644399415565)<br>**Concept page** — [Wiki memory](../01-agent-patterns/wiki-memory.md) |
 | <strong>[Managed workflows](managed-workflows.md)</strong><br>**Sources** — [@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655)<br>**Concept page** — [Orchestration](../04-multi-agent/orchestration.md) |
 | <strong>[Local gateway](local-gateway.md)</strong><br>**Sources** — [@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850)<br>**Concept page** — [Gateways](../02-tools-mcp/gateways-and-routing.md) |

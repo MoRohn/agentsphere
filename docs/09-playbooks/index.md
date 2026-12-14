@@ -24,14 +24,14 @@
 Step-by-step practice. Each one names the page to read first. The steps are this guide's way of doing the work. They are not a claim that a paper prescribed these exact steps.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer through power user. Each path ends in one of these. |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | One sitting each |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The concept page linked from the recipe |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | The concept page linked from the recipe |
 
 Choose by artifact. For a continuous exercise, start with the [four paths](../learning-paths.md).
 
 | Order · Playbook · You produce · Read first |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Playbook** — [Your first agent](first-agent.md)<br>**You produce** — A one-page agent card and a six-step trace<br>**Read first** — [The loop](../00-foundations/the-agent-loop.md), then the [harness](../01-agent-patterns/harness-engineering.md) |
 | <strong>2</strong><br>**Playbook** — [Research agent](research-agent.md)<br>**You produce** — A raw/wiki/schema layout and one real page<br>**Read first** — [Wiki memory](../01-agent-patterns/wiki-memory.md) |
 | <strong>3</strong><br>**Playbook** — [Write a skill](write-a-skill.md)<br>**You produce** — A reviewable `SKILL.md` for one repeated job<br>**Read first** — [Prompts and skills](../03-prompting-skills/prompts-and-skills.md) |

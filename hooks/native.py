@@ -7,7 +7,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = re.compile(r"^\|[^\n]*\|\n\|[ :|-]+\|(?:\n\|[^\n]*\|)+", re.M)
 SAMPLE = re.compile(r'<blockquote lang="(\w+)"><samp>(.*?)</samp></blockquote>', re.S)
-ART = re.compile(r'<picture>\s*<source media="\(max-width: 760px\)" '
+ART = re.compile(r'<picture>\s*<source media="\(max-width: 660px\)" '
                  r'srcset="([^"]*assets/native/)([\w-]+)-phone.svg">.*?</picture>', re.S)
 
 
@@ -22,8 +22,8 @@ def pipe(rows):
 def unfold(match):
     header, divider, *body = map(cells, match[0].splitlines())
     if header[0].startswith('<img ') and 'assets/native/path.svg' in header[0]:
-        fields = [[re.sub(r"^<img [^>]+> ", "", key), value] for key, value in [header, *body]]
-        return pipe([["", ""], divider, *fields])
+        fields = [[re.sub(r"^<img [^>]+> ", "", key).replace("&nbsp;", " "), value] for key, value in [header, *body]]
+        return pipe([["", ""], ["---", "---"], *fields])
     if len(header) != 1 or " · " not in header[0]:
         return match[0]
     headings = header[0].split(" · ")

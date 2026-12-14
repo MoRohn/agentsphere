@@ -51,8 +51,8 @@ The model proposes a step. The **harness** is the software around it that choose
 
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="assets/native/harness-hero-phone.svg">
-  <source media="(min-width: 761px)" srcset="assets/native/harness-hero-wide.svg">
+  <source media="(max-width: 660px)" srcset="assets/native/harness-hero-phone.svg">
+  <source media="(min-width: 661px)" srcset="assets/native/harness-hero-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/harness-hero-dark.svg">
   <img src="assets/diagrams/harness-hero-light.svg" alt="A model inside a six-part harness: observation, context, control, action, state, and verification." width="100%">
 </picture>
@@ -62,7 +62,7 @@ The model proposes a step. The **harness** is the software around it that choose
 <summary>The six parts, in one screen</summary>
 
 | Part · In everyday words · Read |
-| --- |
+| :--- |
 | <strong>Observation</strong><br>**In everyday words** — What it is allowed to look at<br>**Read** — [The loop](docs/00-foundations/the-agent-loop.md) |
 | <strong>Context</strong><br>**In everyday words** — What you put in front of it for this step<br>**Read** — [How agents remember](docs/01-agent-patterns/how-agents-remember.md) |
 | <strong>Control</strong><br>**In everyday words** — Whether it plans, acts, retries, or stops<br>**Read** — [ReAct](docs/01-agent-patterns/react-and-plan-execute.md), [several agents](docs/04-multi-agent/orchestration.md) |
@@ -75,7 +75,7 @@ The model proposes a step. The **harness** is the software around it that choose
 ## Follow a decision
 
 | If the question is… · Start here |
-| --- |
+| :--- |
 | <strong>Does this need an agent?</strong><br>[A script, workflow or delegated decision](docs/00-foundations/what-is-an-agent.md#how-much-choice-does-the-job-need) |
 | <strong>What should survive the next call?</strong><br>[Memory and retrieval](docs/01-agent-patterns/how-agents-remember.md#locate-missing-evidence) |
 | <strong>Is it learning when I correct it?</strong><br>[Prompts, skills and training](docs/03-prompting-skills/prompts-and-skills.md#what-actually-learned) |
@@ -161,7 +161,7 @@ Prefer text? [Open the guide index](docs/README.md#sections) or [choose a hands-
 Research cutoff **13 December 2026**. The [evidence record](docs/references.md#evidence-record) links the findings, versions and limits behind this edition.
 
 | Label · Meaning |
-| --- |
+| :--- |
 | <strong>**Established**</strong><br>A bounded finding or specification, with the conditions that support it |
 | <strong>**Per post**</strong><br>A linked claim awaiting independent verification |
 | <strong>**Synthesis**</strong><br>Guidance or an exercise developed for this guide |

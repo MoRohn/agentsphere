@@ -24,7 +24,7 @@
 Start with the exercise in any row. The reading lists below are optional depth. Each exercise includes a starting input, so you can join partway through.
 
 | Path · Start with · Show your work |
-| --- |
+| :--- |
 | <strong>[Explorer](../paths/explorer/README.md)</strong><br>**Start with** — Two meeting messages, no install<br>**Show your work** — Catch the withdrawn room in a plausible draft |
 | <strong>[Builder](../paths/builder/README.md)</strong><br>**Start with** — A private folder and Python, or the manual exercise<br>**Show your work** — Reopen the note and reject two bad proposals |
 | <strong>[Operator](../paths/operator/README.md)</strong><br>**Start with** — Four synthetic runs or your own traces<br>**Show your work** — Defend a release decision and rehearse the stop |
@@ -32,17 +32,17 @@ Start with the exercise in any row. The reading lists below are optional depth. 
 
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../assets/native/journey-map-phone.svg">
-  <source media="(min-width: 761px)" srcset="../assets/native/journey-map-wide.svg">
+  <source media="(max-width: 660px)" srcset="../assets/native/journey-map-phone.svg">
+  <source media="(min-width: 661px)" srcset="../assets/native/journey-map-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/journey-map-dark.svg">
   <img src="../assets/diagrams/journey-map-light.svg" alt="Explorer, Builder, Operator, and Power user, in that order." width="100%">
 </picture>
 </p>
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | All four |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | Explorer about ten minutes. Allow several sittings for the reading lists. |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing to begin |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing to begin |
 
 ## Explorer
 
@@ -51,7 +51,7 @@ New to agents? Start with the plain-language guide: [Explorer](../paths/explorer
 You can explain what an agent is, walk the loop, and name the difference between a chat log and a page. When you want the products people rent, open [Hosted agents](10-hosted-agents/index.md) and identify the connected account and approval boundary.
 
 | Order · Page · Stay with it until |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Page** — [How to read a claim](how-to-read.md)<br>**Stay with it until** — You can label a sentence established, per post, or synthesis |
 | <strong>2</strong><br>**Page** — [What is an agent](00-foundations/what-is-an-agent.md)<br>**Stay with it until** — You can list the six parts without looking |
 | <strong>3</strong><br>**Page** — [The agent loop](00-foundations/the-agent-loop.md)<br>**Stay with it until** — You can draw perceive, plan, act, observe, remember, stop |
@@ -69,7 +69,7 @@ The full guide is a hands-on build of one small agent: [Builder](../paths/builde
 The pages below are the longer version of those same pieces. Open one when the small agent is too small for the job.
 
 | Order · Page · Stay with it until |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Page** — [Builder](../paths/builder/README.md)<br>**Stay with it until** — A notes file, a skill file, and a check exist, in code or with the no-code messages |
 | <strong>2</strong><br>**Page** — [ReAct and plan-and-execute](01-agent-patterns/react-and-plan-execute.md)<br>**Stay with it until** — You can pick one pattern for a task and say why |
 | <strong>3</strong><br>**Page** — [Wiki memory](01-agent-patterns/wiki-memory.md)<br>**Stay with it until** — You can describe raw, wiki, and schema |
@@ -92,7 +92,7 @@ The full guide, with placement, evals, cost, and the security gate: [Operator](.
 You can choose where an agent runs, how several agents share a plan, how you would notice a regression, and what you refuse to let it do. Start from the harness, so a score is never only a model name.
 
 | Order · Page · Stay with it until |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Page** — [Harness engineering](01-agent-patterns/harness-engineering.md)<br>**Stay with it until** — You can say which harness part a task will stress, and read a SWE-bench line as a pair |
 | <strong>2</strong><br>**Page** — [Cloud and local](05-runtime-infra/cloud-and-local.md)<br>**Stay with it until** — You can place a task on one side and defend it |
 | <strong>3</strong><br>**Page** — [Hosted agents](10-hosted-agents/index.md)<br>**Stay with it until** — You can place one real task on a named product and say which part it will stress |
@@ -114,7 +114,7 @@ The full guide, with harness tuning, multi-agent workflows, and stuck loops: [Po
 Run the [controlled replay](../paths/power-user/README.md#prove-one-improvement) first. Then compare [learning methods](03-prompting-skills/prompts-and-skills.md#what-actually-learned).
 
 | Order · Page · Stay with it until |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Page** — [Unstick a loop](09-playbooks/unstick-a-loop.md)<br>**Stay with it until** — A real failure has one diagnosis and one change |
 | <strong>2</strong><br>**Page** — [Harness engineering](01-agent-patterns/harness-engineering.md)<br>**Stay with it until** — You can add a note to that page without inventing a benchmark number |
 | <strong>3</strong><br>**Page** — [Hosted agents](10-hosted-agents/index.md)<br>**Stay with it until** — You can run the power-user checklist against one product you actually use |
@@ -128,7 +128,7 @@ Run the [controlled replay](../paths/power-user/README.md#prove-one-improvement)
 ## What you should be holding
 
 | After · The artifact |
-| --- |
+| :--- |
 | <strong>Explorer</strong><br>Checked draft and optional [agent card](09-playbooks/first-agent.md) |
 | <strong>Builder</strong><br>A notes file, a [skill file](09-playbooks/write-a-skill.md), and a check |
 | <strong>Operator</strong><br>A [scored run](09-playbooks/score-a-run.md) and [release decision](09-playbooks/operate-agents.md#rehearse-a-release) |

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/gateway-routing-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/gateway-routing-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/gateway-routing-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/gateway-routing-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/gateway-routing-dark.svg">
   <img src="../../assets/diagrams/gateway-routing-light.svg" alt="A local gateway between clients and providers" width="100%">
 </picture>
@@ -20,9 +20,9 @@
 A proxy may see prompts and keys. A skill can influence an agent and may include executable code. Review both the package and the permissions it receives.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [threat model](threat-model.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [threat model](threat-model.md) |
 
 ## What you will be able to do
 
@@ -35,7 +35,7 @@ A proxy may see prompts and keys. A skill can influence an agent and may include
 The OmniRoute post claims a local-first design, AES-256-GCM for keys, zero telemetry, and requests that go to providers rather than through an extra cloud ([@Bober_smart](https://x.com/Bober_smart/status/2108293657552117850), per post). Those are the right topics for a review. They are not the review.
 
 | Question · Why you ask it |
-| --- |
+| :--- |
 | <strong>Can you read the source of the build you are running?</strong><br>A name in a post is not a commit you have |
 | <strong>Where do keys sit at rest, and who can read that store?</strong><br>"Encrypted locally" still needs a look at the code path |
 | <strong>Does any request go anywhere besides the provider you chose?</strong><br>Telemetry, updates, and "anonymous" stats are easy to miss |
@@ -55,7 +55,7 @@ The hands-on list is the [gateway playbook](../09-playbooks/review-a-gateway.md)
 The motion post's useful security line is to check each repository before you install ([@N01ennn](https://x.com/N01ennn/status/2108182955671580771), per post). The website-library post invites you to paste prompts and source into an agent ([@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666), per post). Pasted text can still influence a tool-using agent.
 
 | Question · A careful answer |
-| --- |
+| :--- |
 | <strong>What does install run?</strong><br>You can say, because you read it |
 | <strong>Which commit?</strong><br>Pinned, not a floating default branch |
 | <strong>What tools does the skill tell the agent to use?</strong><br>Listed, and narrower than your personal shell |

@@ -18,9 +18,9 @@
 Agents call models in a loop, so the cost of one forward pass is paid many times. Smaller, cheaper inference is why a local CPU, a laptop, or a fleet of agent runs can be in the conversation at all.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | Comfort with the idea that a model's weights can be stored at lower precision |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Comfort with the idea that a model's weights can be stored at lower precision |
 
 ## What you will be able to do
 
@@ -47,7 +47,7 @@ Compression and 1-bit designs are one route. A gateway in front of cheap hosted 
 **Per post.** [@oliviscusAI](https://x.com/oliviscusAI/status/2108786434991923251) says Microsoft open-sourced bitnet.cpp, that it runs 100B-parameter models on a local CPU without GPUs, that inference is 6.17x faster, and that it uses 82.2% less energy. The post's project link is shortened. The GitHub link above is the official project.
 
 | Figure · Where it stands |
-| --- |
+| :--- |
 | <strong>Open-source 1-bit inference framework</strong><br>Established. Official repo. |
 | <strong>6.17x faster</strong><br>The post states it as the result. The paper states a **range** on x86 whose top end is 6.17x. |
 | <strong>82.2% less energy</strong><br>Microsoft reports this as the upper end of a 71.9–82.2% x86 energy reduction range in its README. No local reproduction here. |
@@ -63,7 +63,7 @@ Compression and 1-bit designs are one route. A gateway in front of cheap hosted 
 **Per post.** [@thesupermannx](https://x.com/thesupermannx/status/2108098865073410484) says Samsung open-sourced a method that shrinks a 13B model to less than 1 GB, hits 0.1 bits per weight in some configurations, replaces the core math with a bitwise XOR and "sign flips," reports an 11.6x speedup against FP16, and holds up below 0.5 bits where earlier methods fail. The post links a photo, not a paper.
 
 | Piece · Post · Paper and Samsung write-up |
-| --- |
+| :--- |
 | <strong>Sub-1-bit, including 0.1 bits per weight</strong><br>**Post** — Yes<br>**Paper and Samsung write-up** — Yes, as the target regime |
 | <strong>13B model under 1 GB</strong><br>**Post** — "Less than 1 GB"<br>**Paper and Samsung write-up** — "Under 0.9 GB" for Llama 2 13B, in the abstract |
 | <strong>11.6x versus FP16</strong><br>**Post** — Stated as the result<br>**Paper and Samsung write-up** — Samsung reports this for the Llama 2 70B MLP kernel at 0.1 bits per weight. It is separate from the 13B storage example. |

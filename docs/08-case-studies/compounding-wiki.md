@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/wiki-memory-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/wiki-memory-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/wiki-memory-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/wiki-memory-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/wiki-memory-dark.svg">
   <img src="../../assets/diagrams/wiki-memory-light.svg" alt="Wiki memory diagram" width="100%">
 </picture>
@@ -20,7 +20,7 @@
 A retelling of a research agent that leaves pages behind, attributed by the poster to Andrej Karpathy.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/source.svg" width="17" alt=""> Source | [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) |
 | <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-09, @fleyta88 |
 | <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
@@ -32,7 +32,7 @@ Research agents that only search and answer build a pile of chats. The post says
 ## Claims
 
 | Claim · Status |
-| --- |
+| :--- |
 | <strong>The workflow is Karpathy's, as the poster understands a recent demonstration</strong><br>Per post. The post has no separate primary URL for the demo |
 | <strong>raw/ is the source of truth, wiki/ is maintained knowledge, schema is the update rules</strong><br>Per post |
 | <strong>The agent reads sources and writes linked pages</strong><br>Per post |

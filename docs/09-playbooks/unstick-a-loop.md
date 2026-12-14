@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/agent-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/agent-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/agent-loop-dark.svg">
   <img src="../../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -26,9 +26,9 @@
 When a run thrashes, stalls, or invents facts, change the step that is thin. Do not start by swapping the model.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Any path, once you have a trace |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 30 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](../00-foundations/the-agent-loop.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A one-line diagnosis and the single change you will try next |
 
 The failure modes are established. This order of fixes is synthesis.
@@ -40,7 +40,7 @@ One sentence: "It searched the web twelve times for the same fact and then named
 ## 2. Match it to a thin step
 
 | What you see · Thin step · Change this first |
-| --- |
+| :--- |
 | <strong>The same search every session</strong><br>**Thin step** — Remember<br>**Change this first** — A page the next run must open |
 | <strong>Steps continue after the goal is met</strong><br>**Thin step** — Stop<br>**Change this first** — Done-when, and a maximum step count |
 | <strong>It declares success it did not check</strong><br>**Thin step** — Observe<br>**Change this first** — A required read of the tool result, including errors |
@@ -53,7 +53,7 @@ One sentence: "It searched the web twelve times for the same fact and then named
 Treat each row as a hypothesis. Find the first point where observation and expectation diverge. Change one variable in a sandbox.
 
 | Controlled replay · If it changes the outcome, investigate |
-| --- |
+| :--- |
 | <strong>Grade a known correct artifact and a plausible wrong one</strong><br>Evaluator or reference labels |
 | <strong>Supply the missing passage directly, then remove distractors</strong><br>Retrieval or context selection |
 | <strong>Replace an ambiguous instruction with an explicit rule</strong><br>Instructions |

@@ -3,7 +3,7 @@
 The masthead and the app-icon mark are the owner's artwork, cropped, with the background removed. Section openers use that same circle. Diagrams stay SVG. Each piece ships a light file and a dark file. Pages choose with `<picture>` and `prefers-color-scheme`.
 
 | Path · What it is |
-| --- |
+| :--- |
 | <strong>[logo-dark.png](logo-dark.png), [logo-light.png](logo-light.png)</strong><br>App-icon and favicon mark. Orange disc, white robot. Navy crescent on light, white crescent on dark. 640×640. Transparent. |
 | <strong>[banner-dark.png](banner-dark.png), [banner-light.png](banner-light.png)</strong><br>README masthead. Mark, `Agentsphere`, tagline `AI AGENTS REPOSITORY`. Light is 1600×542. Dark is 1600×546 and keeps the white crescent and the glow on `sphere`. Transparent. |
 | <strong>[social-preview.png](social-preview.png)</strong><br>Share image, 1280×640. The dark mark, `agentsphere`, the field-guide tagline, and the four levels. Used for Open Graph, Twitter, and the GitHub social preview. |

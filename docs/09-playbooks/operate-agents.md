@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/cloud-vs-local-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/cloud-vs-local-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/cloud-vs-local-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/cloud-vs-local-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/cloud-vs-local-dark.svg">
   <img src="../../assets/diagrams/cloud-vs-local-light.svg" alt="Local and cloud topologies" width="100%">
 </picture>
@@ -21,9 +21,9 @@
 Place three tasks. One local, one cloud, one you deliberately do not automate yet.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator, Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 45 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Cloud and local](../05-runtime-infra/cloud-and-local.md) and [orchestration](../04-multi-agent/orchestration.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Cloud and local](../05-runtime-infra/cloud-and-local.md) and [orchestration](../04-multi-agent/orchestration.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A one-page placement note a teammate can argue with |
 
 [@ryancarson](https://x.com/ryancarson/status/2108286700468191266) argues that per-seat local licenses fall behind cloud agents, and says not to build your own code factory (per post). This playbook uses the decision table from the concept page, which is synthesis. You can finish the playbook and still disagree with the post.
@@ -43,7 +43,7 @@ Use real work. If you have none handy, these stand in:
 Copy the table. Fill it with "local," "cloud," or "a person."
 
 | Question · A · B · C |
-| --- |
+| :--- |
 | <strong>How long will it run?</strong><br>**A** — ____<br>**B** — ____<br>**C** — ____ |
 | <strong>Can this repo sit on someone else's machine?</strong><br>**A** — ____<br>**B** — ____<br>**C** — ____ |
 | <strong>What will you review: live steps, or a diff?</strong><br>**A** — ____<br>**B** — ____<br>**C** — ____ |
@@ -53,7 +53,7 @@ Copy the table. Fill it with "local," "cloud," or "a person."
 A typical, defensible outcome, not a required one:
 
 | Task · Placement · Why this guide would defend it |
-| --- |
+| :--- |
 | <strong>A</strong><br>**Placement** — Local<br>**Why this guide would defend it** — Short, private, you are in the loop. A cloud run is ceremony |
 | <strong>B</strong><br>**Placement** — Cloud<br>**Why this guide would defend it** — Long, mechanical, the review artifact is a branch |
 | <strong>C</strong><br>**Placement** — A person, with a local scratch agent<br>**Why this guide would defend it** — The deliverable is a schema. Buying a factory does not write your rules |

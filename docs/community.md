@@ -24,9 +24,9 @@
 A map of accounts from one post. Useful as a reading list, thin as a method.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | Optional, any path |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | About 5 minutes |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 | <img src="../assets/native/source.svg" width="17" alt=""> Source | [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807), 2026-10-10 |
 
 > [!NOTE]
@@ -35,7 +35,7 @@ A map of accounts from one post. Useful as a reading list, thin as a method.
 [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807) posted fifteen accounts and said to follow them and learn.
 
 | Handle · The post's label |
-| --- |
+| :--- |
 | <strong>[@karpathy](https://x.com/karpathy)</strong><br>LLMs |
 | <strong>[@steipete](https://x.com/steipete)</strong><br>Built OpenClaw (the post's words) |
 | <strong>[@gregisenberg](https://x.com/gregisenberg)</strong><br>Startup ideas |

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/wiki-memory-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/wiki-memory-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/wiki-memory-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/wiki-memory-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/wiki-memory-dark.svg">
   <img src="../../assets/diagrams/wiki-memory-light.svg" alt="Wiki memory" width="100%">
 </picture>
@@ -22,9 +22,9 @@ Stand up the smallest version of raw, wiki, and schema. Use it on a question you
 The notes file in the [Builder guide](../../paths/builder/README.md) is one page and nothing else. Start there if you do not have a folder layout yet. This playbook is that page grown into raw sources, a wiki, and rules.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 90 minutes the first time |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Wiki memory](../01-agent-patterns/wiki-memory.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A folder layout, seven rules, and one page written from a real source |
 
 This is synthesis on top of [@fleyta88](https://x.com/fleyta88/status/2108619644399415565). The post names the three pieces. The files below are a concrete way to keep them. They are not a recovered Karpathy repository.

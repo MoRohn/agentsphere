@@ -18,14 +18,14 @@
 This section is how an agent chooses its next step, and what it keeps. [Harness engineering](harness-engineering.md) names the system around the model: what it can see, what it may do, and what gets checked. The other pages each press on one part of that system.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 95 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## Pages
 
 | Page · You leave able to |
-| --- |
+| :--- |
 | <strong>[Harness engineering](harness-engineering.md)</strong><br>Separate the model from the six-part runtime, and match that runtime to the task |
 | <strong>[ReAct and plan-and-execute](react-and-plan-execute.md)</strong><br>Choose a tight loop or a written plan |
 | <strong>[Wiki memory](wiki-memory.md)</strong><br>Design raw, wiki, and schema and check the next answer |

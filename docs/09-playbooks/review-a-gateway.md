@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/gateway-routing-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/gateway-routing-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/gateway-routing-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/gateway-routing-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/gateway-routing-dark.svg">
   <img src="../../assets/diagrams/gateway-routing-light.svg" alt="Gateway routing" width="100%">
 </picture>
@@ -20,9 +20,9 @@
 Decide whether a local model gateway is allowed to see your prompts. The worked example is the OmniRoute post. The checklist fits the next gateway someone sends you.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About an hour, longer if you read the code |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [supply chain](../07-security/gateway-and-supply-chain.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Gateways and routing](../02-tools-mcp/gateways-and-routing.md) and [supply chain](../07-security/gateway-and-supply-chain.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A note with a decision: use, use only on a sandbox repo, or do not use |
 
 ## 1. Start from the claim sheet
@@ -32,7 +32,7 @@ Write the claims you are being sold. For OmniRoute, copy them from the [concept 
 ## 2. Answer the eight questions
 
 | # · Question · Your note |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Question** — Which commit or image are you reviewing?<br>**Your note** — ____ |
 | <strong>2</strong><br>**Question** — Where are keys stored, and can the process print them?<br>**Your note** — ____ |
 | <strong>3</strong><br>**Question** — List every host the process talks to, besides the provider.<br>**Your note** — ____ |
@@ -59,7 +59,7 @@ Use a simulated error on an approved test route. Verify each configured branch s
 ## 4. Decide
 
 | Decision · When it is honest |
-| --- |
+| :--- |
 | <strong>Use</strong><br>Verified permitted routes, credentials, logging, redaction and terms for this build |
 | <strong>Sandbox only</strong><br>The code looks fine and you have not finished the log and terms checks |
 | <strong>Do not use</strong><br>You cannot find the source, the keys are not yours, or the terms say no |

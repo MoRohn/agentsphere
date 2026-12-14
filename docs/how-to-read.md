@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../assets/native/knowledge-flow-phone.svg">
-  <source media="(min-width: 761px)" srcset="../assets/native/knowledge-flow-wide.svg">
+  <source media="(max-width: 660px)" srcset="../assets/native/knowledge-flow-phone.svg">
+  <source media="(min-width: 661px)" srcset="../assets/native/knowledge-flow-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/knowledge-flow-dark.svg">
   <img src="../assets/diagrams/knowledge-flow-light.svg" alt="Six moves: question, notes, sources, write back, reflect, next run." width="100%">
 </picture>
@@ -26,14 +26,14 @@
 The pages teach. The labels tell you how much weight a sentence can hold.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | Every path starts here if you will quote the guide |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | About 8 minutes |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 
 ## Three labels
 
 | Label · Use it when · Example |
-| --- |
+| :--- |
 | <strong>**Established**</strong><br>**Use it when** — A source supports this precise statement under named conditions<br>**Example** — The MCP July revision documents request-scoped capabilities. This says nothing about a particular client build. |
 | <strong>**Per post**</strong><br>**Use it when** — A linked post is the only evidence used for this claim<br>**Example** — A gateway claims automatic fallback. |
 | <strong>**Synthesis**</strong><br>**Use it when** — The guide proposes an interpretation, decision rule or exercise<br>**Example** — Test the route with synthetic data before allowing private documents. |
@@ -69,7 +69,7 @@ When a primary source and a post disagree, the page says so and links both. The 
 ## How the repository is the example
 
 | Piece · In the Karpathy-style story · In this repo |
-| --- |
+| :--- |
 | <strong>Raw</strong><br>**In the Karpathy-style story** — `raw/`<br>**In this repo** — The original post, linked from the page |
 | <strong>Wiki</strong><br>**In the Karpathy-style story** — `wiki/`<br>**In this repo** — [`docs/`](README.md) |
 | <strong>Schema</strong><br>**In the Karpathy-style story** — rules for edits<br>**In this repo** — [CONTRIBUTING.md](../CONTRIBUTING.md) |

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/security-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/security-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/security-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/security-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/security-loop-dark.svg">
   <img src="../../assets/diagrams/security-loop-light.svg" alt="Security review loop" width="100%">
 </picture>
@@ -20,7 +20,7 @@
 Antigen, as announced: an agent that maps a surface, probes it, ships fixes for review, and tests again.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/source.svg" width="17" alt=""> Source | [@antigenco](https://x.com/antigenco/status/2108334286978113634) |
 | <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-08, @antigenco |
 | <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Find, review, fix, retest](../07-security/find-fix-retest.md) |

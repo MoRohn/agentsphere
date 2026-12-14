@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/operator-route-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/operator-route-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/operator-route-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/operator-route-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/operator-route-dark.svg">
     <img src="../../assets/diagrams/operator-route-light.svg" alt="Run it for a team: place the run, orchestrate, score outcome trace and cost, and put a person before the write." width="100%">
   </picture>
@@ -20,15 +20,15 @@
 You run agents for other people. This path is the practical side: where a job runs, how several agents share a plan, how you notice the work got worse, what a success costs, and what you will not let the agent do alone. A score here is a written pass or fail, not a feeling.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | A few sittings. The placement note and the score sheet are the artifacts |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | A [Builder](../builder/README.md) agent, a hosted product, or the synthetic practice runs below |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | A [Builder](../builder/README.md) agent, a hosted product, or the synthetic practice runs below |
 
 A score that names only the model is unfinished. The harness is part of the result: what the run could see, which tools it could call, and which checks ran.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-operator-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-operator-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-operator-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-operator-wide.svg">
   <img src="../../assets/native/flow-operator-wide.svg" alt="Place · Orchestrate · Score · Secure" width="100%">
 </picture>
 
@@ -53,7 +53,7 @@ People who keep agents running. You care about a teammate who was not in the roo
 ## Further practice
 
 | Order · Open · You can leave when |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Open** — [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md)<br>**You can leave when** — You can say which part a task will stress, and read a SWE-bench line as a model–harness pair |
 | <strong>2</strong><br>**Open** — [Cloud and local](../../docs/05-runtime-infra/cloud-and-local.md)<br>**You can leave when** — You can place a task and defend the side you chose |
 | <strong>3</strong><br>**Open** — [Hosted agents](../../docs/10-hosted-agents/index.md)<br>**You can leave when** — One real task sits on a named product, with the stressed part written down |

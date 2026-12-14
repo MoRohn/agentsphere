@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/mcp-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/mcp-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/mcp-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/mcp-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/mcp-dark.svg">
   <img src="../../assets/diagrams/mcp-light.svg" alt="The model proposes a call. The host checks it and uses an MCP client to contact a server." width="100%">
 </picture>
@@ -22,9 +22,9 @@ The model proposes. The host checks. A tool acts. A protocol is the agreement th
 **Why it matters.** Without a tool, the agent can only talk. MCP matters when that tool should plug into more than one host. The smallest version is one function in the [Builder guide](../../paths/builder/README.md): the model asks, your code runs, the text comes back. This page is the contract around that function. One action per tool. A tool that both reads and sends hides the send.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
 
 ## What you will be able to do
 
@@ -37,7 +37,7 @@ The model proposes. The host checks. A tool acts. A protocol is the agreement th
 From foundations, a tool has a name, a schema, a side effect, a permission, and a result. A few rules make that contract survivable:
 
 | Rule · Why it is here |
-| --- |
+| :--- |
 | <strong>One side effect per tool</strong><br>"Search and also email the result" hides the email inside a read |
 | <strong>The result includes failure</strong><br>The observe step needs the error, not a cheerful summary |
 | <strong>Arguments are data</strong><br>File paths and URLs are inputs. Instructions hiding in those inputs are a threat, covered in [security](../07-security/threat-model.md) |
@@ -49,7 +49,7 @@ From foundations, a tool has a name, a schema, a side effect, a permission, and 
 **Synthesis.** Start with a direct function or API when one application owns both ends. Suppose the model requests `read_invite` with `{"id":"M2"}`. A schema can require a string and reject unknown keys. Even perfectly structured arguments might name another team's meeting. Resolve the caller from the session, verify access, validate the result and return an explicit status and revision. Treat text inside the result as data.
 
 | Result · Next decision |
-| --- |
+| :--- |
 | <strong>Wrong type or missing field</strong><br>Reject before dispatch and return a narrow correction |
 | <strong>Denied or expired access</strong><br>Stop for authorization. Never widen scope by switching tools. |
 | <strong>Read timed out</strong><br>Retry within the deadline with a bounded delay if transient |
@@ -63,8 +63,8 @@ If the only interface is a browser, constrain the account and destinations, reob
 **Established for [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28).** A host can use an MCP client to discover capabilities on a server. Servers can expose tools, resources and prompts. A host decides which of those to show the model and when to invoke them.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-tools-and-mcp-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-tools-and-mcp-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-tools-and-mcp-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-tools-and-mcp-wide.svg">
   <img src="../../assets/native/flow-tools-and-mcp-wide.svg" alt="Model · Host and MCP client · MCP server" width="100%">
 </picture>
 

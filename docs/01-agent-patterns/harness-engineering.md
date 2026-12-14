@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/harness-hero-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/harness-hero-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/harness-hero-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/harness-hero-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/harness-hero-dark.svg">
   <img src="../../assets/diagrams/harness-hero-light.svg" alt="The model proposes. The harness decides. Six parts orbit the model." width="100%">
 </picture>
@@ -24,9 +24,9 @@ An agent is a model plus the system around it. The model suggests the next step.
 **Why it matters.** Swapping the model does not add a missing file or a missing check. The [Builder guide](../../paths/builder/README.md) builds a small harness you can run: a loop, one tool, a notes file, a skill, and a check. This page names the six jobs that system is doing.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder, then Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 25 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) and [how agents remember](how-agents-remember.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](../00-foundations/the-agent-loop.md) and [how agents remember](how-agents-remember.md) |
 
 The source for this page is Guo, Hao, Wang, Fan, Luo, Li, Gao, Mei, Peng, Xu, Dong, Wu, Zheng, Han, Wang, Xu, and Wang, [From Question Answering to Task Completion: A Survey on Agent System and Harness Design](https://arxiv.org/abs/2606.20683) (arXiv:2606.20683, 2026). A shelf of the papers it discusses is [ggjy/Awesome-Agent-Engineering](https://github.com/ggjy/Awesome-Agent-Engineering). An X post by [@undefinedKi](https://x.com/undefinedKi/status/2109020007103332636) pointed this guide at the survey.
 
@@ -50,8 +50,8 @@ The model supplies language, planning, and action proposals. It does not, by its
 
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/harness-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/harness-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/harness-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/harness-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/harness-dark.svg">
   <img src="../../assets/diagrams/harness-light.svg" alt="Six harness cards: observation, context, control, action, state, and verification, around the model." width="100%">
 </picture>
@@ -60,7 +60,7 @@ The model supplies language, planning, and action proposals. It does not, by its
 The figure is the implementation view. Read it as a coupled loop. Improving one part moves pressure onto another: a richer observation costs context, a wider action needs a stronger check, and a longer memory can feed the model a stale fact.
 
 | Part · The job · The tradeoff the survey names · Where this guide already teaches it |
-| --- |
+| :--- |
 | <strong>**Observation**</strong><br>**The job** — Turn the environment into something the next decision can use: a diff, a log, a page, a DOM<br>**The tradeoff the survey names** — Richer views ground the model, and they add noise and cost<br>**Where this guide already teaches it** — The observe step of [the loop](../00-foundations/the-agent-loop.md) |
 | <strong>**Context**</strong><br>**The job** — Choose what enters this call, and in what form<br>**The tradeoff the survey names** — A raw history keeps detail and does not scale. A summary is cheaper and can drop the decision<br>**Where this guide already teaches it** — [How agents remember](how-agents-remember.md) |
 | <strong>**Control**</strong><br>**The job** — Advance the run: plan, act, retry, delegate, hand off, or stop<br>**The tradeoff the survey names** — A freer loop adapts, and it drifts. A tighter plan is stable, and it can overconstrain<br>**Where this guide already teaches it** — [ReAct](react-and-plan-execute.md) and [orchestration](../04-multi-agent/orchestration.md) |
@@ -73,15 +73,15 @@ The mapping from the functional loop to these parts is many-to-many. Perception 
 Four design principles recur in the survey's account of this phase:
 
 | Principle · What to build |
-| --- |
+| :--- |
 | <strong>**Legibility**</strong><br>Expose the right state, at a level the next decision can use |
 | <strong>**Mechanical enforcement**</strong><br>Put safety and reproducibility in the runtime. A prompt that says "be careful" is not a gate |
 | <strong>**Verification in the loop**</strong><br>A long run without an intermediate check is brittle |
 | <strong>**Explicit artifacts**</strong><br>Plans, logs, diffs, and summaries exist as objects a later step, or a person, can open |
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-harness-engineering-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-harness-engineering-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-harness-engineering-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-harness-engineering-wide.svg">
   <img src="../../assets/native/flow-harness-engineering-wide.svg" alt="1 Observation · 2 Context · Foundation model · 3 Control · 4 Action · 5 State and artifacts · 6 Verification" width="100%">
 </picture>
 
@@ -93,15 +93,15 @@ The survey organizes the literature as four paradigms. Each one answered a limit
 
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/harness-eras-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/harness-eras-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/harness-eras-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/harness-eras-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/harness-eras-dark.svg">
   <img src="../../assets/diagrams/harness-eras-light.svg" alt="Four eras: prompt, context, harness, and co-evolution. Later eras do not retire earlier ones." width="100%">
 </picture>
 </p>
 
 | Era · The question it answers · Where it stops |
-| --- |
+| :--- |
 | <strong>**Prompt engineering**</strong><br>**The question it answers** — How do I ask so the model uses a capability it already has?<br>**Where it stops** — It does not supply missing knowledge, hold changing state, or recover from a bad action |
 | <strong>**Workflows and context engineering**</strong><br>**The question it answers** — What information, tools, and artifacts should this step see?<br>**Where it stops** — The input can be excellent and the run can still drift, with no structural check |
 | <strong>**Harness engineering**</strong><br>**The question it answers** — How does the runtime keep the whole trajectory on track?<br>**Where it stops** — Hand-built policies still have to be designed, searched, or edited |
@@ -110,8 +110,8 @@ The survey organizes the literature as four paradigms. Each one answered a limit
 Inside the harness era, the survey marks two further moves. A multi-model harness routes different models to plan, act, or check. A learnable harness treats those runtime policies as objects you can edit or search, with the base model held fixed. Co-evolution is the later question: when the model, the harness, and the improvement loop are updated from traces, under verification and a budget.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-harness-engineering-2-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-harness-engineering-2-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-harness-engineering-2-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-harness-engineering-2-wide.svg">
   <img src="../../assets/native/flow-harness-engineering-2-wide.svg" alt="1 Prompt · 2 Context · 3 Harness · 4 Co-evolve" width="100%">
 </picture>
 
@@ -122,7 +122,7 @@ A domain label is a weak description. The survey asks which runtime part absorbs
 The coarsest cut is how long the task is. The survey's levels:
 
 | Level · Shape · Primary bottleneck |
-| --- |
+| :--- |
 | <strong>L1</strong><br>**Shape** — One step<br>**Primary bottleneck** — Context, and a local check |
 | <strong>L2</strong><br>**Shape** — A few steps<br>**Primary bottleneck** — Action, state, verification |
 | <strong>L3</strong><br>**Shape** — Long horizon<br>**Primary bottleneck** — Context, state, control |
@@ -133,7 +133,7 @@ The transition the survey calls the consequential one is L2 to L3. A short task 
 Across domains, the survey's bottleneck migration is: verification in software engineering, observation and action in web and GUI work, context and state in research, verification again in medicine because the constraint is safety, and the control loop in embodied settings. The reusable rules sit under the domain names.
 
 | If the task has · The failure you should expect · Build this |
-| --- |
+| :--- |
 | <strong>A long horizon</strong><br>**The failure you should expect** — State drift<br>**Build this** — Checkpoints, summaries, and artifacts. Design context and the store together |
 | <strong>Partial observability</strong><br>**The failure you should expect** — The model acts on a guess about hidden state<br>**Build this** — Structured observations, at the level of the next action |
 | <strong>A strong oracle</strong><br>**The failure you should expect** — You can tell pass from fail mechanically<br>**Build this** — A verifier loop and a repair cycle. Coding tests are the clear case |
@@ -168,7 +168,7 @@ A checkpoint is a durable record of where to restart. A transcript alone cannot 
 ## Patterns worth copying
 
 | Pattern · Use it when · Leave it when |
-| --- |
+| :--- |
 | <strong>**Name the pair**</strong><br>**Use it when** — You are comparing two agents or two scores<br>**Leave it when** — You only changed a prompt and you already know which runtime you held fixed |
 | <strong>**Observation co-designed with action**</strong><br>**Use it when** — The model keeps missing the state it needs in order to act<br>**Leave it when** — The environment is already a clean API with a schema |
 | <strong>**Externalize the long horizon**</strong><br>**Use it when** — The task is L3 or L4<br>**Leave it when** — The whole job fits in one call |
@@ -195,7 +195,7 @@ A checkpoint is a durable record of where to restart. A transcript alone cannot 
 Task: a hypothetical research agent for this guide. The job is L3. The oracle is weak, because a page can sound finished and still invent a source. The survey's configuration for that pressure is provenance, intermediate review, and artifacts. This mapping is the guide's, laid onto the six parts.
 
 | Part · Proposed contract |
-| --- |
+| :--- |
 | <strong>Observation</strong><br>The raw source, left intact, plus the page the last run wrote |
 | <strong>Context</strong><br>The question, the skill, and the one page that matches. The corpus stays on disk |
 | <strong>Control</strong><br>Search notes, then sources, then write back, then stop. One retry on a failed fetch |

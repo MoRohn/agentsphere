@@ -18,9 +18,9 @@
 Write down what the agent can touch, who can put words in front of it, and which actions are allowed to stick. That is a threat model at the altitude this guide uses.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
 
 ## What you will be able to do
 
@@ -31,7 +31,7 @@ Write down what the agent can touch, who can put words in front of it, and which
 ## Assets
 
 | Asset · Examples · Why an agent makes it sharper |
-| --- |
+| :--- |
 | <strong>Secrets</strong><br>**Examples** — API keys, session cookies, deploy tokens<br>**Why an agent makes it sharper** — They often sit in the same environment the tools can read |
 | <strong>The repo</strong><br>**Examples** — Source, history, CI config<br>**Why an agent makes it sharper** — A write tool can change it, and a read tool can exfiltrate it |
 | <strong>Other people's data</strong><br>**Examples** — Tickets, mail, documents the tools can open<br>**Why an agent makes it sharper** — A summary can reveal private information |
@@ -67,8 +67,8 @@ An MCP server or a skill pack is code plus instructions from someone else. The m
 **Habit:** read the skill, pin a commit, run install in a place that does not hold production keys. Details: [supply chain](gateway-and-supply-chain.md).
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-threat-model-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-threat-model-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-threat-model-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-threat-model-wide.svg">
   <img src="../../assets/native/flow-threat-model-wide.svg" alt="Secrets, repo, data, logs, quota · Injection, leakage, broad tools, untrusted skills · Narrow tools, redaction, review on writes" width="100%">
 </picture>
 
@@ -92,7 +92,7 @@ If the write-review row is empty, you do not have a stop condition. You have a h
 [OpenAI's prompt-injection design note](https://openai.com/index/designing-agents-to-resist-prompt-injection/) discusses limiting the impact of untrusted content. **Synthesis.** Use artificial records and a disposable environment to check controls outside the prompt.
 
 | Exposure · Control · Evidence before release |
-| --- |
+| :--- |
 | <strong>A document changes the proposed recipient</strong><br>**Control** — Bind approval to actor, destination, payload, revision and expiry<br>**Evidence before release** — Editing the draft invalidates the approval. Denial leaves no send event. |
 | <strong>A lookup crosses accounts</strong><br>**Control** — Scope short-lived credentials per user and tool. Filter before retrieval.<br>**Evidence before release** — A second test user cannot read the first user's record or cached answer. |
 | <strong>A package inherits host privileges</strong><br>**Control** — Pin and review changes. Use an isolated worker with a limited filesystem and outbound destinations.<br>**Evidence before release** — The test environment contains no personal sessions or production tokens. Unexpected access is denied and logged. |

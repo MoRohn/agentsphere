@@ -18,7 +18,7 @@
 Two catalogs: a stack for agent-made motion, and a list of references for visual craft for websites.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/sources.svg" width="17" alt=""> Sources | [@N01ennn](https://x.com/N01ennn/status/2108182955671580771), [@himanshubuildss](https://x.com/himanshubuildss/status/2108540618553356666) |
 | <img src="../../assets/native/posted.svg" width="17" alt=""> Posted | 2026-10-08 and 2026-10-09 |
 | <img src="../../assets/native/concept.svg" width="17" alt=""> Concept | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
@@ -30,7 +30,7 @@ Two catalogs: a stack for agent-made motion, and a list of references for visual
 ## Claims worth isolating
 
 | Claim · Status |
-| --- |
+| :--- |
 | <strong>The one-line stack: model, skill, engine</strong><br>Per post, and a useful established split even if the credits are wrong |
 | <strong>Netflix engineers posted the twenty repos</strong><br>Per post. Unverified here |
 | <strong>Built for, or demonstrated on, Opus 5.5</strong><br>Per post |

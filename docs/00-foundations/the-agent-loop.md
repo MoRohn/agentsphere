@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/agent-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/agent-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/agent-loop-dark.svg">
   <img src="../../assets/diagrams/agent-loop-light.svg" alt="The agent loop: perceive, plan, act, observe, remember, then stop or continue." width="100%">
 </picture>
@@ -20,9 +20,9 @@
 The model chooses the next step. The loop is everything around that choice: looking, acting, reading the result, writing down what matters, and knowing when to end.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [What is an agent](what-is-an-agent.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [What is an agent](what-is-an-agent.md) |
 
 ## What you will be able to do
 
@@ -33,7 +33,7 @@ The model chooses the next step. The loop is everything around that choice: look
 ## Six steps
 
 | Step · The agent is · A research example |
-| --- |
+| :--- |
 | <strong>1. Perceive</strong><br>**The agent is** — Reading the goal and the latest context<br>**A research example** — "What does the @fleyta88 post claim about memory?" |
 | <strong>2. Plan</strong><br>**The agent is** — Choosing the next step, small enough to check<br>**A research example** — "Open the post before writing the page." |
 | <strong>3. Act</strong><br>**The agent is** — Calling a tool or writing an artifact<br>**A research example** — Fetch the post. Append a paragraph. |
@@ -42,8 +42,8 @@ The model chooses the next step. The loop is everything around that choice: look
 | <strong>6. Stop, or loop</strong><br>**The agent is** — Ending, or returning to plan<br>**A research example** — Stop when the page cites the post and marks the gap. |
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-the-agent-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-the-agent-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-the-agent-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-the-agent-loop-wide.svg">
   <img src="../../assets/native/flow-the-agent-loop-wide.svg" alt="1 Perceive · 2 Plan · 3 Act · 4 Observe · 5 Remember · 6 Stop? · Stop" width="100%">
 </picture>
 
@@ -59,7 +59,7 @@ Keep separate endings for **verified**, **blocked**, **failed** and **out of bud
 ## Where loops fail
 
 | Failure · What you see · What to add |
-| --- |
+| :--- |
 | <strong>No stop</strong><br>**What you see** — Steps continue after the goal is met<br>**What to add** — A written definition of done, and a budget |
 | <strong>No memory</strong><br>**What you see** — The same search happens every session<br>**What to add** — A page written in step 5 |
 | <strong>Action without observation</strong><br>**What you see** — The agent declares success it did not check<br>**What to add** — A required read of the tool result |

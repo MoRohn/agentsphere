@@ -18,16 +18,16 @@
 One visual system, so a page added in six months still looks like it belongs.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | About 10 minutes |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | [Contributing](../CONTRIBUTING.md) |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Contributing](../CONTRIBUTING.md) |
 
 ## Name and mark
 
 The name in prose is `agentsphere`, one word. The wordmark is `Agentsphere`: `Agent` in navy on a light page and white on a dark page, `sphere` in orange. The mark is the owner's artwork: a white robot head, dark visor, orange eyes, an orange antenna, and circuit traces, on an orange disc. Light pages use the navy crescent. Dark pages use the white crescent, and `sphere` keeps its orange glow. The files are that artwork, cropped, with the page color removed. Do not redraw them.
 
 | File · Role |
-| --- |
+| :--- |
 | <strong>[logo-dark.png](../assets/logo-dark.png), [logo-light.png](../assets/logo-light.png)</strong><br>App-icon mark, 640×640. Transparent outside the disc |
 | <strong>[banner-dark.png](../assets/banner-dark.png), [banner-light.png](../assets/banner-light.png)</strong><br>Masthead. Light is 1600×542, dark is 1600×546. Transparent |
 | <strong>[social-preview.png](../assets/social-preview.png)</strong><br>Share image, 1280×640. Dark page color, the mark, and the four levels |
@@ -40,7 +40,7 @@ The README chooses the light or dark masthead with a `<picture>` element and `pr
 ## Palette
 
 | Token · Hex · Role |
-| --- |
+| :--- |
 | <strong>Navy</strong><br>**Hex** — `#10243F`<br>**Role** — Crescent, visor, structure, light-theme dots |
 | <strong>Orange</strong><br>**Hex** — `#F5A31A`<br>**Role** — Disc, antenna, eyes, wordmark, rules |
 | <strong>Deep orange</strong><br>**Hex** — `#C96E00`<br>**Role** — Second accent on a light figure |

@@ -18,9 +18,9 @@
 Agents act, and that is the risk. This section is what to allow, and what a person should check before a message is sent, money is spent, or a file is deleted. It also covers the tools and middlemen you install. It does not include instructions for attacking a system.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 40 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Tools and MCP](../02-tools-mcp/tools-and-mcp.md) |
 
 ## Pages
 

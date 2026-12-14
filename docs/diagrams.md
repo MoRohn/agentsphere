@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../assets/native/agent-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../assets/native/agent-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagrams/agent-loop-dark.svg">
   <img src="../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -32,12 +32,12 @@ Each figure is a light file and a dark file. The page picks one with `<picture>`
 Three maps are SVG only. They are the front door, not a second copy of a lesson: the harness hero, the learning-path journey, and the agent landscape. The pages they open carry the editable detail.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | All paths |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | Browse |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 
 | Figure · SVG · Mermaid and lesson |
-| --- |
+| :--- |
 | <strong>Agent loop</strong><br>**SVG** — [agent-loop-light.svg](../assets/diagrams/agent-loop-light.svg)<br>**Mermaid and lesson** — [The agent loop](00-foundations/the-agent-loop.md) |
 | <strong>Wiki memory</strong><br>**SVG** — [wiki-memory-light.svg](../assets/diagrams/wiki-memory-light.svg)<br>**Mermaid and lesson** — [Wiki memory](01-agent-patterns/wiki-memory.md) |
 | <strong>Model, host and MCP server</strong><br>**SVG** — [mcp-light.svg](../assets/diagrams/mcp-light.svg)<br>**Mermaid and lesson** — [Tools and MCP](02-tools-mcp/tools-and-mcp.md) |

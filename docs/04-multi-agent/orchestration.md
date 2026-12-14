@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/orchestration-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/orchestration-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/orchestration-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/orchestration-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/orchestration-dark.svg">
   <img src="../../assets/diagrams/orchestration-light.svg" alt="A lead agent writes a plan. Three phases each contain workers. Results combine at the end." width="100%">
 </picture>
@@ -20,9 +20,9 @@
 One agent writes the plan. Other agents do slices of it. Something combines the slices into one result. That is the whole pattern. The rest is discipline.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [ReAct and plan-and-execute](../01-agent-patterns/react-and-plan-execute.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [ReAct and plan-and-execute](../01-agent-patterns/react-and-plan-execute.md) |
 
 ## What you will be able to do
 
@@ -33,7 +33,7 @@ One agent writes the plan. Other agents do slices of it. Something combines the 
 ## Three shapes
 
 | Shape · How work moves · Use it when |
-| --- |
+| :--- |
 | <strong>**Pipeline**</strong><br>**How work moves** — A, then B, then C. Each reads the previous artifact.<br>**Use it when** — The steps are different jobs: research, then draft, then review |
 | <strong>**Fan-out**</strong><br>**How work moves** — Several agents take independent slices, then a merge<br>**Use it when** — The slices do not need each other |
 | <strong>**Lead / worker**</strong><br>**How work moves** — A lead writes a phased plan. Workers run inside phases. The lead merges.<br>**Use it when** — The plan itself is a decision, and later phases depend on earlier ones |
@@ -43,8 +43,8 @@ Fan-out inside a phase, and a pipeline across phases, is the picture in the diag
 A lead, a phase, and a merge are a control-loop choice. The survey's name for that runtime, and for the five parts around it, is [harness engineering](../01-agent-patterns/harness-engineering.md).
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-orchestration-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-orchestration-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-orchestration-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-orchestration-wide.svg">
   <img src="../../assets/native/flow-orchestration-wide.svg" alt="Lead agent writes the plan · Phase 1: map · Worker A: billing · Worker B: access · Phase 3: check · Combine the results" width="100%">
 </picture>
 
@@ -60,7 +60,7 @@ For the independently located product documentation and a pause that can look li
 ## What has to be true for the pattern to work
 
 | Requirement · If it is missing |
-| --- |
+| :--- |
 | <strong>The plan is visible</strong><br>You cannot tell a thoughtful phase from a swarm |
 | <strong>Each phase has an input and an output artifact</strong><br>Workers overwrite each other in prose |
 | <strong>Later phases can read earlier artifacts</strong><br>The check phase argues from memory of a chat it did not see |

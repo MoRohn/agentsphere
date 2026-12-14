@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/wiki-memory-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/wiki-memory-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/wiki-memory-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/wiki-memory-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/wiki-memory-dark.svg">
   <img src="../../assets/diagrams/wiki-memory-light.svg" alt="Wiki memory: raw sources on the left, maintained pages on the right, and a loop that writes answers back." width="100%">
 </picture>
@@ -22,9 +22,9 @@ Make the agent write something worth remembering. The next question searches tha
 A single notes file is enough to feel this. The [Builder guide](../../paths/builder/README.md) stops there on purpose. This page grows that file into raw sources, wiki pages, and rules, so a later run can search what you already decided.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 25 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [ReAct and plan-and-execute](react-and-plan-execute.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [ReAct and plan-and-execute](react-and-plan-execute.md) |
 
 ## What you will be able to do
 
@@ -55,7 +55,7 @@ The post's architecture, in its own words, is three pieces: `raw/` as the source
 ## Three pieces
 
 | Piece · Job · Rule |
-| --- |
+| :--- |
 | <strong>**raw/**</strong><br>**Job** — Evidence, kept as it arrived<br>**Rule** — Append. Do not quietly rewrite. |
 | <strong>**wiki/**</strong><br>**Job** — Pages a later run can open, link, and correct<br>**Rule** — Every non-obvious claim points at a raw source. |
 | <strong>**schema**</strong><br>**Job** — The rules of the edit<br>**Rule** — Written down, short enough to follow when you are tired |
@@ -70,8 +70,8 @@ A page in the wiki is allowed to hold:
 ## The loop
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-wiki-memory-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-wiki-memory-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-wiki-memory-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-wiki-memory-wide.svg">
   <img src="../../assets/native/flow-wiki-memory-wide.svg" alt="Question arrives · Search the wiki first · Missing or stale? · Answer from the pages · Read raw sources · Write the answer back · Link, note gaps, fix stale claims · Next run checks the revision" width="100%">
 </picture>
 
@@ -84,7 +84,7 @@ The SVG at the top of this page is the same loop, drawn with the two stores on e
 The post argues that the wiki pattern is "bigger than just better RAG" (per post). The established distinction you can use without taking the slogan on faith:
 
 | Compare · RAG · Wiki memory |
-| --- |
+| :--- |
 | <strong>Unit</strong><br>**RAG** — A retrieved passage<br>**Wiki memory** — A page someone, or something, maintains |
 | <strong>When it is read</strong><br>**RAG** — At question time<br>**Wiki memory** — At question time, first |
 | <strong>What the run leaves</strong><br>**RAG** — A transcript, plus whatever the index already held<br>**Wiki memory** — An updated page |
@@ -96,7 +96,7 @@ Use retrieval to find the passage. Use the wiki so you do not have to rediscover
 ## How agentsphere follows it
 
 | Karpathy-style piece, per the post · This repository |
-| --- |
+| :--- |
 | <strong>raw/</strong><br>The original post, linked from the page and listed in [references](../references.md) |
 | <strong>wiki/</strong><br>[`docs/`](../README.md) |
 | <strong>schema</strong><br>[CONTRIBUTING](../../CONTRIBUTING.md) |

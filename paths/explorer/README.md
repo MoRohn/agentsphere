@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/explorer-route-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/explorer-route-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/explorer-route-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/explorer-route-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/explorer-route-dark.svg">
     <img src="../../assets/diagrams/explorer-route-light.svg" alt="A chat turn gives a reply. An agent can choose another step or stop for review." width="100%">
   </picture>
@@ -19,17 +19,17 @@
 You need a chat or agent app you already trust and about ten minutes. No code, extra accounts or private files. If you have no app, grade the two drafts below on paper first.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 10 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The two sample messages below |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | The two sample messages below |
 
 ## What you will be able to do
 
 Choose a helper, delegate a small job and check a useful meeting note yourself.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-explorer-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-explorer-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-explorer-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-explorer-wide.svg">
   <img src="../../assets/native/flow-explorer-wide.svg" alt="Chat turn · One reply · Agent run · Choose a step · Read the result · Stop for review" width="100%">
 </picture>
 

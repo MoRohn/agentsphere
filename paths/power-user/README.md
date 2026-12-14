@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/power-route-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/power-route-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/power-route-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/power-route-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/power-route-dark.svg">
     <img src="../../assets/diagrams/power-route-light.svg" alt="Change one component: tune the harness, run a lead and a merge, keep a workflow you can repeat, and debug with one change." width="100%">
   </picture>
@@ -20,15 +20,15 @@
 Start with a failure you can reproduce. Did the agent receive the wrong record, ignore the right one or save a proposal that should have failed review? Pick one explanation and test it. You can practice on the four cases below before touching a real system.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | Ongoing. One diagnosis is a sitting. A workflow is longer |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | An [Operator](../operator/README.md) score sheet, a failing trace, or Python 3.11+ for the replay below |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | An [Operator](../operator/README.md) score sheet, a failing trace, or Python 3.11+ for the replay below |
 
 Changing several parts together makes it harder to attribute a gain. Start with a controlled comparison.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-power-user-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-power-user-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-power-user-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-power-user-wide.svg">
   <img src="../../assets/native/flow-power-user-wide.svg" alt="Tune · Many agents · Workflow · Debug" width="100%">
 </picture>
 
@@ -76,7 +76,7 @@ If you have a trace, mark the first step where the run diverged from what you ex
 ## Further practice
 
 | Order · Open · You can leave when |
-| --- |
+| :--- |
 | <strong>1</strong><br>**Open** — [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md)<br>**You can leave when** — A real failure has one diagnosis and one change |
 | <strong>2</strong><br>**Open** — [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md)<br>**You can leave when** — You can add a note on that page's terms without inventing a benchmark number |
 | <strong>3</strong><br>**Open** — [Orchestration](../../docs/04-multi-agent/orchestration.md)<br>**You can leave when** — A job you have is drawn as a lead, phases, and a merge, with the log lines you require |
@@ -100,7 +100,7 @@ Use [the six responsibilities](../../docs/01-agent-patterns/harness-engineering.
 Document three things so a teammate can repeat the work.
 
 | Piece · Where it lives · Playbook |
-| --- |
+| :--- |
 | <strong>The steps that repeat</strong><br>**Where it lives** — `SKILL.md`<br>**Playbook** — [Write a skill](../../docs/09-playbooks/write-a-skill.md) |
 | <strong>What the next run must already know</strong><br>**Where it lives** — raw, wiki, schema<br>**Playbook** — [Research agent](../../docs/09-playbooks/research-agent.md) |
 | <strong>What a person still accepts</strong><br>**Where it lives** — the gate on the score sheet<br>**Playbook** — [Score a run](../../docs/09-playbooks/score-a-run.md) |

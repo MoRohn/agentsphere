@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/cloud-vs-local-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/cloud-vs-local-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/cloud-vs-local-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/cloud-vs-local-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/cloud-vs-local-dark.svg">
   <img src="../../assets/diagrams/cloud-vs-local-light.svg" alt="Local agents share your machine. Cloud agents run the task in a remote environment." width="100%">
 </picture>
@@ -20,9 +20,9 @@
 A local agent shares your machine. A cloud agent takes a task and runs it somewhere else, then hands you an artifact. One post is a strong argument for the second, aimed at teams still buying a license per seat.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -33,15 +33,15 @@ A local agent shares your machine. A cloud agent takes a task and runs it somewh
 ## Two topologies
 
 | Compare · Local · Cloud |
-| --- |
+| :--- |
 | <strong>Where the loop is</strong><br>**Local** — Your process, IDE, or terminal<br>**Cloud** — A remote environment |
 | <strong>Review</strong><br>**Local** — Inspect local edits and tool events<br>**Cloud** — Demand a reviewable artifact and event trail |
 | <strong>Availability</strong><br>**Local** — Depends on the local worker and power<br>**Cloud** — Depends on service limits and job lifetime |
 | <strong>Data boundary</strong><br>**Local** — Check remote inference, connectors and logs<br>**Cloud** — Check tenants, region, credentials and retention |
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-cloud-and-local-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-cloud-and-local-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-cloud-and-local-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-cloud-and-local-wide.svg">
   <img src="../../assets/native/flow-cloud-and-local-wide.svg" alt="You · IDE or terminal · Agent on the machine · Task · Remote environment · Branch, checks, review" width="100%">
 </picture>
 
@@ -54,7 +54,7 @@ These are execution locations. Either can run unattended or wait for review. In 
 What the post is asserting, stripped to propositions:
 
 | Proposition · Status |
-| --- |
+| :--- |
 | <strong>Per-seat local coding agents leave a team behind cloud-agent teams</strong><br>Per post. An argument, not a measurement in the post |
 | <strong>Named cloud options include Devin, Amp, and Factory</strong><br>Per post, as examples |
 | <strong>Building your own "code factory" is the wrong project</strong><br>Per post, as advice |
@@ -68,7 +68,7 @@ What the post is asserting, stripped to propositions:
 **Synthesis.** Use the post as a prompt to choose on purpose. These questions are the guide's, not the post's:
 
 | Question · Lean local · Lean cloud |
-| --- |
+| :--- |
 | <strong>How long is the task?</strong><br>**Lean local** — Minutes, you are pairing<br>**Lean cloud** — Long enough that you will context-switch away |
 | <strong>How secret is the repo?</strong><br>**Lean local** — Keys, unpublished data, a machine that must stay offline<br>**Lean cloud** — A repo the platform is allowed to see |
 | <strong>What do you review?</strong><br>**Lean local** — The steps, live<br>**Lean cloud** — A branch and a log |

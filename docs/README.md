@@ -84,7 +84,7 @@ Each card is a link. The pill is who that section is written for.
 </p>
 
 | Starting point · Suggested reading |
-| --- |
+| :--- |
 | <strong>Five minutes</strong><br>The [harness picture](01-agent-patterns/harness-engineering.md): name the model, then one other part |
 | <strong>New here</strong><br>[How to read a claim](how-to-read.md), [what is an agent](00-foundations/what-is-an-agent.md), then the harness |
 | <strong>Building</strong><br>[Harness engineering](01-agent-patterns/harness-engineering.md), [wiki memory](01-agent-patterns/wiki-memory.md), and the [research playbook](09-playbooks/research-agent.md) |
@@ -167,7 +167,7 @@ Compare execution, access, approval, billing and background work across five doc
 ## Reference
 
 | Page · Use it for |
-| --- |
+| :--- |
 | <strong>[Learning paths](learning-paths.md)</strong><br>A sequence and a readiness check |
 | <strong>[Glossary](glossary.md)</strong><br>A term in one or two sentences |
 | <strong>[How to read](how-to-read.md)</strong><br>The three claim labels |

@@ -18,14 +18,14 @@
 Use several agents when the job splits cleanly and one of them is in charge of combining the results. The cost is more calls, more disagreements, and more to debug. One agent is the right answer until the split is obvious.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 20 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Plan-and-execute](../01-agent-patterns/react-and-plan-execute.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Plan-and-execute](../01-agent-patterns/react-and-plan-execute.md) |
 
 ## Pages
 
 | Page · You leave able to |
-| --- |
+| :--- |
 | <strong>[Orchestration](orchestration.md)</strong><br>Draw a lead, phases, workers, and a merge, and say what a product must show you |
 
 ## Practice

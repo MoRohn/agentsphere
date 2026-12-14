@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/builder-route-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/builder-route-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/builder-route-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/builder-route-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/builder-route-dark.svg">
     <img src="../../assets/diagrams/builder-route-light.svg" alt="Five steps: a loop, a tool, notes, a skill, and a check." width="100%">
   </picture>
@@ -19,13 +19,13 @@
 Build a meeting helper that can ask for a record and propose a note. You own the lookup, the file and the decision to save. A line like `Checked: M2` can be made up. By the end you will be able to catch that.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | One sitting |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | A fresh folder and Python 3.11 or newer, or use the manual route. No API key for the rehearsal. |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | A fresh folder and Python 3.11 or newer, or use the manual route. No API key for the rehearsal. |
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-builder-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-builder-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-builder-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-builder-wide.svg">
   <img src="../../assets/native/flow-builder-wide.svg" alt="Loop · Read update · Inspect note · Apply saved rule · Verify and read back" width="100%">
 </picture>
 

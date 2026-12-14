@@ -18,9 +18,9 @@
 Choose one skill and one engine from the catalogs. Review them. Make one small artifact.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Power user |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About an hour, plus whatever the renderer needs |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Creative toolkits](../03-prompting-skills/creative-toolkits.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A reviewed choice, and one short artifact or a written rejection of the pack |
 
 ## 1. Name the artifact before the tool
@@ -30,7 +30,7 @@ Write one sentence: "A 10-second title card for agentsphere," or "One scroll sec
 ## 2. Pick from the lists, narrowly
 
 | Job · Pick · Leave |
-| --- |
+| :--- |
 | <strong>Motion</strong><br>**Pick** — One engine (the post groups HyperFrames, Remotion, GSAP, Motion, Lottie) and one skill<br>**Leave** — The other eighteen names |
 | <strong>A website section</strong><br>**Pick** — [scrolltide.co](https://scrolltide.co) or one link you open from the [source post](https://x.com/himanshubuildss/status/2108540618553356666)<br>**Leave** — The other nine, until this one has taught you something |
 
@@ -41,7 +41,7 @@ The original catalogs are linked on the concept page. Only [claude-motion](https
 Answer on a note, from the files, not from the README's adjectives.
 
 | Question · Answer you can accept |
-| --- |
+| :--- |
 | <strong>What does the install command execute?</strong><br>You read it |
 | <strong>Which commit will you pin?</strong><br>A specific revision |
 | <strong>What tools does the skill tell the agent to call?</strong><br>A list you would show a teammate |
@@ -65,7 +65,7 @@ Put the brief in a file. Point the agent at the skill. Keep your standing rules 
 ## 5. Watch the trajectory
 
 | Keep · Rework |
-| --- |
+| :--- |
 | <strong>It followed the skill's checks</strong><br>It invented a second framework halfway |
 | <strong>The output is the file you named</strong><br>The output is a description of a file |
 | <strong>You can see timing or layout decisions</strong><br>The prompt was only "make it premium" |

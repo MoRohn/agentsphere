@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/agent-loop-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/agent-loop-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/agent-loop-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/agent-loop-wide.svg">
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/diagrams/agent-loop-dark.svg">
   <img src="../../assets/diagrams/agent-loop-light.svg" alt="The agent loop" width="100%">
 </picture>
@@ -20,9 +20,9 @@
 Sketch one agent on a single page, then walk one task through the loop. You do not need a model, an API key, or a repository.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Explorer |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 40 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [What is an agent](../00-foundations/what-is-an-agent.md) and [the loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [What is an agent](../00-foundations/what-is-an-agent.md) and [the loop](../00-foundations/the-agent-loop.md) |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | `agent-card.md`: six parts, a stop rule, and one trace |
 
 This is synthesis. The card is a way to see an agent before you buy one.
@@ -79,7 +79,7 @@ Your trace should be this specific. "The agent does research" is the step you st
 Circle the step that would fail first if you ran this tomorrow with a model in the loop. The usual ones:
 
 | If you notice · The thin step · The smallest fix |
-| --- |
+| :--- |
 | <strong>It would search again next week</strong><br>**The thin step** — Remember<br>**The smallest fix** — Name the file that must exist |
 | <strong>It would keep going after the page exists</strong><br>**The thin step** — Stop<br>**The smallest fix** — Write done-when, and a maximum number of steps |
 | <strong>It would claim the file was written</strong><br>**The thin step** — Observe<br>**The smallest fix** — Require a read of the file after the write |

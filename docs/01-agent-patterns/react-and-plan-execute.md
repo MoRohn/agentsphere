@@ -20,9 +20,9 @@ Two established ways to shape the loop. One keeps the plan inside the next actio
 The loop in the [Builder guide](../../paths/builder/README.md) is the first shape, small enough to run: the model proposes, a tool may act, the result comes back, and a check decides whether the answer counts. `Runner.run_sync` in the OpenAI Agents SDK is one implementation of that cycle. This page is how to choose when the plan should be written down instead.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [The agent loop](../00-foundations/the-agent-loop.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [The agent loop](../00-foundations/the-agent-loop.md) |
 
 ## What you will be able to do
 
@@ -60,8 +60,8 @@ Use it when:
 The risk is a plan that becomes fan fiction. A plan step that does not end in a tool call or a written artifact is still a wish. Require each step to name its observation.
 
 <picture>
-  <source media="(max-width: 760px)" srcset="../../assets/native/flow-react-and-plan-execute-phone.svg">
-  <source media="(min-width: 761px)" srcset="../../assets/native/flow-react-and-plan-execute-wide.svg">
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-react-and-plan-execute-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-react-and-plan-execute-wide.svg">
   <img src="../../assets/native/flow-react-and-plan-execute-wide.svg" alt="Reason · Act · Observe · Write the plan · Execute one step · Observe and revise · Done-when is true" width="100%">
 </picture>
 
@@ -84,7 +84,7 @@ Compare one attempt, one retry with test feedback and candidate selection at equ
 ## Choosing
 
 | Situation · Lean toward |
-| --- |
+| :--- |
 | <strong>One sitting, a few tool calls, you are watching</strong><br>ReAct |
 | <strong>A goal you can state, work you can split, a definition of done</strong><br>Plan-and-execute |
 | <strong>Either, if the same questions will return tomorrow</strong><br>Add [wiki memory](wiki-memory.md) |

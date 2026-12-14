@@ -20,9 +20,9 @@ Put stable procedure in a skill, facts in a file, and secrets in a store the pro
 **Why it matters.** A procedure that lives only in a long prompt is hard to review, and important steps can be missed. The [Builder guide](../../paths/builder/README.md) loads one `SKILL.md` into a working agent and leaves today's job in the message. This page is how to split the rest: system prompt, skill, task, and context.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Builder |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | [Memory, tools, and planning](../00-foundations/memory-tools-planning.md) |
 
 ## What you will be able to do
 
@@ -33,7 +33,7 @@ Put stable procedure in a skill, facts in a file, and secrets in a store the pro
 ## Four layers
 
 | Layer · Changes · Holds · Example |
-| --- |
+| :--- |
 | <strong>**System prompt**</strong><br>**Changes** — Rarely<br>**Holds** — Role, safety rules, definition of done<br>**Example** — "You maintain a wiki. Cite sources. Mark per-post claims." |
 | <strong>**Skill**</strong><br>**Changes** — When the job type changes<br>**Holds** — Steps, checks, formats for one kind of work<br>**Example** — "To cite a source, follow this checklist." |
 | <strong>**Task**</strong><br>**Changes** — Every run<br>**Holds** — The goal for this run<br>**Example** — "Update the gateway page from a new source." |
@@ -73,7 +73,7 @@ A prompt is a poor vault. Anything the model can see, a tool result or a later p
 Close the session, clear the store in a test copy and check which versioned artifact changed. An improved second answer alone does not identify the cause.
 
 | What changes · What persists · When to try it |
-| --- |
+| :--- |
 | <strong>Examples or feedback in the current call</strong><br>**What persists** — Only what you supply again<br>**When to try it** — Teach a format before changing code |
 | <strong>Retrieved facts, saved episodes or a reviewed skill</strong><br>**What persists** — External data or procedure<br>**When to try it** — Frequently revised knowledge or repeated tasks |
 | <strong>Prompt, tool or routing policy selected by an optimizer</strong><br>**What persists** — Versioned harness<br>**When to try it** — A recurring failure with a trustworthy score |

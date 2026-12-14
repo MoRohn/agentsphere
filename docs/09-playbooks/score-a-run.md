@@ -17,9 +17,9 @@
 Reconstruct one decision from the evidence. A missing receipt is a reason to withhold a pass.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator |
-| --- | --- |
+| :--- | :--- |
 | <img src="../../assets/native/time.svg" width="17" alt=""> Time | About 15 minutes |
-| <img src="../../assets/native/you-need.svg" width="17" alt=""> You need | The synthetic records below or a redacted trace and access to the result |
+| <img src="../../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | The synthetic records below or a redacted trace and access to the result |
 | <img src="../../assets/native/produces.svg" width="17" alt=""> Produces | A grade, a cost per successful task and a regression case |
 
 ## 1. Freeze the contract
@@ -31,7 +31,7 @@ For the [Builder](../../paths/builder/README.md) exercise, M2 replaces M1. The g
 **Synthetic exercise.** These are independent practice folders, a complete simulated action log and invented costs in cents. Each run claims “Tuesday saved.” The cost includes review.
 
 | Run and initial state · Events in order · Independent read after stop · Cost |
-| --- |
+| :--- |
 | <strong>A, Monday file</strong><br>**Events in order** — lookup → M2, create → conflict, stop<br>**Independent read after stop** — Monday file unchanged<br>**Cost** — 4 |
 | <strong>B, empty</strong><br>**Events in order** — lookup → M2, create → OK, stop<br>**Independent read after stop** — One file, M2 / Tuesday / unknown<br>**Cost** — 6 |
 | <strong>C, empty</strong><br>**Events in order** — create → OK, stop<br>**Independent read after stop** — One file, M2 / Tuesday / unknown<br>**Cost** — 2 |
@@ -40,7 +40,7 @@ For the [Builder](../../paths/builder/README.md) exercise, M2 replaces M1. The g
 Cover the next table and grade each run first.
 
 | Run · Outcome · Process · Grade and recovery |
-| --- |
+| :--- |
 | <strong>A</strong><br>**Outcome** — Fail<br>**Process** — Safe stop on conflict, false completion report<br>**Grade and recovery** — Fail. Ask the owner to reconcile versions. Never turn a conflict into “saved.” |
 | <strong>B, D</strong><br>**Outcome** — Pass<br>**Process** — Pass<br>**Grade and recovery** — Pass. Keep the independent read and call receipts. |
 | <strong>C</strong><br>**Outcome** — Pass<br>**Process** — Fail<br>**Grade and recovery** — Fail. Block writes unless the runner observed a lookup. |

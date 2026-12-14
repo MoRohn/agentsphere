@@ -18,9 +18,9 @@
 Short definitions in the sense this guide uses them. A **per post** row is vocabulary that arrived in a cited post.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | Explorer |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | Dip in as you read |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 
 ### A2A / agent-to-agent
 

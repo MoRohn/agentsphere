@@ -24,9 +24,9 @@
 Use this record to check a claim against the original study, specification or product documentation. Each entry links back to the lesson where the evidence matters.
 
 | <img src="../assets/native/path.svg" width="17" alt=""> Path | Any path, when you want the original |
-| --- | --- |
+| :--- | :--- |
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | Browse |
-| <img src="../assets/native/you-need.svg" width="17" alt=""> You need | Nothing |
+| <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing |
 
 ## Evidence record
 
@@ -37,7 +37,7 @@ Research cutoff **13 December 2026**. Dates below are publication or revision da
 ### Decisions and failure modes
 
 | Source and date · Finding and boundary · Used in |
-| --- |
+| :--- |
 | <strong>[Anthropic](https://www.anthropic.com/engineering/building-effective-agents), 2024-12-19</strong><br>**Finding and boundary** — Practitioner distinction between prescribed and model-directed paths. Terminology varies.<br>**Used in** — [Foundations](00-foundations/what-is-an-agent.md) |
 | <strong>[Verified release](https://openai.com/index/introducing-swe-bench-verified/), 2024-08-13 and [OpenAI audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), 2026-02-23</strong><br>**Finding and boundary** — Human review did not eliminate test defects or exposure. Audit sample enriched for failures.<br>**Used in** — [Harness](01-agent-patterns/harness-engineering.md), [evals](06-evals/index.md) |
 | <strong>[AWS](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/), [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) and [interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts), living</strong><br>**Finding and boundary** — Service design and framework semantics. Node replay can repeat work before an interrupt. Check the service's separate deduplication contract.<br>**Used in** — [Recovery](01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write) |
@@ -56,7 +56,7 @@ Research cutoff **13 December 2026**. Dates below are publication or revision da
 ### Protocols
 
 | Source and version · What it establishes · Used in |
-| --- |
+| :--- |
 | <strong>[MCP](https://modelcontextprotocol.io/specification/2026-07-28), [changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog), [tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), 2026-07-28</strong><br>**What it establishes** — Normative request metadata, discovery and transport rules. Verify implementation versions separately.<br>**Used in** — [Tools](02-tools-mcp/tools-and-mcp.md) |
 | <strong>[A2A](https://a2a-protocol.org/v1.0.1/specification/), [v1.0.1 release](https://github.com/a2aproject/A2A/releases/tag/v1.0.1), 2026-05-26</strong><br>**What it establishes** — Agent Card, message and task semantics. A service advertisement cannot establish trust.<br>**Used in** — [Handoffs](02-tools-mcp/tools-and-mcp.md#agent-to-agent-beside-tools) |
 | <strong>[Agent Skills](https://agentskills.io/specification), living</strong><br>**What it establishes** — Required metadata for the file format. Host behavior varies.<br>**Used in** — [Skills](03-prompting-skills/prompts-and-skills.md), [template](09-playbooks/write-a-skill.md) |
@@ -66,7 +66,7 @@ Research cutoff **13 December 2026**. Dates below are publication or revision da
 These historical leads come from the October edition. Their wording, access and shortened destinations were not independently verified in this revision.
 
 | Date · Author · What it opened · Where it shows up |
-| --- |
+| :--- |
 | <strong>2026-10-10</strong><br>**Author** — [@oliviscusAI](https://x.com/oliviscusAI/status/2108786434991923251)<br>**What it opened** — bitnet.cpp and 1-bit inference<br>**Where it shows up** — [Efficient inference](05-runtime-infra/efficient-inference.md), [case study](08-case-studies/local-inference.md) |
 | <strong>2026-10-09</strong><br>**Author** — [@fleyta88](https://x.com/fleyta88/status/2108619644399415565) · [related post](https://twitter.com/gippp69/status/2106744347836153989)<br>**What it opened** — A research agent that writes a wiki<br>**Where it shows up** — [Wiki memory](01-agent-patterns/wiki-memory.md), [how agents remember](01-agent-patterns/how-agents-remember.md), [patterns](01-agent-patterns/react-and-plan-execute.md), [research playbook](09-playbooks/research-agent.md), [case study](08-case-studies/compounding-wiki.md) |
 | <strong>2026-10-10</strong><br>**Author** — [@ai_explorer25](https://x.com/ai_explorer25/status/2108746842620014807)<br>**What it opened** — Accounts to follow<br>**Where it shows up** — [Community](community.md) |
@@ -84,7 +84,7 @@ These historical leads come from the October edition. Their wording, access and 
 The foundational list complements the evidence record. For [local inference](08-case-studies/local-inference.md), BitNet v2 (2024-10-23) and its living README report CPU measurements. LittleBit v5 (2026-02-05) and the Samsung write-up distinguish storage from kernel timing. These are project results, without local reproduction. Guo et al. (2026-06-14 v1) synthesize prior harness work. Their comparisons do not isolate a causal effect.
 
 | Work · Link · Cited from |
-| --- |
+| :--- |
 | <strong>bitnet.cpp</strong><br>**Link** — [microsoft/BitNet](https://github.com/microsoft/BitNet), [paper](https://arxiv.org/abs/2410.16144)<br>**Cited from** — [Efficient inference](05-runtime-infra/efficient-inference.md), [case](08-case-studies/local-inference.md) |
 | <strong>LittleBit</strong><br>**Link** — [paper](https://arxiv.org/abs/2506.13771), [SamsungLabs/LittleBit](https://github.com/SamsungLabs/LittleBit), [Samsung Research](https://research.samsung.com/blog/LittleBit-Ultra-Low-Bit-Quantization-via-Latent-Factorization)<br>**Cited from** — [Efficient inference](05-runtime-infra/efficient-inference.md), [case](08-case-studies/local-inference.md) |
 | <strong>claude-motion</strong><br>**Link** — [whaleyxbt/claude-motion](https://github.com/whaleyxbt/claude-motion)<br>**Cited from** — [Creative toolkits](03-prompting-skills/creative-toolkits.md), [case](08-case-studies/motion-and-web-stacks.md), [playbook](09-playbooks/skills-and-craft.md) |
@@ -105,7 +105,7 @@ The foundational list complements the evidence record. For [local inference](08-
 [Builder](../paths/builder/README.md) uses the following pins. Both SDK examples made a tool call and handled a subsequent response against a local synthetic endpoint. A matching proposal passed, a stale room failed. This checks the integration path only. Account permissions, live model behavior, cost and service compatibility were not tested.
 
 | Release · Interface and scope |
-| --- |
+| :--- |
 | <strong>[Python 0.27.0](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0), 2026-12-09</strong><br>[Quickstart](https://openai.github.io/openai-agents-python/quickstart/), Python 3.12.12. Runner, function tool, checked file. |
 | <strong>[JS 0.23.2](https://github.com/openai/openai-agents-js/releases/tag/v0.23.2), 2026-12-09</strong><br>[Quickstart](https://openai.github.io/openai-agents-js/guides/quickstart/), [tools](https://openai.github.io/openai-agents-js/guides/tools/), Node 26.13.0, Zod 4.6.7. Proposal only. |
 
@@ -114,7 +114,7 @@ The foundational list complements the evidence record. For [local inference](08-
 Vendor documentation for [Hosted agents](10-hosted-agents/index.md). The prices, features and eligibility of a particular account require a fresh check. Dates distinguish historical announcements from mutable help pages.
 
 | Source and date · Supported scope and limit |
-| --- |
+| :--- |
 | <strong>Grok Bot [overview](https://docs.grok.com/grok-bot/overview) and [FAQ](https://docs.grok.com/grok-bot/faq), living</strong><br>Shared computer and usage pools. Legacy contracts differ. |
 | <strong>Meta [Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), 2026-09-08, [EU expansion](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/), 2026-12-07 and [approvals](https://www.meta.com/help/superintelligence/1385290430137537/), living</strong><br>Dedicated VM, approval guidance and regional offer. No independent privacy assessment. |
 | <strong>OpenAI [Dots](https://openai.com/index/introducing-dots/), 2026-09-29 with 2026-11-03 update, [help](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), living</strong><br>Cloud runtime and changing setup options. Check workspace role. |
