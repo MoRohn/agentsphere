@@ -67,6 +67,8 @@ flowchart TB
   Host -->|Allowed call| Server["MCP server"]
   Server -->|Result| Host
   Host -->|Observation| Model
+  %% route Proposal and allowed call | Model/brain Host/shield-check-outline Server/server-network |
+  %% route Result and observation | Server/server-network Host/shield-check-outline Model/brain |
 ```
 
 The [revision notes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) remove the old initialization handshake and protocol sessions. Requests carry version and client capabilities in `_meta`. Servers must implement `server/discover`. Clients can use it for version selection. If a job needs state across calls, pass an explicit scoped handle. Do not mix these assumptions with an older SDK that expects `initialize`.

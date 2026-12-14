@@ -24,6 +24,7 @@ watch:
 
 hooks:
   - hooks/pages.py
+  - hooks/visuals.py
 
 validation:
   nav:
@@ -72,11 +73,7 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
-
-extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js
-  - javascripts/mermaid.js
-  - javascripts/diagrams.js
+  - stylesheets/visuals.css
 
 extra:
   social:

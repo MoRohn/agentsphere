@@ -31,6 +31,7 @@ flowchart LR
   O --> S["Score"]
   S --> G["Secure"]
   G --> P
+  %% route Run and review | P/map-marker-outline O/source-branch S/chart-line G/shield-check-outline | Recheck placement whenever permissions or data change.
 ```
 
 ## First shift

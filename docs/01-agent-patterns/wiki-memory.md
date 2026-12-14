@@ -78,6 +78,9 @@ flowchart TD
   W --> K["Link, note gaps, fix stale claims"]
   K --> A
   A --> N["Next run checks the revision"]
+  %% route Check the page | Q/help-circle-outline S/magnify G/file-question-outline | If the page is current, go straight to the answer.
+  %% route Missing or stale | R/book-open-outline W/pencil-outline K/link-variant |
+  %% route Finish and reuse | A/message-text-outline N/restore |
 ```
 
 The SVG at the top of this page is the same loop, drawn with the two stores on either side.

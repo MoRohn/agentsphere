@@ -48,6 +48,8 @@ flowchart LR
     Task["Task"] --> Remote["Remote environment"]
     Remote --> Artifact["Branch, checks, review"]
   end
+  %% route Local | You/account-outline IDE/console LocalAgent/robot-outline |
+  %% route Cloud | Task/clipboard-list-outline Remote/cloud-outline Artifact/source-branch |
 ```
 
 These are execution locations. Either can run unattended or wait for review. In a hybrid setup a local process may send excerpts to a hosted model. Map the worker, model endpoint, tools, state and telemetry separately. If material must stay offline, verify every destination, including fallback paths, before processing it.

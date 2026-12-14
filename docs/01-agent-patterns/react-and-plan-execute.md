@@ -73,6 +73,8 @@ flowchart TD
     Check --> Step
     Check --> Stop["Done-when is true"]
   end
+  %% route ReAct | R/brain Act/lightning-bolt-outline Obs/eye-outline | Feed the observation into the next decision.
+  %% route Plan-and-execute | Plan/map-outline Step/play-outline Check/magnify Stop/flag-checkered | Repeat the step and review until the completion check passes.
 ```
 
 ## The failure the posts start from

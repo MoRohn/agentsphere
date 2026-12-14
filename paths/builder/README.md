@@ -28,6 +28,7 @@ flowchart LR
   Tool --> Notes["Inspect note"]
   Notes --> Skill["Apply saved rule"]
   Skill --> Check["Verify and read back"]
+  %% route From request to verified note | Loop/autorenew Tool/file-search-outline Notes/notebook-outline Skill/book-open-outline Check/file-check-outline |
 ```
 
 ## What you will be able to do

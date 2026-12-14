@@ -106,7 +106,6 @@ def on_page_content(html, *, page, config, files):
     protected, slots = _protect(html)
     protected = _PICTURE_RE.sub(lambda match: _picture_to_scheme_imgs(match, page), protected)
     protected = _HREF_RE.sub(lambda match: _rewrite_href(match, page, files), protected)
-    protected = _TABLE_RE.sub(lambda match: f'<div class="as-scroll">{match.group(0)}</div>', protected)
     _check_media(protected, page, config)
     html = _restore(protected, slots)
     if page.file.src_uri == "README.md":
@@ -130,10 +129,7 @@ def _polish_home(html: str) -> str:
     if count != 1:
         log.warning("Home page is missing the four level links.")
     table, links = cards
-    wrapper = f'<div class="as-scroll">{table}</div>'
-    if wrapper not in html:
-        log.warning("Home page level table is missing its scroll container.")
-    return html.replace(wrapper, links, 1)
+    return html.replace(table, links, 1)
 
 
 def _level_cards(html: str) -> tuple[str, str] | None:

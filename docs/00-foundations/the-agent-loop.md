@@ -49,6 +49,8 @@ flowchart TD
   M --> S{"6 Stop?"}
   S -->|Goal met or budget spent| Done["Stop"]
   S -->|Still open| L
+  %% route Take a step | P/eye-outline L/map-outline A/lightning-bolt-outline |
+  %% route Check the outcome | O/magnify M/database-outline S/help-circle-outline Done/flag-checkered | If the task is open and budget remains, return to planning. Stop when the goal is met or the budget is spent.
 ```
 
 > [!TIP]

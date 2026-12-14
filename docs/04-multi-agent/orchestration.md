@@ -49,6 +49,9 @@ flowchart TD
   A --> P3["Phase 3: check"]
   B --> P3
   P3 --> Merge["Combine the results"]
+  %% route Plan | Lead/account-outline P1/map-outline |
+  %% group Phase 2 · Parallel work | A/receipt B/key-outline |
+  %% route Review both outputs | P3/clipboard-check-outline Merge/source-merge |
 ```
 
 ## What the post actually says

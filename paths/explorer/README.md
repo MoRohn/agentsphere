@@ -33,6 +33,8 @@ flowchart LR
   Act --> Check["Read the result"]
   Check -->|Need more| Act
   Check -->|Done or blocked| Stop["Stop for review"]
+  %% route Single turn | Chat/chat-outline Answer/message-reply-text-outline | The next move is yours.
+  %% route Feedback loop | Agent/robot-outline Act/source-branch Check/magnify Stop/account-check-outline | Need more? Choose another step. Done or blocked? Stop for review.
 ```
 
 ## Which helper do you need?

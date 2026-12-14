@@ -21,9 +21,9 @@
 <strong>Next:</strong> <a href="00-foundations/index.md">Foundations</a></p>
 
 
-On the site, use **Enlarge diagram** to inspect small labels. Scroll within the figure or use the arrow keys while it has focus. **Fit diagram** returns to the full view.
+Follow the arrows in order. Steps run across a wide column and down a narrow one. A group without arrows shows alternatives or parallel work. Read the note underneath for a branch, a retry or a stopping rule.
 
-Architecture figures are drawn twice, so a lesson still teaches if one renderer fails. The SVG is the designed figure. The Mermaid block on the linked page is the editable twin. GitHub renders both.
+Use the expand icon on an overview to open its original vector illustration. On GitHub the paired SVG and Mermaid source render directly. On the website the same labels become selectable text, so you can increase the text size without panning across a diagram.
 
 Each figure is a light file and a dark file. The page picks one with `<picture>` and `prefers-color-scheme`. The canvas is transparent, so the figure sits on GitHub’s page color. The viewBox is 830 wide, about the README column. Titles are 36px. Names are 28px. Gloss is 18px. Nothing in a figure is smaller than 16px. The table below links the light file. The dark twin is the same name with `-dark`.
 

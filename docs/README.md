@@ -83,7 +83,7 @@ Each card is a link. The pill is who that section is written for.
 </picture></a>
 </p>
 
-| | |
+| Starting point | Suggested reading |
 | --- | --- |
 | Five minutes | The [harness picture](01-agent-patterns/harness-engineering.md): name the model, then one other part |
 | New here | [How to read a claim](how-to-read.md), [what is an agent](00-foundations/what-is-an-agent.md), then the harness |

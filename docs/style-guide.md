@@ -67,6 +67,20 @@ Every architecture SVG shares:
 
 Architecture figures are drawn twice: an SVG pair and a Mermaid block on the same page. Three overview figures are SVG only, because they are maps rather than a second copy of a lesson: [harness-hero-light.svg](../assets/diagrams/harness-hero-light.svg), [journey-map-light.svg](../assets/diagrams/journey-map-light.svg), and [landscape-light.svg](../assets/diagrams/landscape-light.svg). Pairs live in the [diagram atlas](diagrams.md). If you change the words in a paired SVG, change the Mermaid block on the same day.
 
+## Responsive layouts
+
+Keep the Markdown table as the source. The initial two-column block with blank headings and a first row called `Path` becomes a lesson summary. Give comparison tables short, meaningful headings. On a narrow screen each row becomes a labeled record, so the first cell should identify the subject.
+
+For a flowchart, add a Mermaid comment for each route or group. The website uses the node labels, the order in the comment and the icons bundled with Material. GitHub ignores the comments. A route connects consecutive steps. A group shows choices or parallel workers without implying an order.
+
+```text
+flowchart LR
+  Read["Read the note"] --> Check["Check the source"]
+  %% route Review | Read/notebook-outline Check/file-check-outline | Stop if the source is missing.
+```
+
+Include every node. Use `@NodeId` in the title to reuse a parent label. Describe any loop or condition that a linear route cannot show. Keep a new overview's label and caption pairs in the SVG and assign their icons in `hooks/visuals.py`. Check narrow and wide reading columns in both themes.
+
 ## Page anatomy
 
 1. Section or diagram image, centered, `width="100%"`, with alt text, inside `<picture>` so the dark file loads when `prefers-color-scheme: dark`. The `img` fallback is the light file.

@@ -61,6 +61,8 @@ flowchart TB
   W --> S["Semantic: what is true"]
   W --> P["Procedural: how to work"]
   R["Retrieval: select evidence"] -.->|write back| S
+  %% group @W | E/history S/book-open-outline P/clipboard-list-outline |
+  %% route Reviewed write-back | R/magnify S/book-open-outline |
 ```
 
 The SVG is the designed figure. This block is the same split in a form you can edit.
@@ -214,6 +216,8 @@ flowchart TB
   S --> W["Write the page"]
   W --> R["Reflect: keep, fix, or drop"]
   R --> Q
+  %% route Answer from existing notes | Q/help-circle-outline N/magnify A/message-text-outline |
+  %% route When the search leaves a gap | G/file-question-outline S/book-open-outline W/pencil-outline R/lightbulb-outline | Take the reviewed notes into the next question.
 ```
 
 The designed figures are the SVGs above. This block is the same loop in a form you can edit.

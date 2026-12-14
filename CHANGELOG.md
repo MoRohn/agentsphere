@@ -2,6 +2,11 @@
 
 The guide version tracks the pages. Dates are the day the change landed in this repository.
 
+## 0.5.1 — 2026-12-14
+
+- Rebuilt lesson summaries, comparisons and illustrated flows for the width of the reading column. Narrow screens show labeled records and vertical paths. Code wraps without changing the copied text.
+- Rendered the [diagrams](docs/diagrams.md) at build time so readers can follow branches and loops without a separate script or horizontal panning.
+
 ## 0.5.0 — 2026-12-14
 
 - Follow one meeting correction across [four paths](docs/learning-paths.md). Check a draft, verify a saved file, grade failures and measure one gate change. The optional SDK runs use pinned packages. Local fixtures cover tool exchange, without testing a live model.

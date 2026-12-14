@@ -56,17 +56,6 @@
   width: 1.6rem;
 }
 
-/* Wide tables scroll inside the column instead of pushing the page sideways. */
-.as-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  margin: 1em 0;
-}
-
-.as-scroll > table {
-  margin: 0;
-}
-
 /* Home: the masthead is the hero, and the four levels are the way in. */
 html.as-home .md-typeset .as-hero {
   margin: 0 auto 0.4rem;
@@ -220,11 +209,6 @@ html.as-home .md-typeset summary::before {
   background: var(--as-card-label);
 }
 
-html.as-home .md-typeset .as-scroll table:not([class]) {
-  display: table;
-  width: 100%;
-}
-
 html.as-home .md-typeset .as-level__line {
   color: var(--as-card-text);
   font-size: 0.81rem;
@@ -318,41 +302,4 @@ html.as-home .md-typeset .as-level__go::after {
 .md-typeset p:has(img[src*="assets/map/"]) img {
   width: 100%;
   height: auto;
-}
-
-/* Keep enlarged art keyboard-scrollable and inside the reading column. */
-.md-typeset .as-diagram {
-  overflow-x: auto;
-  margin-bottom: 0;
-}
-
-.md-typeset .as-expanded img {
-  min-width: 830px;
-}
-
-.md-typeset .as-zoom:not([hidden]) {
-  display: block;
-  margin: 0 auto 1rem;
-  padding: 0.4rem 0.7rem;
-  color: var(--md-typeset-a-color);
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.md-typeset .as-zoom:focus-visible,
-.md-typeset .as-diagram:focus-visible {
-  outline: 2px solid var(--md-typeset-a-color);
-  outline-offset: 2px;
-}
-
-@media screen and (max-width: 40em) {
-  .md-typeset .as-scroll table:not([class]) :is(th, td) {
-    padding: 0.55rem;
-  }
-}
-
-.md-typeset .as-mermaid {
-  overflow-x: auto;
-  text-align: center;
-  background: transparent;
 }

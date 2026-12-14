@@ -61,6 +61,21 @@ mkdocs build --strict
 
 The tests extract the examples from the published Markdown and run the offline path in temporary folders. They check the Power user comparison and diagram pairs too. The optional SDK paths require separate verification. A strict build checks Markdown navigation and anchors plus media through the build hook. Also inspect rendered HTML links, external destinations and Mermaid output. Neither command demonstrates deployment.
 
+### Check the reading column
+
+For a full layout check, run the following after building the site. This optional browser test uses a local Chrome installation and Node.js 22 or newer. Keep the server running in a separate terminal.
+
+```bash
+python -m http.server 8172 --directory site --bind 127.0.0.1
+```
+
+```bash
+npm install --prefix .cache --no-save playwright-core@1.66.0
+NODE_PATH=.cache/node_modules node tests/layout.cjs
+```
+
+Pass a published site URL ending in `/` as the first argument to check that deployment against the local page inventory. The test opens disclosures and measures the article, nested tables, code and diagrams at multiple widths. Also inspect the reading order, arrows, label contrast and stopping rules visually.
+
 ## Review evidence when it changes
 
 - Add the claim, source link, publication or revision date, relevant version, evidence type, limitation and affected page links to the [evidence record](docs/references.md#evidence-record). Keep the claim itself beside its source in the lesson. For an undated living page record the access date and avoid assigning historical availability.
@@ -81,7 +96,7 @@ The tests extract the examples from the published Markdown and run the offline p
 4. If the change affects an architecture the guide draws, update the SVG and the Mermaid block together. See the [diagram atlas](docs/diagrams.md).
 5. Add a case-study page only when the story is useful on its own. Otherwise a section in an existing case study is enough.
 6. Update [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, then move that text into a version section when a batch ships.
-7. Read the page on GitHub's preview, or with `mkdocs serve`, and confirm the SVG and the Mermaid block both render in light and in dark. Confirm every new relative link resolves. `mkdocs build --strict` is the check for the website.
+7. Check the SVG and Mermaid drawing on GitHub. With `mkdocs serve`, check that the illustrated routes and labeled tables reflow in both themes. Confirm every new relative link resolves. `mkdocs build --strict` is the check for the website.
 
 ## Page template
 
@@ -153,7 +168,7 @@ State the claim you mean. "The post reports a 6.17x speedup" is a different sent
 - SVG files are images. Wrap them in `<picture>`: a `source` for `(prefers-color-scheme: dark)` pointing at the `-dark.svg`, and an `img` fallback pointing at the `-light.svg`, with a real `alt` and `width="100%"`. The canvas is transparent. Do not put a dark panel behind the type.
 - Keep SVG self-contained: no scripts, no external fonts, no `foreignObject`. Use presentation attributes (`fill`, `stroke`, `font-family`) so a sanitizer that drops `<style>` still leaves a picture.
 - Use `Segoe UI, Helvetica, Arial, sans-serif` for diagram labels. Author at viewBox width 830. Titles are about 36px. Body labels are at least 16px, and 18px when the line is a gloss.
-- Mermaid blocks sit in a ` ```mermaid ` fence at the root of the page, not indented under a list. Stick to `flowchart`, `sequenceDiagram`, and `stateDiagram-v2`. Quote labels that contain parentheses, slashes, or colons. Do not use `end` as a node id.
+- Mermaid blocks sit in a ` ```mermaid ` fence at the root of the page, not indented under a list. Use a `flowchart` and supply the [responsive layout comments](docs/style-guide.md#responsive-layouts) for Pages. Quote labels that contain parentheses, slashes, or colons. Do not use `end` as a node id.
 - After a diagram change, open the file on GitHub and look at it. A diagram that only renders locally is unfinished.
 
 ## Palette

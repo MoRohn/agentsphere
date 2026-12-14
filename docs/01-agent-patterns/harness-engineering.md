@@ -85,6 +85,8 @@ flowchart TB
   A --> S["5 State and artifacts"]
   S --> V["6 Verification"]
   V --> O
+  %% route Prepare a decision | O/eye-outline C/layers-outline M/brain |
+  %% route Execute and check | L/tune A/lightning-bolt-outline S/database-outline V/shield-check-outline | Verification supplies the next observation.
 ```
 
 The SVG is the designed figure. This block is the same cycle in a form you can edit.
@@ -114,6 +116,7 @@ flowchart LR
   P["1 Prompt"] --> C["2 Context"]
   C --> H["3 Harness"]
   H --> T["4 Co-evolve"]
+  %% route What changes between approaches | P/message-text-outline C/layers-outline H/cog-outline T/school-outline |
 ```
 
 ## Match the harness to the task

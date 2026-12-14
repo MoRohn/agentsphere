@@ -71,6 +71,7 @@ An MCP server or a skill pack is code plus instructions from someone else. The m
 flowchart TD
   Assets["Secrets, repo, data, logs, quota"] --> Threats["Injection, leakage, broad tools, untrusted skills"]
   Threats --> Habits["Narrow tools, redaction, review on writes"]
+  %% route Protect the work | Assets/key-outline Threats/alert-outline Habits/shield-check-outline |
 ```
 
 ## A one-page model you can copy

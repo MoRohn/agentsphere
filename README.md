@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.0" src="assets/badges/version-light.svg" height="28"></picture></a>
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.1" src="assets/badges/version-light.svg" height="28"></picture></a>
   &nbsp;
   <a href="docs/learning-paths.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/paths-dark.svg"><img alt="four learning paths" src="assets/badges/paths-light.svg" height="28"></picture></a>
   &nbsp;
@@ -40,7 +40,7 @@
 | [Operator](paths/operator/README.md) | Score reliability and rehearse a rollback. |
 | [Power user](paths/power-user/README.md) | Test one change against a baseline. |
 
-[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.0](CHANGELOG.md)
+[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.1](CHANGELOG.md)
 
 ## Would you accept this draft?
 

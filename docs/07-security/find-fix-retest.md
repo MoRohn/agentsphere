@@ -50,6 +50,8 @@ flowchart LR
   Fix --> Retest["6 Retest"]
   Retest -->|Still open| Probe
   Retest -->|Verified| Close["Record the result"]
+  %% route Investigate | Map/map-outline Probe/magnify Findings/clipboard-list-outline Review/account-check-outline | A person decides whether the change can proceed.
+  %% route After approval | Fix/wrench-outline Retest/restore Close/file-check-outline | If the issue is still open, return to the probe. Record closure only after verification.
 ```
 
 The opening image groups these six steps into four stages. Approval covers the exact proposed change. Keep scope limits and independent retesting in place even after approval.

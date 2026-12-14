@@ -54,6 +54,8 @@ flowchart LR
   Gateway --> Route["Router and fallback"]
   Route --> Providers["Provider pool"]
   Gateway --> Keys["Local key store"]
+  %% route Request path | Clients/devices Gateway/router-network Route/source-branch Providers/server-network |
+  %% route Credential access | Gateway/router-network Keys/key-outline |
 ```
 
 ## When routing is worth it

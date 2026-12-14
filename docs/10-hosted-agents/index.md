@@ -44,6 +44,8 @@ flowchart LR
   Host --> Device["Device access"]
   Device --> Cowork
   Device --> Copilot["Copilot Studio · assigned machine"]
+  %% group @Host · @Cloud | Grok/account-group-outline Muse/monitor Dots/cloud-outline Cowork/laptop |
+  %% group @Host · @Device | Cowork/laptop Copilot/desktop-classic | Cowork appears in both groups. The task determines which machine is involved.
 ```
 
 ## What you will be able to do
