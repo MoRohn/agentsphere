@@ -1,0 +1,7 @@
+flowchart LR
+  Code["Your app"] --> Step["Run a step"] --> Save["Checkpoint"]
+  Code --> Submit["Submit job"] --> Event["Read events"]
+  Save --> Check["Verify effect"]
+  Event --> Check
+  %% route A framework in your process | Code/application-outline Step/source-branch Save/database-outline Check/file-check-outline | You choose what to save and where to resume.
+  %% route A managed run | Code/application-outline Submit/cloud-outline Event/receipt-outline Check/file-check-outline | Record the job ID before the client disconnects.

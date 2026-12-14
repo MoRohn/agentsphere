@@ -2,6 +2,11 @@
 
 The guide version tracks the pages. Dates are the day the change landed in this repository.
 
+## 0.6.0 — 2026-12-14
+
+- Added an illustrated [product guide](docs/10-hosted-agents/product-map.md) covering hosted work, open-source assistants, coding agents, frameworks and managed runs. Linked [December releases and licenses](docs/references.md#agent-software) to the features each project documents.
+- Added a [four-case product comparison](docs/09-playbooks/compare-agents.md) with a printable answer key, review sheet and offline cost calculator. Try a [coding defect](docs/10-hosted-agents/coding-agents.md#give-both-workers-one-small-defect) or [recover a lost receipt](docs/10-hosted-agents/agent-runtimes.md#rehearse-a-lost-receipt) for a deeper test.
+
 ## 0.5.2 — 2026-12-14
 
 - Added illustrated path links, responsive diagrams and compact comparisons to the repository Markdown. Long examples wrap on GitHub. Use the linked source files for exact indentation.

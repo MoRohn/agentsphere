@@ -122,6 +122,7 @@ This page is a route. Benchmark pairs and the six-part frame stay on [Harness en
 
 ## Continue
 
+- [Trace an open assistant](../../docs/10-hosted-agents/open-assistants.md) or [recover a missing receipt](../../docs/10-hosted-agents/agent-runtimes.md).
 - [Cloud and local](../../docs/05-runtime-infra/cloud-and-local.md)
 - [Evals](../../docs/06-evals/index.md)
 - [Score a run](../../docs/09-playbooks/score-a-run.md)

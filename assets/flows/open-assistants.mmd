@@ -1,0 +1,5 @@
+flowchart LR
+  Chat["Team chat"] --> Host["Local gateway"] --> API["Hosted model"]
+  File["Local file"] --> Local["Local model"] --> Calendar["Cloud calendar"]
+  %% route A model request leaves the device | Chat/chat-outline Host/laptop API/cloud-outline | Check which messages and attachments go into the request.
+  %% route A tool call leaves the device | File/file-document-outline Local/chip Calendar/calendar-blank | Check the calendar identity and the fields it can change.

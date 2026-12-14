@@ -14,10 +14,10 @@
 # Hosted agents
 
 <p><strong>You are here:</strong> Hosted agents · <a href="../../paths/operator/README.md">Operator</a> · <a href="../../paths/power-user/README.md">Power user</a><br>
-<strong>Next:</strong> <a href="../01-agent-patterns/harness-engineering.md">Harness engineering</a></p>
+<strong>Next:</strong> <a href="open-assistants.md">Open-source assistants</a></p>
 
 
-A hosted agent is a product you can open, instead of a project you build. The AI still only suggests the next step. The product decides what it can see, what it may change, what it keeps, and when it must ask you. This guide calls that surrounding system the harness.
+A hosted agent delegates part of the work to a service. You can use a finished app or configure a worker for your team. The product decides what it can see, what it may change, what it keeps, and when it must ask you. This guide calls that surrounding system the harness.
 
 | <img src="../../assets/native/path.svg" width="17" alt=""> Path | Operator, then Power user |
 | :--- | :--- |
@@ -57,6 +57,24 @@ Suppose you want to review meeting changes overnight and leave a draft. **Establ
 | <strong>[Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) by Anthropic</strong><br>**Documented boundary** — Remote sessions and scheduled work are distinct from [desktop computer use](https://claude.com/resources/articles/dispatch-and-computer-use).<br>**What to test with invented invitations** — Compare a connected source with a local-only file. Close the desktop and check which part still completes. |
 | <strong>[Copilot Studio computer use](https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use) by Microsoft</strong><br>**Documented boundary** — A tool in an agent operates a configured machine. Shared agents can act with maker credentials.<br>**What to test with invented invitations** — Use a dedicated test identity. Check access as a second user and require an independent read of the draft. |
 
+## Who owns a shared task?
+
+<picture>
+  <source media="(max-width: 660px)" srcset="../../assets/native/flow-workplace-agents-phone.svg">
+  <source media="(min-width: 661px)" srcset="../../assets/native/flow-workplace-agents-wide.svg">
+  <img src="../../assets/native/flow-workplace-agents-wide.svg" alt="Compare a personal request and a team-owned automation by checking who can read, who can write and who reviews the result." width="100%">
+</picture>
+
+A museum visitor asks to move a booking. An employee can read the request, a team assistant can prepare a plan and a booking service can change inventory. Find the account behind each step. The examples below describe different parts of that workflow.
+
+| Product · Documented behavior · Try in a test workspace |
+| :--- |
+| <strong>[Gemini agent for business](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)</strong><br>**Documented behavior** — On 9 December Google announced broader Workspace access and previewed specialized personal and team agents called minis. Team minis have Workspace accounts of their own.<br>**Try in a test workspace** — Share an invented roster with a staff member alone. Then check the team mini's access separately. Which identity appears in activity records? |
+| <strong>[Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use)</strong><br>**Documented behavior** — Computer use can operate under the maker's credentials even when another person starts the agent.<br>**Try in a test workspace** — Compare the initiating user's rights with the machine account. Keep the booking screen read-only in both accounts. |
+| <strong>[Salesforce Service Assistant](https://help.salesforce.com/s/articleView?id=release-notes.rn_sra_builder.htm&language=en_US&release=264&type=5)</strong><br>**Documented behavior** — Starting 2 December, new Service Assistant agents use Agentforce Builder. Agent Script supports conditions and variables. Existing legacy agents can keep running during migration.<br>**Try in a test workspace** — Give both versions a case missing the booking number. Compare the proposed next step and confirm which version is active before attributing a difference to the model. |
+
+**Synthesis.** Ask the team to remove one person's access and repeat the lookup. A shared worker with a separate account may retain its own access. Review that account, queued tasks and shared outputs during offboarding.
+
 ## Access and cost
 
 These are billing and availability examples for specific offers. Never infer a universal price from a plan name.
@@ -68,6 +86,8 @@ These are billing and availability examples for specific offers. Never infer a u
 - **Copilot Studio.** Microsoft's 4 December documentation lists 5 Copilot Credits per standard step and 15 per premium step. A step may include multiple low-level actions. Multiply by actual billed steps and check your contract for currency conversion and machine costs.
 
 ## When to build instead
+
+Compare [open-source assistants](open-assistants.md) if you need to control saved context, or [frameworks and managed runs](agent-runtimes.md) if you need to decide exactly what happens after a failed write.
 
 Need to enforce an exact receipt before a write? Try a small [SDK loop](../../paths/builder/README.md). [Hugging Face smolagents](https://huggingface.co/docs/smolagents/main/reference/agents) exposes model, tools, step limits and callbacks. For recovery across interruptions compare [checkpointed execution](../01-agent-patterns/harness-engineering.md#resume-without-repeating-a-write). For background delegation inspect [managed workflow events](../08-case-studies/managed-workflows.md). In each case budget for hosting, access controls and maintenance you still own.
 
@@ -85,6 +105,8 @@ The product links above are primary documentation. See [dates and limitations](.
 
 ## Continue
 
+- [Choose an agent product](product-map.md)
+- [Test two products on four requests](../09-playbooks/compare-agents.md)
 - The six parts, without a vendor: [Harness engineering](../01-agent-patterns/harness-engineering.md)
 - Where a run should live: [Cloud and local](../05-runtime-infra/cloud-and-local.md)
 - Map: [Guide](../README.md)

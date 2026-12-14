@@ -1,0 +1,7 @@
+flowchart LR
+  App["Hosted app"] --> A["Check access"] --> E["Review draft"]
+  Own["Open assistant"] --> B["Choose model"] --> F["Inspect calls"]
+  Build["Custom agent"] --> C["Set rules"] --> G["Test recovery"]
+  %% route Use a finished product | App/cloud-outline A/account-key-outline E/file-check-outline |
+  %% route Run the software yourself | Own/laptop B/chip F/file-search-outline |
+  %% route Build a workflow | Build/source-branch C/clipboard-check-outline G/flask-outline |

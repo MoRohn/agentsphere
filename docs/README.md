@@ -77,9 +77,9 @@ Each card is a link. The pill is who that section is written for.
 </p>
 
 <p>
-<a href="10-hosted-agents/index.md"><picture>
+<a href="10-hosted-agents/product-map.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/map/hosted-dark.svg">
-  <img alt="Hosted agents. Products you can try without installing code. Operator." src="../assets/map/hosted-light.svg" width="400">
+  <img alt="Agent products. Compare hosted services, open tools and frameworks. All levels." src="../assets/map/hosted-light.svg" width="400">
 </picture></a>
 </p>
 
@@ -159,10 +159,17 @@ Hands-on recipes. Start with [your first agent](09-playbooks/first-agent.md) if 
 - [Review a gateway](09-playbooks/review-a-gateway.md)
 - [Score a run](09-playbooks/score-a-run.md)
 - [Unstick a loop](09-playbooks/unstick-a-loop.md)
+- [Compare two agents](09-playbooks/compare-agents.md)
 
-### [10 · Hosted agents](10-hosted-agents/index.md)
+### [10 · Agent products](10-hosted-agents/product-map.md)
 
-Compare execution, access, approval, billing and background work across five documented examples.
+Follow a museum booking from the first visitor request to a verified receipt. Compare what you can inspect, what runs elsewhere and which account can change a record.
+
+- [Choose an agent product](10-hosted-agents/product-map.md) and [check the December changes](10-hosted-agents/product-map.md#what-changed-in-december-2026)
+- [Hosted agents](10-hosted-agents/index.md) for personal work and shared queues
+- [Open-source assistants](10-hosted-agents/open-assistants.md) for messaging, memory and browser tasks
+- [Coding agents](10-hosted-agents/coding-agents.md) for a reproducible patch
+- [Frameworks and managed runs](10-hosted-agents/agent-runtimes.md) for a workflow that can recover
 
 ## Reference
 

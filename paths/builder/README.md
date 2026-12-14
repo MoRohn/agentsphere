@@ -224,6 +224,7 @@ Can a second person run your helper, show one note after two runs and reproduce 
 
 ## Continue
 
+- [Compare coding agents](../../docs/10-hosted-agents/coding-agents.md) on the same small patch.
 - [Harness engineering](../../docs/01-agent-patterns/harness-engineering.md)
 - [Tools and MCP](../../docs/02-tools-mcp/tools-and-mcp.md)
 - [Write a skill](../../docs/09-playbooks/write-a-skill.md)

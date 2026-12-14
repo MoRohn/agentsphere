@@ -27,7 +27,7 @@ Follow the arrows in order. Steps run across a wide column and down a narrow one
 
 Use the expand icon on an overview to open its original vector illustration. GitHub shows illustrations generated from the same SVG and Mermaid sources at two widths. On the website the same labels become selectable text, so you can increase the text size without panning across a diagram.
 
-Each figure is a light file and a dark file. The page picks one with `<picture>` and `prefers-color-scheme`. The canvas is transparent, so the figure sits on GitHub’s page color. The viewBox is 830 wide, about the README column. Titles are 36px. Names are 28px. Gloss is 18px. Nothing in a figure is smaller than 16px. The table below links the light file. The dark twin is the same name with `-dark`.
+Each overview has a light file and a dark file. The page picks one with `<picture>` and `prefers-color-scheme`. The canvas is transparent, so the figure sits on GitHub’s page color. The viewBox is 830 wide, about the README column. Titles are 36px. Names are 28px. Gloss is 18px. Nothing in a figure is smaller than 16px. The table below links the light file. The dark twin is the same name with `-dark`.
 
 Three maps are SVG only. They are the front door, not a second copy of a lesson: the harness hero, the learning-path journey, and the agent landscape. The pages they open carry the editable detail.
 
@@ -57,6 +57,20 @@ Three maps are SVG only. They are the front door, not a second copy of a lesson:
 | <strong>Builder route</strong><br>**SVG** — [builder-route-light.svg](../assets/diagrams/builder-route-light.svg)<br>**Mermaid and lesson** — [Builder](../paths/builder/README.md) |
 | <strong>Operator route</strong><br>**SVG** — [operator-route-light.svg](../assets/diagrams/operator-route-light.svg)<br>**Mermaid and lesson** — [Operator](../paths/operator/README.md) |
 | <strong>Power user route</strong><br>**SVG** — [power-route-light.svg](../assets/diagrams/power-route-light.svg)<br>**Mermaid and lesson** — [Power user](../paths/power-user/README.md) |
+
+## Product illustrations
+
+Follow a task from the choice of software to the review of a finished draft. Each workflow has a phone and wide layout. Both use the same labels and adapt to the reader's color scheme.
+
+| Lesson · Artwork and source |
+| :--- |
+| <strong>[Who runs the work?](../README.md#which-agent-fits-the-job)</strong><br>[Phone](../assets/native/flow-product-map-phone.svg) · [Wide](../assets/native/flow-product-map-wide.svg) · [Mermaid](../assets/flows/product-map.mmd) |
+| <strong>[Who can change a record?](10-hosted-agents/product-map.md)</strong><br>[Phone](../assets/native/flow-agent-layers-phone.svg) · [Wide](../assets/native/flow-agent-layers-wide.svg) · [Mermaid](../assets/flows/agent-layers.mmd) |
+| <strong>[Personal and shared accounts](10-hosted-agents/index.md#who-owns-a-shared-task)</strong><br>[Phone](../assets/native/flow-workplace-agents-phone.svg) · [Wide](../assets/native/flow-workplace-agents-wide.svg) · [Mermaid](../assets/flows/workplace-agents.mmd) |
+| <strong>[Where a request travels](10-hosted-agents/open-assistants.md)</strong><br>[Phone](../assets/native/flow-open-assistants-phone.svg) · [Wide](../assets/native/flow-open-assistants-wide.svg) · [Mermaid](../assets/flows/open-assistants.mmd) |
+| <strong>[Local and delegated patches](10-hosted-agents/coding-agents.md)</strong><br>[Phone](../assets/native/flow-coding-agents-phone.svg) · [Wide](../assets/native/flow-coding-agents-wide.svg) · [Mermaid](../assets/flows/coding-agents.mmd) |
+| <strong>[Who owns recovery?](10-hosted-agents/agent-runtimes.md)</strong><br>[Phone](../assets/native/flow-agent-runtimes-phone.svg) · [Wide](../assets/native/flow-agent-runtimes-wide.svg) · [Mermaid](../assets/flows/agent-runtimes.mmd) |
+| <strong>[Blind review and cost](09-playbooks/compare-agents.md)</strong><br>[Phone](../assets/native/flow-product-trial-phone.svg) · [Wide](../assets/native/flow-product-trial-wide.svg) · [Mermaid](../assets/flows/product-trial.mmd) |
 
 Section openers live in [assets/sections](../assets/sections/README.md). The mark and the masthead live at [logo-light.png](../assets/logo-light.png), [logo-dark.png](../assets/logo-dark.png), [banner-light.png](../assets/banner-light.png), and [banner-dark.png](../assets/banner-dark.png).
 

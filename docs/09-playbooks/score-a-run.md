@@ -76,6 +76,7 @@ Which two runs have identical final state but different grades? Who owns A now? 
 
 ## Continue
 
+- [Practice with a review sheet and offline calculator](compare-agents.md)
 - [Unstick a loop](unstick-a-loop.md)
 - [Research agent](research-agent.md)
 

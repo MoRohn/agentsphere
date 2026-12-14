@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.5.2" src="assets/badges/version-light.svg" height="28"></picture></a>
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/version-dark.svg"><img alt="version 0.6.0" src="assets/badges/version-light.svg" height="28"></picture></a>
   &nbsp;
   <a href="docs/learning-paths.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/paths-dark.svg"><img alt="four learning paths" src="assets/badges/paths-light.svg" height="28"></picture></a>
   &nbsp;
@@ -30,7 +30,23 @@
 <a href="paths/power-user/README.md"><img src="assets/native/level-power-user.svg" alt="Power user · Test one change against a baseline." width="390"></a>
 </p>
 
-[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.5.2](CHANGELOG.md)
+[All four paths](docs/learning-paths.md) · [Guide map](docs/README.md) · [Glossary](docs/glossary.md) · [What changed in 0.6.0](CHANGELOG.md)
+
+## Which agent fits the job?
+
+[Explore the December product guide](docs/10-hosted-agents/product-map.md) · [See what changed](docs/10-hosted-agents/product-map.md#what-changed-in-december-2026)
+
+<picture>
+  <source media="(max-width: 660px)" srcset="assets/native/flow-product-map-phone.svg">
+  <source media="(min-width: 661px)" srcset="assets/native/flow-product-map-wide.svg">
+  <img src="assets/native/flow-product-map-wide.svg" alt="Choose a product by the responsibility you want to keep. Review a hosted result, operate an open assistant or build the rules yourself." width="100%">
+</picture>
+
+- **Personal and team tasks** · Compare [hosted products](docs/10-hosted-agents/index.md) with [open-source assistants](docs/10-hosted-agents/open-assistants.md) such as OpenClaw and Hermes Agent.
+- **Software work** · Give [coding agents](docs/10-hosted-agents/coding-agents.md) the same bug, from Claude Code and Copilot to Codex CLI, OpenCode and Qwen Code.
+- **Building your own** · Compare [frameworks and managed runs](docs/10-hosted-agents/agent-runtimes.md) by tracing a booking receipt that went missing.
+
+**Try it on paper.** [Grade four museum requests](docs/09-playbooks/compare-agents.md) and see when the more expensive agent costs less per accepted reply.
 
 ## Would you accept this draft?
 
@@ -146,9 +162,9 @@ The model proposes a step. The **harness** is the software around it that choose
 </p>
 
 <p>
-<a href="docs/10-hosted-agents/index.md"><picture>
+<a href="docs/10-hosted-agents/product-map.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map/hosted-dark.svg">
-  <img alt="Hosted agents. Products you can try without installing code. Operator." src="assets/map/hosted-light.svg" width="400">
+  <img alt="Agent products. Compare hosted services, open tools and frameworks. All levels." src="assets/map/hosted-light.svg" width="400">
 </picture></a>
 </p>
 

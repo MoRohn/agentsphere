@@ -1,0 +1,6 @@
+flowchart LR
+  Commit["Base revision"] --> Local["Local edits"] --> Diff["Read diff"]
+  Commit --> Remote["Cloud branch"] --> Diff
+  Diff --> Check["Retest"]
+  %% route Local session | Commit/source-branch Local/laptop Diff/file-compare Check/flask-outline | Capture any changes that were already on disk.
+  %% route Delegated session | Commit/source-branch Remote/cloud-outline Diff/file-compare Check/flask-outline | Check which revision and setup the worker actually used.

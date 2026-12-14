@@ -44,11 +44,20 @@ Start with the exercise in any row. The reading lists below are optional depth. 
 | <img src="../assets/native/time.svg" width="17" alt=""> Time | Explorer about ten minutes. Allow several sittings for the reading lists. |
 | <img src="../assets/native/you-need.svg" width="17" alt=""> You&nbsp;need | Nothing to begin |
 
+## Try the product guide at your level
+
+Use the same fictional museum as the job changes hands.
+
+- **Explorer** · [Choose an assistant](10-hosted-agents/product-map.md) and write down what a visitor's request allows.
+- **Builder** · [Fix an exact-fit bug](10-hosted-agents/coding-agents.md#give-both-workers-one-small-defect) without accepting a party of zero.
+- **Operator** · [Recover a booking receipt](10-hosted-agents/agent-runtimes.md#rehearse-a-lost-receipt) without creating a duplicate.
+- **Power user** · [Grade two products](09-playbooks/compare-agents.md) and recalculate the result at a different review rate.
+
 ## Explorer
 
 New to agents? Start with the plain-language guide: [Explorer](../paths/explorer/README.md). The table below is the same path, inside the rest of the docs.
 
-You can explain what an agent is, walk the loop, and name the difference between a chat log and a page. When you want the products people rent, open [Hosted agents](10-hosted-agents/index.md) and identify the connected account and approval boundary.
+You can explain what an agent is, walk the loop, and name the difference between a chat log and a page. Use the [product map](10-hosted-agents/product-map.md) to identify the connected account and approval boundary.
 
 | Order · Page · Stay with it until |
 | :--- |

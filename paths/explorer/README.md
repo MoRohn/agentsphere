@@ -78,6 +78,7 @@ Can you explain why the first draft fails even though it cites M2? Can you name 
 
 ## Continue
 
+- [Pick an agent for a museum desk](../../docs/10-hosted-agents/product-map.md) and decide which actions to withhold.
 - [Hosted agents](../../docs/10-hosted-agents/index.md)
 - [Builder](../builder/README.md)
 

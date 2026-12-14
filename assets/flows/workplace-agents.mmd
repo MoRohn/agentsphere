@@ -1,0 +1,5 @@
+flowchart LR
+  Owner["Staff member"] --> Source["Private draft"] --> Review["Owner review"]
+  Team["Team account"] --> Queue["Shared queue"] --> Review2["Case review"]
+  %% route Personal task | Owner/account-outline Source/file-document-outline Review/account-check-outline | Check what the individual account can see.
+  %% route Shared task | Team/account-group-outline Queue/briefcase-outline Review2/clipboard-check-outline | Check the worker identity even when a person starts the run.

@@ -1,5 +1,5 @@
 site_name: Agentsphere
-site_description: "A field guide to AI agents, with four learning paths from checking a first draft to measuring a controlled improvement. No coding required to start."
+site_description: "A field guide to AI agents, with four learning paths, open-source and commercial products, and practical tests for real tasks. No coding required to start."
 site_url: https://morohn.github.io/agentsphere/
 site_author: agentsphere contributors
 repo_url: https://github.com/MoRohn/agentsphere
@@ -157,7 +157,13 @@ nav:
           - Review a gateway: docs/09-playbooks/review-a-gateway.md
           - Score a run: docs/09-playbooks/score-a-run.md
           - Unstick a loop: docs/09-playbooks/unstick-a-loop.md
-      - Hosted agents: docs/10-hosted-agents/index.md
+          - Compare two agents: docs/09-playbooks/compare-agents.md
+      - Agent products:
+          - Choose a product: docs/10-hosted-agents/product-map.md
+          - Hosted agents: docs/10-hosted-agents/index.md
+          - Open-source assistants: docs/10-hosted-agents/open-assistants.md
+          - Coding agents: docs/10-hosted-agents/coding-agents.md
+          - Frameworks and managed runs: docs/10-hosted-agents/agent-runtimes.md
   - Reference:
       - Evidence and sources: docs/references.md
       - Glossary: docs/glossary.md

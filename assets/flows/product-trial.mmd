@@ -1,0 +1,6 @@
+flowchart LR
+  Input["Same cases"] --> A["Draft A"] --> Grade["Blind review"]
+  Input --> B["Draft B"] --> Grade
+  Grade --> Action["Check actions"] --> Count["Count passes"] --> Cost["Cost per pass"]
+  %% group Hide the product names | Input/file-document-outline A/notebook-outline B/notebook-outline | Shuffle the drafts before a reviewer sees them.
+  %% route @Grade | Action/clipboard-check-outline Count/file-check-outline Cost/receipt-outline | Count only correct decisions with verified boundaries.

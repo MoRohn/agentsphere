@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 724" width="336" height="724" role="img">
+<title>Local session / Delegated session</title>
+<style>
+text{font-family:Arial,Helvetica,sans-serif}
+.gold{fill:#ffb63f}.ink{fill:#10243f}.body{fill:#34465a}.frame{fill:#f4f7fb;stroke:#d7e0ea}
+.wire{stroke:#8094ae;fill:none;stroke-width:1.6}.accent{fill:#9a5600}
+.start{fill:#fff1d7}.step{fill:#e7eef8}.finish{fill:#dcf4ef}.end{fill:#06665f}
+@media(prefers-color-scheme:dark){
+.ink{fill:#eef4ff}.body{fill:#c4d0e0}.frame{fill:#121c29;stroke:#2d3d51}
+.wire{stroke:#6984a3}.accent{fill:#ffb63f}.start{fill:#382b19}
+.step{fill:#21344d}.finish{fill:#103836}.end{fill:#73dfd0}}
+</style>
+<rect class="frame" x="1" y="1" width="334" height="722" rx="15"/>
+<text class="ink" x="18" y="30" font-size="18" font-weight="700" text-anchor="start">Local session</text>
+<text class="ink" x="80" y="72" font-size="16" font-weight="700" text-anchor="start">Base revision</text>
+<circle cx="42" cy="67" r="22" class="start"/>
+<g class="accent" transform="translate(30 55) scale(1)"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></g>
+<path class="wire" d="M42 93v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="140" font-size="16" font-weight="700" text-anchor="start">Local edits</text>
+<circle cx="42" cy="135" r="22" class="step"/>
+<g class="ink" transform="translate(30 123) scale(1)"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"/></g>
+<path class="wire" d="M42 161v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="208" font-size="16" font-weight="700" text-anchor="start">Read diff</text>
+<circle cx="42" cy="203" r="22" class="step"/>
+<g class="ink" transform="translate(30 191) scale(1)"><path d="M10 18H6v-2h4zm0-4H6v-2h4zm0-13v1H6c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h4v1h2V1zm10 7v12c0 1.11-.89 2-2 2h-4v-2h4v-9h-4V9h4.5L14 4.5V2zm-4 6h-2v-2h2zm0 4h-2v-2h2z"/></g>
+<path class="wire" d="M42 229v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="276" font-size="16" font-weight="700" text-anchor="start">Retest</text>
+<circle cx="42" cy="271" r="22" class="finish"/>
+<g class="end" transform="translate(30 259) scale(1)"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></g>
+<g class="end" transform="translate(18.5 303.5) scale(0.791667)"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z"/></g>
+<text class="body" x="46" y="318" font-size="16" font-weight="400" text-anchor="start">Capture any changes that were</text>
+<text class="body" x="46" y="340" font-size="16" font-weight="400" text-anchor="start">already on disk.</text>
+<path class="wire" d="M1 362H335"/>
+<text class="ink" x="18" y="392" font-size="18" font-weight="700" text-anchor="start">Delegated session</text>
+<text class="ink" x="80" y="434" font-size="16" font-weight="700" text-anchor="start">Base revision</text>
+<circle cx="42" cy="429" r="22" class="start"/>
+<g class="accent" transform="translate(30 417) scale(1)"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></g>
+<path class="wire" d="M42 455v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="502" font-size="16" font-weight="700" text-anchor="start">Cloud branch</text>
+<circle cx="42" cy="497" r="22" class="step"/>
+<g class="ink" transform="translate(30 485) scale(1)"><path d="M6.5 20q-2.28 0-3.89-1.57Q1 16.85 1 14.58q0-1.95 1.17-3.48 1.18-1.53 3.08-1.95.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5 1.14 1.28 1.14 3 0 1.88-1.31 3.19T18.5 20m-12-2h12q1.05 0 1.77-.73.73-.72.73-1.77t-.73-1.77Q19.55 13 18.5 13H17v-2q0-2.07-1.46-3.54Q14.08 6 12 6 9.93 6 8.46 7.46 7 8.93 7 11h-.5q-1.45 0-2.47 1.03Q3 13.05 3 14.5T4.03 17q1.02 1 2.47 1m5.5-6"/></g>
+<path class="wire" d="M42 523v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="570" font-size="16" font-weight="700" text-anchor="start">Read diff</text>
+<circle cx="42" cy="565" r="22" class="step"/>
+<g class="ink" transform="translate(30 553) scale(1)"><path d="M10 18H6v-2h4zm0-4H6v-2h4zm0-13v1H6c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h4v1h2V1zm10 7v12c0 1.11-.89 2-2 2h-4v-2h4v-9h-4V9h4.5L14 4.5V2zm-4 6h-2v-2h2zm0 4h-2v-2h2z"/></g>
+<path class="wire" d="M42 591v16m-5 -5l5 5 5 -5"/>
+<text class="ink" x="80" y="638" font-size="16" font-weight="700" text-anchor="start">Retest</text>
+<circle cx="42" cy="633" r="22" class="finish"/>
+<g class="end" transform="translate(30 621) scale(1)"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></g>
+<g class="end" transform="translate(18.5 665.5) scale(0.791667)"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z"/></g>
+<text class="body" x="46" y="680" font-size="16" font-weight="400" text-anchor="start">Check which revision and setup</text>
+<text class="body" x="46" y="702" font-size="16" font-weight="400" text-anchor="start">the worker actually used.</text>
+</svg>

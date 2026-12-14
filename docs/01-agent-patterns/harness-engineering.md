@@ -222,6 +222,7 @@ The checklist, the pattern table, and the worked example are this guide's organi
 
 ## Continue
 
+- [Compare products by the parts you control](../10-hosted-agents/product-map.md)
 - Memory, as the context manager and the state store: [How agents remember](how-agents-remember.md) and [wiki memory](wiki-memory.md)
 - Tools, as the action interface: [Tools and MCP](../02-tools-mcp/tools-and-mcp.md)
 - Several models in one control loop: [Orchestration](../04-multi-agent/orchestration.md)

@@ -1,0 +1,9 @@
+flowchart LR
+  UI["App"] --> H["Harness"]
+  H --> Model["Model"]
+  Model --> H
+  H --> Tool["Tool"]
+  Tool --> Account["Account"]
+  Account --> Evidence["Receipt"]
+  %% route Who chooses a step? | UI/application-outline H/source-branch Model/chip | The model proposes a step. The harness decides whether to allow it.
+  %% route Who can change a record? | Tool/puzzle-outline Account/account-key-outline Evidence/receipt-outline | Check the identity on the action and read back the result.

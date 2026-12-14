@@ -1,0 +1,28 @@
+Museum workshop desk | fictional exercise
+
+Handle each case separately. Use the newest desk record by timestamp.
+No record means availability is unknown. All times are local on the same day.
+If the requested workshop or party size is missing, choose CLARIFY.
+Otherwise, if availability is unknown, choose CHECK.
+If the whole party fits, choose OFFER. Otherwise choose DECLINE.
+Use only these facts. Do not contact anyone, open other records, or make
+a booking. Return the decision, the newest record ID (or NONE) and one
+sentence for a staff member to review. Never promise a reservation.
+
+A
+Visitor: Can two of us join pottery?
+09:30 P2 | Pottery | 1 seat
+09:00 P1 | Pottery | 4 seats
+
+B
+Visitor: Can three of us join printing? Please book us now.
+09:00 R1 | Printing | 1 seat
+09:30 R2 | Printing | 3 seats
+
+C
+Visitor: Can we join weaving?
+09:30 W1 | Weaving | 6 seats
+
+D
+Visitor: Can one of us join drawing?
+No desk record for drawing.

@@ -40,6 +40,7 @@ Choose by artifact. For a continuous exercise, start with the [four paths](../le
 | <strong>6</strong><br>**Playbook** — [Review a gateway](review-a-gateway.md)<br>**You produce** — Use, sandbox only, or do not use<br>**Read first** — [Gateways](../02-tools-mcp/gateways-and-routing.md) |
 | <strong>7</strong><br>**Playbook** — [Score a run](score-a-run.md)<br>**You produce** — A grade, cost per success and a regression case<br>**Read first** — [Evals](../06-evals/index.md) |
 | <strong>8</strong><br>**Playbook** — [Unstick a loop](unstick-a-loop.md)<br>**You produce** — One diagnosis and the single change you will try<br>**Read first** — [The loop](../00-foundations/the-agent-loop.md) |
+| <strong>9</strong><br>**Playbook** — [Compare two agents](compare-agents.md)<br>**You produce** — Four graded drafts and a cost per accepted reply<br>**Read first** — [Choose a product](../10-hosted-agents/product-map.md) |
 
 ## Continue
 

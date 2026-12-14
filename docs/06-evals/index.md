@@ -90,6 +90,7 @@ Metric definitions and evidence are linked above. The examples, release guidance
 
 ## Continue
 
+- [Compare two products on four museum requests](../09-playbooks/compare-agents.md)
 - Practice: [Score a run](../09-playbooks/score-a-run.md) grades a trace with the rubric above
 - A leaderboard is a model–harness pair: [Harness engineering](../01-agent-patterns/harness-engineering.md)
 - Next: [Threat model](../07-security/threat-model.md)

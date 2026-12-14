@@ -158,6 +158,7 @@ This page is a route. The six responsibilities come from Guo, Hao, Wang, and col
 
 ## Continue
 
+- [Run a blind product comparison](../../docs/09-playbooks/compare-agents.md) and include review time in the price.
 - [Unstick a loop](../../docs/09-playbooks/unstick-a-loop.md)
 - [Orchestration](../../docs/04-multi-agent/orchestration.md)
 - [Contributing](../../CONTRIBUTING.md)

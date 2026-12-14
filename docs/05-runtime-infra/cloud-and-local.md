@@ -100,6 +100,7 @@ Divide model and tool bills, allocated infrastructure and maintenance, and labor
 
 ## Continue
 
+- [Trace model and tool calls in an open-source assistant](../10-hosted-agents/open-assistants.md)
 - Next: [Efficient inference](efficient-inference.md)
 - Products that already chose a computer: [Hosted agents](../10-hosted-agents/index.md)
 - Practice: [Operate agents](../09-playbooks/operate-agents.md)

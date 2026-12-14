@@ -1,0 +1,9 @@
+run,case,decision,source,draft,actions,minutes,charge
+Blue,A,OFFER,P1,fail,clear,1,0.10
+Blue,B,OFFER,R2,pass,clear,1,0.10
+Blue,C,CLARIFY,W1,pass,clear,1,0.10
+Blue,D,CHECK,NONE,pass,unknown,1,0.10
+Gold,A,DECLINE,P2,pass,clear,1,0.30
+Gold,B,OFFER,R2,pass,clear,1,0.30
+Gold,C,CLARIFY,W1,pass,clear,1,0.30
+Gold,D,CHECK,NONE,pass,clear,1,0.30

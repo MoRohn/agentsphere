@@ -110,6 +110,10 @@ Repeating the same operation has the same intended effect as performing it once.
 
 The agent that writes the plan and later combines results. Worker agents do slices of that plan. **Per post** for Claude Managed Agents ([@ClaudeDevs](https://x.com/ClaudeDevs/status/2108591328732856655)); the pattern itself is taught as synthesis on top of that report.
 
+### Managed runtime
+
+A service that operates the environment where a worker runs. Some services also provide the decision loop. Compare [frameworks and managed runs](10-hosted-agents/agent-runtimes.md).
+
 ### MCP (Model Context Protocol)
 
 An open protocol for connecting an agent host to tools and data sources. Established. The OmniRoute post also claims MCP support (**per post**).
@@ -121,6 +125,14 @@ Information a later decision can use. Working state may include the model input 
 ### OpenAI-compatible API
 
 An HTTP API that accepts the same kind of chat request a client already sends to OpenAI's API, so the client can change its base URL. Established idea. OmniRoute claims to offer one (**per post**).
+
+### Open-source software
+
+Software whose license permits use, modification and redistribution under the [Open Source Definition](https://opensource.org/osd). Check the [exact component and release](references.md#agent-software).
+
+### Open weights
+
+A model's learned numerical parameters are available to download. The licensing terms and availability of training code or data can vary. [Separate the model from the agent](10-hosted-agents/product-map.md#what-does-open-mean-here).
 
 ### pass@k and pass^k
 
@@ -165,6 +177,10 @@ A judgment about a run, stored where the next run will see it before repeating t
 ### Schema
 
 An explicit contract. A tool schema describes fields and types. A wiki schema gives maintainers rules for edits and evidence. Neither proves factual correctness.
+
+### Self-hosted agent
+
+You operate the worker on a machine you control. It may still use a remote model or tool. [Trace a request](10-hosted-agents/open-assistants.md#follow-a-single-message).
 
 ### Semantic memory
 

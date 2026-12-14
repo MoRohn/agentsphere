@@ -35,6 +35,7 @@ Place three tasks with [operate agents](../09-playbooks/operate-agents.md). The 
 
 ## Continue
 
+- [Frameworks and managed runs](../10-hosted-agents/agent-runtimes.md)
 - [Cloud and local](cloud-and-local.md)
 - Products that already chose a computer: [Hosted agents](../10-hosted-agents/index.md)
 
